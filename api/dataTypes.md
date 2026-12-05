@@ -3,7 +3,7 @@
 ---
 
 <aside class="doc-status doc-status--incomplete" data-marked-by="SuperMonster003" data-marked-on="2023-02-22">
-<p><strong>文档状态:</strong> 此章节仍在补充或完善中.</p>
+<p><strong>文档状态:</strong> 此章节未完成, 项目已停止维护.</p>
 </aside>
 
 数据类型是用来约束数据的解释.<br>
@@ -796,6 +796,8 @@ AutoJs6 内置 Activity 简称字符串类型.
 
 这些简称可传入 [app.startActivity](app#m-startactivity) 或 [app.startDualActivity](app#m-startdualactivity).
 
+**`6.8.1`** 起, 打包应用中只能使用 `settings`, `preferences`, `pref` (打开打包应用自己的设置页) 与 `console`, `log` (打开它自己的日志页). 其余简称对应 AutoJs6 自身的页面, 在打包应用中抛出错误, 错误信息含所传的简称.
+
 ## IntentUriString
 
 可作为 Activity 启动目标的 URI 字符串类型.
@@ -803,8 +805,8 @@ AutoJs6 内置 Activity 简称字符串类型.
 字符串包含 `://` 时直接作为 URI 使用. 字符串符合网站地址格式但不包含协议时, AutoJs6 自动添加 `http://` 前缀.
 
 ```js
-app.startActivity("https://docs.autojs6.com");
-app.startActivity("docs.autojs6.com");
+app.startActivity("https://github.com/SuperMonster003/AutoJs6");
+app.startActivity("github.com/SuperMonster003/AutoJs6");
 ```
 
 ## ComparisonOperatorString
@@ -885,7 +887,7 @@ activity.setContentView(web.newInjectableWebView('www.github.com'));
 activity.getWindow().getDecorView().getRootView().getHeight();
 ```
 
-因 ScriptExecuteActivity 继承了 android.app.Activity 等非常多的 Java 类, 因此 activity 获得了非常丰富的属性和方法, 详情参阅 [Android Docs](https://developer.android.com/reference/android/app/Activity) 及 [AutoJs6 源码](http://project.autojs6.com/blob/10960ddbee71f75ef80907ad5b6ab42f3e1bf31e/app/src/main/java/org/autojs/autojs/execution/ScriptExecuteActivity.java#L30).
+因 ScriptExecuteActivity 继承了 android.app.Activity 等非常多的 Java 类, 因此 activity 获得了非常丰富的属性和方法, 详情参阅 [Android Docs](https://developer.android.com/reference/android/app/Activity) 及 [AutoJs6 源码](https://github.com/SuperMonster003/AutoJs6/blob/10960ddbee71f75ef80907ad5b6ab42f3e1bf31e/app/src/main/java/org/autojs/autojs/execution/ScriptExecuteActivity.java#L30).
 
 ## DetectCompass
 
@@ -1681,11 +1683,13 @@ app.startActivity('home'); /* 同上. */
 - 打包页面 - `build`
 - 文档页面 - `documentation` / `doc` / `docs`
 
+打包应用中只有日志页面与设置页面两组简称可用, 打开的是打包应用自己的页面; 其余简称抛出错误 (**`6.8.1`** 起, 参阅 [IntentShortFormForActivity](#intentshortformforactivity)).
+
 ## BroadcastShortForm
 
 AutoJs6 可接收的广播行为简称.
 
-这些简称全部对应于 AutoJs6 可接收的广播行为, 如进行布局范围分析等.
+这些简称全部对应于 AutoJs6 可接收的广播行为, 如进行布局范围分析等. 打包应用中同样可用, 但布局分析的菜单中没有 "生成代码" (**`6.8.1`** 起, 参阅 [app.sendBroadcast](app#app-sendbroadcast-name)).
 
 ```js
 /* 发送 "布局范围分析" 广播. */
@@ -2204,6 +2208,30 @@ let cipherB = Cipher.getInstance("DES/CBC/PKCS5Padding");
 ## GalleryViewSession
 
 参阅 [GalleryViewSession - 查看器会话](galleryViewSessionType) 类型章节.
+
+## PdfDocument
+
+参阅 [PdfDocument - PDF 文档对象](pdfDocumentType) 类型章节.
+
+## PdfViewSession
+
+参阅 [PdfViewSession - PDF 查看器会话](pdfViewSessionType) 类型章节.
+
+## Sheet
+
+参阅 [Sheet - 工作表对象](xlsxSheetType) 类型章节.
+
+## SheetViewSession
+
+参阅 [SheetViewSession - 表格查看器会话](xlsxViewSessionType) 类型章节.
+
+## Workbook
+
+参阅 [Workbook - 工作簿对象](xlsxWorkbookType) 类型章节.
+
+## Writer
+
+参阅 [Writer - 写出器对象](xlsxWriterType) 类型章节.
 
 ## InstallSource
 

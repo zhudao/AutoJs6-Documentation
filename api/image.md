@@ -36,7 +36,7 @@
 | `ObjectFrame` (15 项) | 已支持 15 项 | 不适用 15 项 (需要 Java 对象) | 不适用 15 项 (需要 Java 对象) | 不适用 15 项 (需要 Java 对象) |
 | `PngQuantizationFileResult` (5 项) | 已支持 5 项 | 不适用 5 项 (需要 Java 对象) | 不适用 5 项 (需要 Java 对象) | 不适用 5 项 (需要 Java 对象) |
 | `PngQuantizationResult` (5 项) | 已支持 5 项 | 不适用 5 项 (需要 Java 对象) | 不适用 5 项 (需要 Java 对象) | 不适用 5 项 (需要 Java 对象) |
-| `ScreenCaptureOptions` (5 项) | 已支持 5 项 | 不适用 5 项 (需要 Java 对象) | 不适用 5 项 (需要 Java 对象) | 不适用 5 项 (需要 Java 对象) |
+| `ScreenCaptureOptions` (7 项) | 已支持 7 项 | 不适用 7 项 (需要 Java 对象) | 不适用 7 项 (需要 Java 对象) | 不适用 7 项 (需要 Java 对象) |
 
 Node.js 与 Bun 的导入方式, 异步返回值与授权检查见 [运行时 API](runtimeApis#执行方式).
 
@@ -652,6 +652,38 @@ let bytes = images.compressToBytes(image, "png", {
 
 ## 截图
 
+<span id="screen-capture-session-sharing"></span>
+
+### 屏幕捕获会话共享
+
+**`6.8.1`**
+
+Android 同一时刻只保留一个屏幕投影 (MediaProjection), 新投影启动时系统会停掉旧的. AutoJs6 6.8.1 起, 进程内的全部截图使用者默认共用一个屏幕捕获会话: 脚本, `engines.execScript` 等启动的子脚本, Node.js 与 Bun 脚本, 经 `web.enableDisplayCapture` 使用 getDisplayMedia 的网页, MCP Server / 3-Stove Agent 在无障碍截图不可用时的截图回退, 以及录屏.
+
+- 第一个申请者弹出系统授权窗口并建立会话; 之后参数兼容的申请直接加入, 不弹窗, 也不再等待首帧延迟.
+- 兼容判定: 申请者未显式指定的参数一律兼容, 因此无参的 `requestScreenCapture()` 可以加入任何非独占会话; 显式指定的 `orientation` (`none`, `portrait` 或 `landscape`; 默认的 `auto` 视为未指定) 与 `width` / `height` 必须与会话相同. Android 14 及以上版本的 "屏幕捕获范围" 设置值也须与建立会话时相同.
+- 参数不兼容的申请者另建会话并再次弹出授权窗口, 系统随即停止原会话. 新申请者的控制台写明原因 (如 "方向 landscape 与当前会话的 auto 不同"), 原会话的参与者的控制台提示会话已被替换; 其下一次 `captureScreen()` 以默认参数自动重新申请, 因而通常直接加入新会话. 重新申请的次数不限.
+- `isAsync: true` 的申请者独占会话: 已有会话时另建会话, 其他申请者遇到独占会话时同样另建会话. 两者交替申请时后来者胜, 与 6.8.0 相同.
+- 同一时刻只允许一个录屏 ([video.record](video#m-record), Node.js / Bun 的 `screen_recorder.start` 等). 第二个录屏立即报错并注明正在录制的一方 (video.record 的错误码为 `LIMIT_EXCEEDED`), 不排队; 录制期间其他参与者的 `captureScreen()` 返回录制中的画面.
+- 多个参与者同时截图时不相互排队: 各自取用会话中最新的一帧并同时复制, 同一时刻截图的参与者得到同一帧画面, 但每个参与者得到各自独立的图片, 回收其中一张不影响其他参与者. 画面持续变化时, 同时连续截图的参与者越多, 每张截图的耗时越高 (多份复制同时进行, 争用内存带宽, 视设备而定); 画面静止时与单个参与者基本相同.
+- 参与者退出 ([stopScreenCapture()](#m-images-stopscreencapture), 脚本或执行结束, 网页关闭) 只离开会话, 其他参与者继续使用; 最后一个参与者离开后会话立即释放 (投影, 虚拟显示与前台服务一并停止), 之后的申请会再次弹出授权窗口.
+- 截图期间 AutoJs6 的 "屏幕捕获器前台服务" 通知带有 "停止" 按钮: 点按后结束全部屏幕捕获会话, 效果与系统停止投影相同. 各参与者 (包括 Node.js / Bun 执行) 的控制台提示截图已从通知栏停止, 其下一次 `captureScreen()` 重新申请 (已授予 "投影媒体权限" 时不弹出授权窗口). 部分系统 (如 HyperOS) 没有停止屏幕捕获的系统入口, 可用此按钮停止.
+- "屏幕捕获器前台服务" 通知的正文写明当前的捕获者: 脚本文件名, 网页标题, MCP 客户端名或插件名 (如 "当前捕获者: main.js"); 多个时写第一个与总数 (如 "当前捕获者: main.js 等 3 个"). 参与者加入或离开时更新通知内容, 不再次提醒. 已授予 "投影媒体权限" (不弹出授权窗口) 时, 可据此看出是谁在截图.
+- Node.js 与 Bun 脚本以 `requireExistingPermission: true` 申请时加入其他脚本已有的兼容会话, 不弹窗; 没有会话, 会话是 isAsync 独占会话, 或共享已关闭时以 permission-denied 失败. 另建会话的原因与会话被替换的提示同样写入 Node.js / Bun 执行的控制台; 网页 (getDisplayMedia) 的原因只写入 logcat (标签 `ScreenCaptureSessions`).
+- MCP Server / 3-Stove Agent 仍优先使用无障碍截图; 回退到屏幕捕获时加入已有会话, 不再弹出第二次授权窗口.
+- 设置 > 脚本运行 > "屏幕捕获会话共享" (默认开启) 关闭后, 每个申请者各自申请权限并建立会话, 与 6.8.0 及之前版本相同 (多个申请者会相互打断). 更改对下一次申请生效, 不影响已有会话.
+
+[getScreenCaptureOptions()](#m-images-getscreencaptureoptions) 返回值的 `isShared()` 与 `participants()` 可用于确认本脚本是否与他人共用会话.
+
+两种减少授权窗口的方式作用不同, 可以同时使用:
+
+| 方式 | 条件 | 效果 |
+| --- | --- | --- |
+| 屏幕捕获会话共享 | 无需额外权限, 默认开启 | 进程内多个使用者共用一次授权; 会话释放 (最后一个使用者退出) 后, 下一次申请仍会弹出授权窗口 |
+| "投影媒体权限" | 由 ADB, Shizuku 或 Root 授予一次, 即 `appops set org.autojs.autojs6 PROJECT_MEDIA allow` | 系统授权窗口不再弹出, 包括会话释放后的再次申请与每次重新运行脚本 |
+
+"投影媒体权限" 可在 AutoJs6 主页抽屉中开启 (需要 Shizuku 或 Root), 也可以用 ADB 或 [shizuku()](shizuku) 执行上述命令.
+
 ### [m] images.requestScreenCapture(options?)
 
 **`Global`** **`Non-UI`** **`Overload 1/3`**
@@ -666,6 +698,8 @@ let bytes = images.compressToBytes(image, "png", {
 - <ins>**returns**</ins> { [boolean](dataTypes#boolean) } - 是否获得截图权限
 
 请求屏幕捕获权限并等待用户选择. 默认选项为 `orientation = "auto"`, `width = -1`, `height = -1`, `isAsync = false`.
+
+AutoJs6 6.8.1 起, 已有参数兼容的屏幕捕获会话 (其他脚本, 子脚本, Node.js / Bun 执行或网页建立的) 时直接加入, 立即返回 `true` 而不弹出授权窗口; 参数不兼容时另建会话, 见 [屏幕捕获会话共享](#screen-capture-session-sharing).
 
 `orientation` 支持 `auto`, `none`, `portrait`, `landscape` 或对应整数 `0`, `-1`, `1`, `2`. `isAsync` 控制截图器是否持续异步产生帧, `async` 是其兼容别名.
 
@@ -720,21 +754,37 @@ let bytes = images.compressToBytes(image, "png", {
 - **height** { [number](dataTypes#number) }
 - <ins>**returns**</ins> { [Promise](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise) } - 兑现值为 [boolean](dataTypes#boolean)
 
+<span id="m-images-stopscreencapture"></span>
+
 ### [m] images.stopScreenCapture()
 
 **`6.6.0`**
 
 - <ins>**returns**</ins> { [void](dataTypes#void) }
 
-停止当前截图器, 释放屏幕捕获资源, 并将仍在等待的授权请求以 `false` 完成. 之后再次截图需要重新请求权限.
+本脚本退出所在的屏幕捕获会话, 并将仍在等待的授权请求以 `false` 完成. 之后本脚本再次截图需要重新请求权限.
+
+AutoJs6 6.8.1 起, 其他脚本或执行仍在使用该会话时会话继续保留, 最后一个参与者退出时才释放屏幕捕获资源, 见 [屏幕捕获会话共享](#screen-capture-session-sharing).
+
+<span id="m-images-getscreencaptureoptions"></span>
 
 ### [m] images.getScreenCaptureOptions()
 
 **`6.6.0`**
 
-- <ins>**returns**</ins> { [ScreenCapturer.Options](#screencapturer-options) | [null](dataTypes#null) } - 当前截图器选项
+- <ins>**returns**</ins> { [ScreenCapturer.Options](#screencapturer-options) | [null](dataTypes#null) } - 本脚本所在屏幕捕获会话的选项
 
-尚未获得截图权限或截图器已停止时返回 `null`.
+尚未获得截图权限, 已调用 stopScreenCapture, 或会话已被系统停止时返回 `null`.
+
+AutoJs6 6.8.1 起, 返回值附带调用时刻的共享状态: `isShared()` (也可读取属性 `shared`) 表示是否有其他脚本, 执行或网页与本脚本共用会话, `participants()` 为会话当前的参与者数 (包括本脚本). 二者是调用时刻的快照, 之后有参与者加入或退出时不会更新. 参阅 [屏幕捕获会话共享](#screen-capture-session-sharing).
+
+```js
+requestScreenCapture();
+let options = images.getScreenCaptureOptions();
+console.log(`shared: ${options.shared}, participants: ${options.participants()}`);
+```
+
+Node.js 与 Bun 中的 getScreenCaptureOptions 返回普通对象 `{ width, height, orientation, shared, participants }`, 没有会话时返回 `null`.
 
 <span id="m-capturescreen"></span>
 <span id="image_m_capturescreen"></span>
@@ -748,7 +798,21 @@ let bytes = images.compressToBytes(image, "png", {
 
 在后台脚本线程中, 若尚未请求权限, 此方法会先同步调用 `requestScreenCapture()`. UI 线程不会自动请求权限.
 
-截图模块会管理返回图片的缓存和更新, 通常不需要手动回收该对象. 若截图暂时失败且已有可用的上一帧, 方法会返回上一帧的副本; 无任何有效帧时抛出异常.
+AutoJs6 6.8.1 起, 同一次执行中这样的自动申请被拒绝 (如在授权窗口中点按 "取消") 或超时后, 之后的 `captureScreen()` 不再弹出授权窗口, 直接抛出异常, 异常消息说明原因 (被拒绝或超时) 以及可以显式调用 `requestScreenCapture()` 重新申请. 显式申请不受此限制, 申请成功后自动申请恢复; 再次运行脚本 (新的一次执行) 时也重新允许自动申请.
+
+截图模块会管理返回图片的缓存和更新, 通常不需要手动回收该对象. 若暂时取不到画面 (如屏幕关闭) 且已有可用的上一帧, 方法约 2.4 秒后返回上一帧的副本; 无任何有效帧时抛出异常.
+
+AutoJs6 6.8.1 起, 此方法返回调用时屏幕的最新画面: 屏幕捕获会话保留最近的一帧, 画面持续变化时立即取用最新一帧; 画面静止 (系统没有产生新帧) 时最多只等待约两个刷新周期 (20 - 50 毫秒), 仍无新帧即返回最近一帧的副本, 不再每次等待新的一帧. 因此执行点击, 滑动或启动应用等操作后立即截图, 可能得到操作生效之前的画面; 需要某个操作之后的画面时, 先自行等待界面更新 (例如 `sleep()` 适当的时长, 或循环截图直到画面出现预期的变化) 再截图. 屏幕方向或尺寸改变, 开始或结束录屏, 以及屏幕点亮或熄灭之后的第一次截图会等待新的一帧, 不返回此前保留的画面. Node.js 与 Bun 脚本的 `images.captureScreen()` 同样如此. 多个脚本同时截图的行为见 [屏幕捕获会话共享](#screen-capture-session-sharing).
+
+```js
+requestScreenCapture();
+click(500, 1000);
+// 等待点击后的界面更新, 再截取其画面.
+sleep(300);
+let after = captureScreen();
+```
+
+本脚本的屏幕捕获会话被系统停止 (如通知栏的 "停止", 其他应用开始投影, 或参数不兼容的申请者另建会话) 后, 下一次调用以默认参数重新申请; 录屏期间返回录制中的画面. 参阅 [屏幕捕获会话共享](#screen-capture-session-sharing).
 
 ```js
 requestScreenCapture();
@@ -773,6 +837,8 @@ console.log(`${image.width} x ${image.height}`);
 - <ins>**returns**</ins> { [object](dataTypes#object) } - 当前 `images` 对象
 
 当截图请求使用 `isAsync = true` 时, 每个可用帧触发一次事件. 监听器收到的图片由调用方负责及时回收.
+
+异步帧流独占屏幕捕获会话, 不与其他脚本共用; 其他申请者到来时另建会话, 异步会话随即被系统停止, 见 [屏幕捕获会话共享](#screen-capture-session-sharing).
 
 同一帧还会依次触发兼容事件 `capture_available` 和 `screen_capture`. 三个事件传入同一个 `ImageWrapper`.
 
@@ -1363,6 +1429,22 @@ scene.recycle();
 - <ins>**returns**</ins> { [boolean](dataTypes#boolean) }
 
 返回截图器是否使用异步帧模式.
+
+#### [m#] isShared()
+
+**`6.8.1`**
+
+- <ins>**returns**</ins> { [boolean](dataTypes#boolean) }
+
+返回调用 getScreenCaptureOptions 时是否有其他脚本, 执行或网页与本脚本共用屏幕捕获会话. 也可读取属性 `shared`.
+
+#### [m#] participants()
+
+**`6.8.1`**
+
+- <ins>**returns**</ins> { [number](dataTypes#number) }
+
+返回调用 getScreenCaptureOptions 时屏幕捕获会话的参与者数, 包括本脚本.
 
 <span id="c-images-objectframe"></span>
 

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
-    <title>相册 (Gallery) | AutoJs6 文档 - 6.8.0</title>
+    <title>相册 (Gallery) | AutoJs6 文档 - 6.8.1</title>
     <link rel="stylesheet" href="assets/fonts.css">
     <link rel="stylesheet" href="assets/style.css">
     <link rel="stylesheet" href="assets/sh.css">
@@ -29,9 +29,11 @@
 <div class="line"></div>
 
 <ul>
-<li><a class="nav-manual" href="manual.html">Manual - AutoJs6 使用手册</a></li>
 <li><a class="nav-runtimeApis" href="runtimeApis.html">Runtime APIs - 运行时 API</a></li>
+<li><a class="nav-projectConfig" href="projectConfig.html">Project Config - 项目配置</a></li>
 <li><a class="nav-qa" href="qa.html">Q &amp; A - 疑难解答</a></li>
+<li><a class="nav-upgradeTo68" href="upgradeTo68.html">Upgrade to 6.8 - 从 6.7 升级到 6.8</a></li>
+<li><a class="nav-companionPack" href="companionPack.html">Companion Pack - 伴生包</a></li>
 <li><a class="nav-suspicious" href="suspicious.html">Suspicious - 存疑内容</a></li>
 </ul>
 <div class="line"></div>
@@ -45,6 +47,7 @@
 <li><a class="nav-barcode" href="barcode.html">Barcode - 条码</a></li>
 <li><a class="nav-base64" href="base64.html">Base64</a></li>
 <li><a class="nav-bundledLibraries" href="bundledLibraries.html">Bundled Libraries - 脚本库</a></li>
+<li><a class="nav-camera" href="camera.html">Camera - 相机</a></li>
 <li><a class="nav-canvas" href="canvas.html">Canvas - 画布</a></li>
 <li><a class="nav-color" href="color.html">Color - 颜色</a></li>
 <li><a class="nav-compose" href="compose.html">3-Block Compose</a></li>
@@ -53,6 +56,7 @@
 <li><a class="nav-continuation" href="continuation.html">Continuation - 续体</a></li>
 <li><a class="nav-cvt" href="cvt.html">Converter - 单位转换</a></li>
 <li><a class="nav-crypto" href="crypto.html">Crypto - 密文</a></li>
+<li><a class="nav-debugging" href="debugging.html">Debugging - 调试</a></li>
 <li><a class="nav-device" href="device.html">Device - 设备</a></li>
 <li><a class="nav-dialogs" href="dialogs.html">Dialogs - 对话框</a></li>
 <li><a class="nav-e4x" href="e4x.html">E4X</a></li>
@@ -86,6 +90,7 @@
 <li><a class="nav-ocr" href="ocr.html">OCR - 光学字符识别</a></li>
 <li><a class="nav-opencc" href="opencc.html">OpenCC - 中文转换</a></li>
 <li><a class="nav-pangu" href="pangu.html">Pangu - 文本间距</a></li>
+<li><a class="nav-pdf" href="pdf.html">PDF - PDF 文档</a></li>
 <li><a class="nav-pinyin" href="pinyin.html">Pinyin - 拼音</a></li>
 <li><a class="nav-pinyin4j" href="pinyin4j.html">Pinyin4j</a></li>
 <li><a class="nav-plugins" href="plugins.html">Plugins - 插件</a></li>
@@ -113,6 +118,7 @@
 <li><a class="nav-util" href="util.html">Util - 工具</a></li>
 <li><a class="nav-web" href="web.html">Web - 万维网</a></li>
 <li><a class="nav-workManager" href="workManager.html">WorkManager - 计划任务兼容接口</a></li>
+<li><a class="nav-xlsx" href="xlsx.html">Xlsx - 表格</a></li>
 <li><a class="nav-yolo" href="yolo.html">YOLO - 目标检测</a></li>
 <li><a class="nav-zip" href="zip.html">Zip - 压缩文件</a></li>
 </ul>
@@ -150,8 +156,14 @@
 <li><a class="nav-galleryViewSessionType" href="galleryViewSessionType.html">GalleryViewSession - 查看器会话</a></li>
 <li><a class="nav-mailClientType" href="mailClientType.html">MailClient - 邮件客户端</a></li>
 <li><a class="nav-mailMessageType" href="mailMessageType.html">MailMessage - 邮件消息</a></li>
+<li><a class="nav-pdfDocumentType" href="pdfDocumentType.html">PdfDocument - PDF 文档对象</a></li>
+<li><a class="nav-pdfViewSessionType" href="pdfViewSessionType.html">PdfViewSession - PDF 查看器会话</a></li>
+<li><a class="nav-xlsxSheetType" href="xlsxSheetType.html">Sheet - 工作表对象</a></li>
+<li><a class="nav-xlsxViewSessionType" href="xlsxViewSessionType.html">SheetViewSession - 表格查看器会话</a></li>
 <li><a class="nav-speechSessionType" href="speechSessionType.html">SpeechSession - 听写会话</a></li>
 <li><a class="nav-speechWakeSessionType" href="speechWakeSessionType.html">SpeechWakeSession - 唤醒会话</a></li>
+<li><a class="nav-xlsxWorkbookType" href="xlsxWorkbookType.html">Workbook - 工作簿对象</a></li>
+<li><a class="nav-xlsxWriterType" href="xlsxWriterType.html">Writer - 写出器对象</a></li>
 <li><a class="nav-webSocketType" href="webSocketType.html">WebSocket</a></li>
 <li><a class="nav-eventEmitterType" href="eventEmitterType.html">EventEmitter - 事件发射器</a></li>
 <li><a class="nav-imageWrapperType" href="imageWrapperType.html">ImageWrapper - 包装图像类</a></li>
@@ -229,8 +241,8 @@
 <div class="line"></div>
 
 <ul>
-<li><a class="nav-http-project-autojs6-com" href="http://project.autojs6.com">GitHub - 应用项目地址</a></li>
-<li><p><a class="nav-http-docs-project-autojs6-com" href="http://docs-project.autojs6.com">GitHub - 文档项目地址</a></p>
+<li><a class="nav-https-github-com-SuperMonster003-AutoJs6" href="https://github.com/SuperMonster003/AutoJs6">GitHub - 应用项目地址</a></li>
+<li><p><a class="nav-https-github-com-SuperMonster003-AutoJs6-Documentation" href="https://github.com/SuperMonster003/AutoJs6-Documentation">GitHub - 文档项目地址</a></p>
 </li>
 <li><p><a class="nav-terminalSessionType" href="terminalSessionType.html">TerminalSession - 终端会话</a></p>
 </li>
@@ -243,7 +255,7 @@
 
     <div id="column1" data-id="gallery" class="interior">
         <header>
-            <h1>AutoJs6 文档 - 6.8.0</h1>
+            <h1>AutoJs6 文档 - 6.8.1</h1>
             <div id="gtoc">
                 <p class="index">
                     <a href="index.html" name="toc">索引</a>
@@ -423,6 +435,7 @@
 <!-- runtime-support:end -->
 <p><code>gallery</code> 模块用于在脚本中使用 3-Maple Image 插件的选图界面, 查看器, 编辑器与转换器: 让用户选择图片并取得图片的文件信息, 打开查看器浏览指定图片, 让用户编辑一张图片并保存结果, 以及不显示界面地转换图片的格式与尺寸.</p>
 <p>从 AutoJs6 6.8.0 起, 本模块由外置 3-Maple Image 插件 (AutoJs6-Plugin-Three-Maple-Image) 3.4.0 及以上版本提供. 调用前需在插件中心安装并启用与当前 AutoJs6 兼容的插件. 插件缺失, 被禁用或版本不兼容时, 方法会抛出 (或以 Promise 拒绝) <code>code</code> 为 <code>PLUGIN_UNAVAILABLE</code>, <code>PLUGIN_DISABLED</code> 或 <code>PLUGIN_INCOMPATIBLE</code> 的 <a href="#gallery_c_galleryerror">GalleryError</a>, 其消息以插件中心的本地化提示开头. <a href="#gallery_m_isavailable">gallery.isAvailable</a> 可预先探测.</p>
+<p>打包应用: AutoJs6 6.8.1 起打包应用不再带本模块的实现, 无论设备上是否安装了 3-Maple Image 插件, 打包应用中的脚本都不能使用本模块. 打包应用中 <code>gallery</code> 仍然存在: <a href="#gallery_m_isavailable">gallery.isAvailable</a> 返回 <code>false</code>, <a href="#gallery_m_isavailableasync">gallery.isAvailableAsync</a> 兑现 <code>false</code>, 其余方法抛出 (或以 Promise 拒绝) <code>code</code> 为 <code>PACKAGED_APP_UNAVAILABLE</code> 的 <a href="#gallery_c_galleryerror">GalleryError</a>, 消息说明该功能只在 AutoJs6 中可用, 例如 <code>gallery.pick: only available in AutoJs6, not in packaged applications.</code> (文字随打包应用的语言变化).</p>
 <p>图片以文件路径指定, 相对路径按脚本工作目录解析 (与 <a href="files.html#files_m_path">files.path</a> 相同), 不接受 <code>content://</code> 等 URI. 源文件由 AutoJs6 以只读方式打开后交给插件, 输出文件由 AutoJs6 写入: 先写入目标文件夹中的隐藏暂存文件, 回读确认是插件报告的图片后再改名为最终文件, 失败, 取消或超时时删除暂存文件. 插件不会得到任何路径, 因此脚本不能借助插件读写自身无权访问的文件; 选图结果也只保留脚本可读的图片.</p>
 <p>每个方法都有同步形态 <code>x(...)</code> 与异步形态 <code>xAsync(...)</code>, 二者参数与结果完全一致. 同步形态阻塞当前脚本线程直至得到结果或调用失败, 停止脚本会取消尚未完成的调用并关闭插件界面; 异步形态立即返回 <a href="https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise">Promise</a>, 回调在脚本线程执行. <a href="#gallery_m_pick">pick</a>, <a href="#gallery_m_edit">edit</a> 与 <a href="#gallery_m_convert">convert</a> 的同步形态可能等待较长时间, 不能在 UI 线程调用 (抛出 <code>INVALID_ARGUMENT</code>), UI 模式中请使用对应的异步形态. 传给插件的参数会像 <code>JSON.stringify</code> 一样序列化, 函数与 <code>undefined</code> 值被忽略, 未知的选项键在此处以 <code>INVALID_ARGUMENT</code> 拒绝.</p>
 <p>选图界面, 查看器与编辑器由 AutoJs6 启动插件的 Activity, 受系统对后台应用启动 Activity 的限制; 在 AutoJs6 界面可见时运行脚本可确保启动成功. 界面 60 秒内未能显示时调用失败于 <code>TIMEOUT</code>. 插件同一时间只有一个界面会话, 新的选图, 查看或编辑会结束之前的会话 (之前的调用失败于 <code>SESSION_REPLACED</code>, 查看器会话以 <code>replaced</code> 关闭).</p>
@@ -577,7 +590,8 @@ session.on(&#39;close&#39;, e =&gt; console.log(&#39;closed:&#39;, e.reason));
 <li>默认保存在原图旁, 文件名为 <code>名称_edited.扩展名</code>, 扩展名随写出的格式而定; 同名文件已存在时加序号, 如 <code>photo_edited (1).jpg</code>.</li>
 <li><code>output</code> 指定输出路径 (相对路径按工作目录解析, 缺少的父文件夹会被创建); 该文件已存在时失败于 <code>OUTPUT_EXISTS</code>, 除非 <code>overwrite</code> 为 <code>true</code>.</li>
 <li>只有 <code>overwrite: true</code> 而没有 <code>output</code> 时, 结果替换原图.</li>
-<li><code>format</code>, <code>quality</code> (1 到 100), <code>keepExif</code> 与 <code>keepLocation</code> 是编辑器保存对话框的初始值, 用户在对话框中仍可更改. <code>keepLocation</code> 只在同时保留 EXIF 且插件设置中开启了 &quot;显示位置&quot; 时可用.</li>
+<li><code>format</code>, <code>quality</code> (1 到 100), <code>keepExif</code> 与 <code>keepLocation</code> 是编辑器保存对话框的初始值, 用户在对话框中仍可更改. <code>keepLocation</code> 只在同时保留 EXIF 且插件设置中开启了 &quot;显示位置信息&quot; 时可用.</li>
+<li>保存为 PNG 时, 指定了 <code>quality</code> 则对话框中的 &quot;有损压缩&quot; 开关初始为开 (含义见 <a href="#gallery_m_convert">convert</a>), 未指定则为关, 即无损; 这需要 3-Maple Image 3.5.0 及以上版本, 更早版本保存 PNG 时忽略 <code>quality</code>.</li>
 </ul>
 <pre><code class="lang-js">let output = gallery.edit(&#39;./photos/cat.jpg&#39;, { format: &#39;jpeg&#39;, quality: 90, keepExif: true });
 console.log(output === null ? &#39;未保存&#39; : &#39;已保存到 &#39; + output);
@@ -592,7 +606,7 @@ console.log(output === null ? &#39;未保存&#39; : &#39;已保存到 &#39; + ou
 </ul>
 <h2>[m] convert<span><a class="mark" href="#gallery_m_convert" id="gallery_m_convert">#</a></span></h2>
 <h3>gallery.convert(path, options?)<span><a class="mark" href="#gallery_gallery_convert_path_options" id="gallery_gallery_convert_path_options">#</a></span></h3>
-<p><strong><code>6.8.0</code></strong></p>
+<p><strong><code>6.8.0</code></strong> <strong><code>[6.8.1]</code></strong></p>
 <ul>
 <li><strong>path</strong> { <span class="type"><a href="dataTypes.html#datatypes_string">string</a></span> } - 图片路径</li>
 <li><strong>[ options ]</strong> {{<ul>
@@ -619,9 +633,10 @@ console.log(output === null ? &#39;未保存&#39; : &#39;已保存到 &#39; + ou
 <p>不显示界面, 用插件的转换器转换图片并返回写出的图片信息. 输出位置与 <a href="#gallery_m_edit">edit</a> 相同: 默认在原图旁写为 <code>名称_converted.扩展名</code>, <code>output</code> 与 <code>overwrite</code> 的规则一致.</p>
 <ul>
 <li><code>format</code> 省略时保留原图格式 (原图为 JPEG, PNG 或 WebP 时), 否则写为 JPEG.</li>
-<li><code>quality</code> 为 1 到 100, 默认 <code>92</code>; PNG 与无损 WebP 忽略此项.</li>
+<li><code>quality</code> 为 1 到 100, 默认 <code>92</code>; 无损 WebP 忽略此项.</li>
+<li>输出为 PNG 时, <code>quality</code> 与 <code>targetBytes</code> 都未指定则写为无损 PNG; 指定其中之一则写为有损压缩的 PNG: 每个颜色通道的偏差有上限 (<code>quality</code> 为 90 到 99 时不超过 1 级, 越低允许越大, 最多 16 级), 透明度不变, <code>quality</code> 为 <code>100</code> 时仍为无损. 图片不会像调色板量化那样被压到 256 色: 一般图片保持真彩色, 纯色区域不变; 只有合并相近颜色后不超过 256 种颜色的图片才写为调色板 PNG. 这需要 3-Maple Image 3.5.0 及以上版本, 更早版本的插件忽略 PNG 的 <code>quality</code> 并拒绝 <code>targetBytes</code>.</li>
 <li><code>lossless</code> 只用于 WebP 输出, Android 11 以下不支持时写为有损 WebP.</li>
-<li><code>targetBytes</code> 让转换器搜索使文件不超过该字节数的质量, 只用于 JPEG 与有损 WebP, 不能与 <code>quality</code> 同时指定.</li>
+<li><code>targetBytes</code> 让转换器搜索使文件不超过该字节数的质量, 用于 JPEG, 有损 WebP 与 PNG, 不能用于无损 WebP, 也不能与 <code>quality</code> 同时指定. <code>format</code> 为 <code>&#39;png&#39;</code> 时使用 <code>targetBytes</code> 需要 AutoJs6 6.8.1 及以上版本 (此前失败于 <code>INVALID_ARGUMENT</code>); 省略 <code>format</code> 而原图为 PNG 时不受此限.</li>
 <li>尺寸: <code>sizeMode</code> 为 <code>&#39;original&#39;</code> (默认), <code>&#39;percent&#39;</code> (<code>percent</code> 为 1 到 1000), <code>&#39;longEdge&#39;</code> (<code>longEdge</code> 为 1 到 16384, 长边已不超过它的图片不放大) 或 <code>&#39;custom&#39;</code> (<code>width</code> 和/或 <code>height</code>, 各为 1 到 16384). 省略 <code>sizeMode</code> 时由给出的 <code>percent</code>, <code>longEdge</code> 或 <code>width</code> / <code>height</code> 推断. 自定义尺寸默认保持宽高比 (只给一边时另一边按比例, 两边都给时缩放到两者之内); <code>keepAspectRatio: false</code> 需要同时给出两边并拉伸到该尺寸. 输出不能超过 16384 像素边长与 4000 万像素.</li>
 <li><code>background</code> 是写为 JPEG 时透明像素的填充色, 可为 ARGB 数字或 <code>&#39;#RGB&#39;</code>, <code>&#39;#RRGGBB&#39;</code>, <code>&#39;#AARRGGBB&#39;</code> 字符串, 默认白色.</li>
 <li><code>keepExif</code> 保留拍摄信息 (相机, 曝光, 拍摄时间等), <code>keepLocation</code> 在保留 EXIF 时同时保留位置信息; 默认都不保留, 输出不含位置信息.</li>
@@ -634,7 +649,7 @@ gallery.convert(&#39;./photos/cat.png&#39;, { output: &#39;./out/cat.webp&#39;, 
 </code></pre>
 <h2>[m] convertAsync<span><a class="mark" href="#gallery_m_convertasync" id="gallery_m_convertasync">#</a></span></h2>
 <h3>gallery.convertAsync(path, options?)<span><a class="mark" href="#gallery_gallery_convertasync_path_options" id="gallery_gallery_convertasync_path_options">#</a></span></h3>
-<p><strong><code>6.8.0</code></strong> <strong><code>Async</code></strong></p>
+<p><strong><code>6.8.0</code></strong> <strong><code>[6.8.1]</code></strong> <strong><code>Async</code></strong></p>
 <ul>
 <li><strong>path</strong> { <span class="type"><a href="dataTypes.html#datatypes_string">string</a></span> } - 图片路径</li>
 <li><strong>[ options ]</strong> { <span class="type"><a href="dataTypes.html#datatypes_object">Object</a></span> } - 转换选项, 同 <a href="#gallery_m_convert">convert</a></li>
@@ -706,6 +721,10 @@ gallery.convert(&#39;./photos/cat.png&#39;, { output: &#39;./out/cat.webp&#39;, 
 <tr>
 <td>PLUGIN_INCOMPATIBLE</td>
 <td>插件身份, 契约版本或要求的宿主版本不匹配, 或插件不提供所需功能</td>
+</tr>
+<tr>
+<td>PACKAGED_APP_UNAVAILABLE</td>
+<td>脚本运行在打包应用中, 本模块只在 AutoJs6 中可用 (AutoJs6 6.8.1 起)</td>
 </tr>
 <tr>
 <td>FILE_NOT_FOUND</td>

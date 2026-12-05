@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
-    <title>人工智能 (AI) | AutoJs6 文档 - 6.8.0</title>
+    <title>人工智能 (AI) | AutoJs6 文档 - 6.8.1</title>
     <link rel="stylesheet" href="assets/fonts.css">
     <link rel="stylesheet" href="assets/style.css">
     <link rel="stylesheet" href="assets/sh.css">
@@ -29,9 +29,11 @@
 <div class="line"></div>
 
 <ul>
-<li><a class="nav-manual" href="manual.html">Manual - AutoJs6 使用手册</a></li>
 <li><a class="nav-runtimeApis" href="runtimeApis.html">Runtime APIs - 运行时 API</a></li>
+<li><a class="nav-projectConfig" href="projectConfig.html">Project Config - 项目配置</a></li>
 <li><a class="nav-qa" href="qa.html">Q &amp; A - 疑难解答</a></li>
+<li><a class="nav-upgradeTo68" href="upgradeTo68.html">Upgrade to 6.8 - 从 6.7 升级到 6.8</a></li>
+<li><a class="nav-companionPack" href="companionPack.html">Companion Pack - 伴生包</a></li>
 <li><a class="nav-suspicious" href="suspicious.html">Suspicious - 存疑内容</a></li>
 </ul>
 <div class="line"></div>
@@ -45,6 +47,7 @@
 <li><a class="nav-barcode" href="barcode.html">Barcode - 条码</a></li>
 <li><a class="nav-base64" href="base64.html">Base64</a></li>
 <li><a class="nav-bundledLibraries" href="bundledLibraries.html">Bundled Libraries - 脚本库</a></li>
+<li><a class="nav-camera" href="camera.html">Camera - 相机</a></li>
 <li><a class="nav-canvas" href="canvas.html">Canvas - 画布</a></li>
 <li><a class="nav-color" href="color.html">Color - 颜色</a></li>
 <li><a class="nav-compose" href="compose.html">3-Block Compose</a></li>
@@ -53,6 +56,7 @@
 <li><a class="nav-continuation" href="continuation.html">Continuation - 续体</a></li>
 <li><a class="nav-cvt" href="cvt.html">Converter - 单位转换</a></li>
 <li><a class="nav-crypto" href="crypto.html">Crypto - 密文</a></li>
+<li><a class="nav-debugging" href="debugging.html">Debugging - 调试</a></li>
 <li><a class="nav-device" href="device.html">Device - 设备</a></li>
 <li><a class="nav-dialogs" href="dialogs.html">Dialogs - 对话框</a></li>
 <li><a class="nav-e4x" href="e4x.html">E4X</a></li>
@@ -86,6 +90,7 @@
 <li><a class="nav-ocr" href="ocr.html">OCR - 光学字符识别</a></li>
 <li><a class="nav-opencc" href="opencc.html">OpenCC - 中文转换</a></li>
 <li><a class="nav-pangu" href="pangu.html">Pangu - 文本间距</a></li>
+<li><a class="nav-pdf" href="pdf.html">PDF - PDF 文档</a></li>
 <li><a class="nav-pinyin" href="pinyin.html">Pinyin - 拼音</a></li>
 <li><a class="nav-pinyin4j" href="pinyin4j.html">Pinyin4j</a></li>
 <li><a class="nav-plugins" href="plugins.html">Plugins - 插件</a></li>
@@ -113,6 +118,7 @@
 <li><a class="nav-util" href="util.html">Util - 工具</a></li>
 <li><a class="nav-web" href="web.html">Web - 万维网</a></li>
 <li><a class="nav-workManager" href="workManager.html">WorkManager - 计划任务兼容接口</a></li>
+<li><a class="nav-xlsx" href="xlsx.html">Xlsx - 表格</a></li>
 <li><a class="nav-yolo" href="yolo.html">YOLO - 目标检测</a></li>
 <li><a class="nav-zip" href="zip.html">Zip - 压缩文件</a></li>
 </ul>
@@ -150,8 +156,14 @@
 <li><a class="nav-galleryViewSessionType" href="galleryViewSessionType.html">GalleryViewSession - 查看器会话</a></li>
 <li><a class="nav-mailClientType" href="mailClientType.html">MailClient - 邮件客户端</a></li>
 <li><a class="nav-mailMessageType" href="mailMessageType.html">MailMessage - 邮件消息</a></li>
+<li><a class="nav-pdfDocumentType" href="pdfDocumentType.html">PdfDocument - PDF 文档对象</a></li>
+<li><a class="nav-pdfViewSessionType" href="pdfViewSessionType.html">PdfViewSession - PDF 查看器会话</a></li>
+<li><a class="nav-xlsxSheetType" href="xlsxSheetType.html">Sheet - 工作表对象</a></li>
+<li><a class="nav-xlsxViewSessionType" href="xlsxViewSessionType.html">SheetViewSession - 表格查看器会话</a></li>
 <li><a class="nav-speechSessionType" href="speechSessionType.html">SpeechSession - 听写会话</a></li>
 <li><a class="nav-speechWakeSessionType" href="speechWakeSessionType.html">SpeechWakeSession - 唤醒会话</a></li>
+<li><a class="nav-xlsxWorkbookType" href="xlsxWorkbookType.html">Workbook - 工作簿对象</a></li>
+<li><a class="nav-xlsxWriterType" href="xlsxWriterType.html">Writer - 写出器对象</a></li>
 <li><a class="nav-webSocketType" href="webSocketType.html">WebSocket</a></li>
 <li><a class="nav-eventEmitterType" href="eventEmitterType.html">EventEmitter - 事件发射器</a></li>
 <li><a class="nav-imageWrapperType" href="imageWrapperType.html">ImageWrapper - 包装图像类</a></li>
@@ -229,8 +241,8 @@
 <div class="line"></div>
 
 <ul>
-<li><a class="nav-http-project-autojs6-com" href="http://project.autojs6.com">GitHub - 应用项目地址</a></li>
-<li><p><a class="nav-http-docs-project-autojs6-com" href="http://docs-project.autojs6.com">GitHub - 文档项目地址</a></p>
+<li><a class="nav-https-github-com-SuperMonster003-AutoJs6" href="https://github.com/SuperMonster003/AutoJs6">GitHub - 应用项目地址</a></li>
+<li><p><a class="nav-https-github-com-SuperMonster003-AutoJs6-Documentation" href="https://github.com/SuperMonster003/AutoJs6-Documentation">GitHub - 文档项目地址</a></p>
 </li>
 <li><p><a class="nav-terminalSessionType" href="terminalSessionType.html">TerminalSession - 终端会话</a></p>
 </li>
@@ -243,7 +255,7 @@
 
     <div id="column1" data-id="ai" class="interior">
         <header>
-            <h1>AutoJs6 文档 - 6.8.0</h1>
+            <h1>AutoJs6 文档 - 6.8.1</h1>
             <div id="gtoc">
                 <p class="index">
                     <a href="index.html" name="toc">索引</a>
@@ -492,7 +504,7 @@
 <!-- runtime-support:end -->
 <p>ai 模块通过 AI Provider 插件目标发起文本生成, 对话, 流式请求和持久会话. 官方 3-Stone AI 插件在同一目录中公开本地模型与用户配置的在线服务, 并负责目标配置, 在线凭据和实际推理. AutoJs6 宿主只负责可信插件发现, 协议协商, 精确目标路由, Binder 生命周期和错误规范化.</p>
 <p><code>ai</code> 与 <code>$ai</code> 指向同一个可调用模块对象. 省略 <code>plugin</code> 和 <code>target</code> 时, 所有生成方法均选择官方 3-Stone AI 插件声明的默认目标. 不会根据目标失败情况自动选择其他本地或在线目标.</p>
-<p>可在 AutoJs6 开发者选项中打开 &quot;AI 服务设置&quot;. 已安装并启用可信插件时会直接打开 3-Stone AI 设置; 其他状态会显示安装, Android 应用启用, 插件中心启用或更新指引. 设置入口是无参数且受插件权限保护的契约, 不传输目标配置或凭据.</p>
+<p>目标配置与在线凭据在 3-Stone AI 插件自身的界面中设置, 可从插件的桌面图标或 &quot;插件中心 &gt; 3-Stone AI &gt; 更多 &gt; 设置 &gt; 跳转到启动页&quot; 打开. AutoJs6 宿主不读取也不传输这些配置或凭据.</p>
 <h2>Node.js, Bun 和 Worker<span><a class="mark" href="#ai_node_js_bun_worker" id="ai_node_js_bun_worker">#</a></span></h2>
 <p>Node.js 主线程和 CommonJS/ESM/嵌套 Worker 提供 <code>require(&#39;ai&#39;)</code>, <code>require(&#39;autojs6:ai&#39;)</code> 和对应 ESM 导入. 主线程的显式 <code>$autojs.ai</code> 指向同一封装. Node.js 项目需声明 <code>ai</code> 能力. Bun 通过 <code>createHostClient()</code> 返回的 <code>host.ai</code> 调用, 需要插件中心单独开启默认关闭的 <code>ai.control</code>; 打包项目需在 <code>hostCapabilities</code> 中声明该授权.</p>
 <p>生成接口覆盖可调用 <code>ai</code>, ask, chat, stream, session, catalog 及会话的 ask/chat/stream/close. 参数解析, 目标选择, 生成设置和 Provider 错误复用宿主 AI 实现. 嵌套的 <code>ai.agent</code> 另提供任务控制和注册脚本通道, 使用下文的独立授权. 三种运行环境均不注入 Rhino 的全局 ai/$ai; Java EventEmitter 原型不属于此封装.</p>
@@ -666,6 +678,8 @@ console.log(await run.result);
 <p>下列签名以 Rhino 为准. Node.js/Bun/Worker 的异步返回值和应用授权见 <a href="#ai_agent">Agent 任务与注册脚本</a>.</p>
 <p><code>result</code> 与 <code>context</code> 要求宿主构建号不低于 <code>5287</code>; 任务控制方法自 <code>5293</code> 起提供, 当前 3-Stove Agent 插件要求宿主构建号不低于 <code>5298</code>. 任务循环由已启用的 3-Stove Agent 插件执行, 模型与设备能力经宿主代理提供. <code>catalog</code>, <code>result</code> 与 <code>context</code> 的宿主侧功能不要求插件在线.</p>
 <p>插件中心是唯一的启用和禁用入口, 宿主抽屉不再提供独立的 Agent 开关. 首次安装官方插件后自动启用且不弹出启用确认; 用户明确禁用的插件在更新后保持禁用. 脚本与插件独立界面在需要时自动建立连接, 自动连接不代替插件中心的启用授权, 不增加开机自启, 不重放已结束或被中断的任务. <code>status()</code> 只读取当前状态, 因此首次使用前的 <code>detached</code> 不表示插件未启用.</p>
+<p>打包应用: AutoJs6 6.8.1 起打包应用不再带 Rhino 的 <code>ai.agent</code> 与 3-Stove Agent 插件对接的实现, 无论设备上是否安装了 3-Stove Agent 插件, 打包应用中的 Rhino 脚本都不能提交或观察 Agent 任务. 打包应用中 <code>ai.agent</code> 仍然存在: <a href="#ai_ai_agent_status">status</a> 返回 <code>state</code> 为 <code>detached</code>, <code>queuedCount</code> 为 <code>0</code>, <code>errorCode</code> 为 <code>PACKAGED_APP_UNAVAILABLE</code> 的快照, <code>reason</code> 说明该功能只在 AutoJs6 中可用; <a href="#ai_ai_agent_result_value">result</a> 与 <a href="#ai_ai_agent_context">context</a> 与 AutoJs6 中相同; <a href="#ai_ai_agent_run_goal_options">run</a>, <a href="#ai_ai_agent_create_options">create</a> 与 <a href="#ai_ai_agent_get_id">get</a> 不论参数如何都抛出 <code>code</code> 为 <code>PACKAGED_APP_UNAVAILABLE</code> 的错误对象, <a href="#ai_ai_agent_list_filter">list</a>, <a href="#ai_ai_agent_catalog_query">catalog</a> 与 <a href="#ai_ai_agent_presets">presets</a> 返回以它拒绝的 Promise, 消息说明该功能只在 AutoJs6 中可用, 例如 <code>ai.agent.run: only available in AutoJs6, not in packaged applications.</code> (文字随打包应用的语言变化). Node.js 与 Bun 的 <code>ai.agent</code> 不受影响, 仍按 <a href="#ai_agent_1">打包应用的 Agent 授权</a> 委托给已安装的 AutoJs6 执行.</p>
+<p>在 3-Stove Agent 任务台点 &quot;连接 AutoJs6&quot; 时, 若 AutoJs6 未在运行而连接请求没有送达 (例如 ColorOS 不允许其他应用在后台启动 AutoJs6), 3-Stove Agent 1.4.1 起会打开 AutoJs6 完成连接 (需要 AutoJs6 6.8.1); 打开任务台时的自动连接不会切换到 AutoJs6.</p>
 <p>3-Stove Agent 要求 Android 7.0 / API 24 或以上. 当前宿主模型代理使用 3-Stone AI 插件中的模型目录; 请先在该插件中配置在线模型或导入本地模型. 插件任务台与悬浮球共用界面中的模型选择, 脚本可通过任务选项指定目标. 其他 Provider 需要宿主另行集成, 不能仅通过 target 指定其组件.</p>
 <p>目标可用仅表示当前允许调用, 不保证模型能完成具体任务或持续输出有效决策. 显式选择的模型调用失败时不会自动换用其他模型. 当前插件支持文本, 可选 OCR 与截图观察, 原生工具调用和受确认控制的动态脚本生成; 具体能力取决于模型与已启用的工具组. 插件界面, 脚本登记和配置示例见 <a href="https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Stove-Agent#readme">3-Stove Agent 使用说明</a>.</p>
 <h3>ai.agent.run(goal, options?)<span><a class="mark" href="#ai_ai_agent_run_goal_options" id="ai_ai_agent_run_goal_options">#</a></span></h3>
@@ -722,7 +736,56 @@ run.result.then((result) =&gt; console.log(result.status, result.summary), conso
 <div class="signature"><ul>
 <li><ins><strong>returns</strong></ins> { <span class="type"><a href="dataTypes.html#datatypes_object">object</a></span> } - 当前链路状态快照</li>
 </ul>
-</div><p>包含 <code>state</code>, <code>queuedCount</code>, 可选 <code>runningRunId</code> 与 <code>errorCode</code>. <code>state</code> 为 <code>detached</code>, <code>attaching</code>, <code>attached</code>, <code>host_unavailable</code> 或 <code>failed</code>. 同步读取不会尝试启用或连接插件.</p>
+</div><p>包含 <code>state</code>, <code>queuedCount</code>, 可选 <code>runningRunId</code>, <code>errorCode</code> 与 <code>reason</code>. <code>state</code> 为 <code>detached</code>, <code>attaching</code>, <code>attached</code>, <code>host_unavailable</code> 或 <code>failed</code>. 同步读取不会尝试启用或连接插件.</p>
+<p><code>errorCode</code> 为 <code>PLUGIN_UNAVAILABLE</code> 时, AutoJs6 6.8.1 起附带 <code>reason</code>, 说明最近一次连接未能建立的原因:</p>
+<table>
+<thead>
+<tr>
+<th>reason</th>
+<th>含义</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>NOT_INSTALLED</code></td>
+<td>未安装 3-Stove Agent</td>
+<td>在插件中心安装</td>
+</tr>
+<tr>
+<td><code>NOT_TRUSTED</code></td>
+<td>插件未授权, 或签名未被确认</td>
+<td>在插件中心授权; 签名未被识别时在 3-Stove Agent 中打开 AutoJs6 以确认</td>
+</tr>
+<tr>
+<td><code>DISABLED</code></td>
+<td>插件在插件中心被关闭, 或应用在系统设置中被停用</td>
+<td>在插件中心启用, 并检查系统设置</td>
+</tr>
+<tr>
+<td><code>NOT_ACTIVATED</code></td>
+<td>插件处于停止状态 (例如安装后从未打开)</td>
+<td>打开一次 3-Stove Agent</td>
+</tr>
+<tr>
+<td><code>INCOMPATIBLE</code></td>
+<td>插件与当前 AutoJs6 版本不兼容</td>
+<td>将两者都更新到最新版本</td>
+</tr>
+<tr>
+<td><code>NO_RESPONSE</code></td>
+<td>插件服务无法绑定, 或连接期间插件进程退出</td>
+<td>在系统设置中允许 3-Stove Agent 自启动和后台运行, 然后重试</td>
+</tr>
+<tr>
+<td><code>REQUEST_DROPPED</code></td>
+<td>插件发来的连接请求未通过身份校验, 或脚本目录设置无效</td>
+<td>将 3-Stove Agent 更新到最新版本后重试</td>
+</tr>
+</tbody>
+</table>
+<p>插件恢复可用后 <code>reason</code> 随之清除; <code>state</code> 为 <code>failed</code> 时保留到下一次连接. 未列出的取值按缺失处理. 同一原因也会在插件发来的连接请求未完成时写入全局日志.</p>
+<p>在打包应用中 (AutoJs6 6.8.1 起), <code>errorCode</code> 固定为 <code>PACKAGED_APP_UNAVAILABLE</code>, <code>state</code> 固定为 <code>detached</code>, <code>reason</code> 为 <code>ai.agent: only available in AutoJs6, not in packaged applications.</code> (文字随打包应用的语言变化), 见 <a href="#ai_agent">ai.agent</a>.</p>
 <h3>ai.agent.result(value)<span><a class="mark" href="#ai_ai_agent_result_value" id="ai_ai_agent_result_value">#</a></span></h3>
 <div class="signature"><ul>
 <li><strong>value</strong> { <span class="type"><a href="dataTypes.html#datatypes_any">any</a></span> } - 可经 <code>JSON.stringify</code> 序列化为 JSON 的结果</li>

@@ -100,10 +100,11 @@ class DocumentationTest(unittest.TestCase):
 
     def test_changed_historical_date_is_rejected(self):
         def change(data):
-            for item in next(iter(data["$data"].values()))["entries"]:
-                if "date" in item:
-                    item["date"] = "2099/12/31"
-                    return
+            for release in data["$data"].values():
+                for item in release["entries"]:
+                    if "date" in item:
+                        item["date"] = "2099/12/31"
+                        return
         self.change_json(".changelog/lang_en.json", change)
         with self.assertRaisesRegex(markdown.MarkdownGenerationError, "date differs"):
             self.check()
@@ -164,23 +165,24 @@ class DocumentationTest(unittest.TestCase):
         rendered = markdown.release_history(chinese)
         self.assertLess(rendered.index(first[0]["text"]), rendered.index("###### 2026/10/05"))
         self.assertEqual(markdown.site_links("[Type](dataTypes#number)"),
-                         "[Type](https://docs.autojs6.com/#/dataTypes?id=number)")
+                         "[Type](https://supermonster003.github.io/AutoJs6-Documentation/#/dataTypes?id=number)")
 
     def test_translated_links_must_preserve_targets(self):
         def change(data):
             item = next(item for version in data["$data"].values() for item in version["entries"]
-                        if "https://docs.autojs6.com" in item.get("text", ""))
-            item["text"] = item["text"].replace("https://docs.autojs6.com", "https://example.com")
+                        if "https://supermonster003.github.io/AutoJs6-Documentation" in item.get("text", ""))
+            item["text"] = item["text"].replace("https://supermonster003.github.io/AutoJs6-Documentation", "https://example.com")
         self.change_json(".changelog/lang_ja.json", change)
         with self.assertRaisesRegex(markdown.MarkdownGenerationError, "link targets differ"):
             self.check()
 
     def test_translated_inline_code_cannot_change(self):
         def change(data):
-            for item in next(iter(data["$data"].values()))["entries"]:
-                if "text" in item and "`oklab`" in item["text"]:
-                    item["text"] = item["text"].replace("`oklab`", "`other`")
-                    return
+            for release in data["$data"].values():
+                for item in release["entries"]:
+                    if "text" in item and "`oklab`" in item["text"]:
+                        item["text"] = item["text"].replace("`oklab`", "`other`")
+                        return
         self.change_json(".changelog/lang_en.json", change)
         with self.assertRaisesRegex(markdown.MarkdownGenerationError, "inline code differs"):
             self.check()

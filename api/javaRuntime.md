@@ -10,12 +10,13 @@ Java 运行时是一个独立安装的 AutoJs6 插件 ([AutoJs6-Plugin-Java-Runt
 
 ## 使用方式
 
-- 启用: JVM 源码运行目前是 AutoJs6 的实验性功能, 需在 AutoJs6 中开启该实验开关, 并为 Java 语言选择本插件作为编译组件; 未开启或未选择时, 运行以错误码 `JVM_SOURCE_EXPERIMENT_DISABLED` 或 `JVM_SOURCE_PROVIDER_NOT_SELECTED` 结束.
+- 启用: 安装插件即可运行, 不需要开启开关或手动选择. AutoJs6 运行 `.java` 文件时, 若只装有一个可用的 Java 编译组件 (与 AutoJs6 签名相同, 导出并启用, 在独立的编译进程中运行), 自动选用它; 同时装有多个可用的 Java 编译组件时不会自动选择, 运行以错误码 `JVM_SOURCE_PROVIDER_NOT_SELECTED` 结束, 只保留一个即可. 自行构建 AutoJs6 时若关闭了构建属性 `autojs.jvmSource.experimental` (发布构建自 6.8.0 起开启), 运行以 `JVM_SOURCE_EXPERIMENT_DISABLED` 结束.
 - 入口: 在编辑器中新建 `.java` 文件并运行. 入口类须为 public 的非抽象类, 实现 AutoJsJvmEntry 并具有 public 无参构造器, 简名默认为 `Main`; 编译结果中只能有一个实现 AutoJsJvmEntry 的具体类.
 - 语言级别: Java 8 (ECJ `-source 8 -target 8`), Android 平台接口以 API 24 为准. Lambda 不属于可运行的范围, 请使用匿名类.
 - 能力: JvmScriptContext 的每项宿主调用都受本次会话协商的能力约束 (控制台输出, 应用启动, 休眠, toast, 剪贴板读与写各自独立); 调用未授予的能力会终止本次执行, 不会静默降级.
 - 返回值: run 的返回值按 JSON 编码后交给宿主, 支持 `null`, `Boolean`, 整数与有限小数, `CharSequence` / `Character`, 键为 `String` 的 `Map`, `Iterable` 与数组 (元素递归遵守同一规则), 编码后最多 64 KiB, 嵌套最多 64 层.
 - 时限: 会话默认 30 秒, 最长 120 秒, 包括编译, DEX 转换与执行; 同一时间只运行一个会话.
+- 打包应用: 打包应用不能使用本插件. AutoJs6 6.8.1 起打包应用不再带 JVM 源码引擎 (本插件与 [Kotlin 运行时](kotlinRuntime) 插件的接入代码), 打包应用中的脚本运行 `.java` 文件 (例如用 [engines.execScriptFile](engines#m-execscriptfile)) 时, 该脚本以错误结束, 控制台显示该功能只在 AutoJs6 中可用, 例如 `Java/Kotlin source code (.java, .kt): only available in AutoJs6, not in packaged applications.` (文字随打包应用的语言变化), 不再提示安装本插件.
 
 ```java
 import org.autojs.plugin.jvmsource.api.AutoJsJvmEntry;

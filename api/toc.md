@@ -8,9 +8,11 @@
 
 <div class="line"></div>
 
-* [Manual - AutoJs6 使用手册](manual)
 - [Runtime APIs - 运行时 API](runtimeApis)
+- [Project Config - 项目配置](projectConfig)
 * [Q & A - 疑难解答](qa)
+- [Upgrade to 6.8 - 从 6.7 升级到 6.8](upgradeTo68)
+- [Companion Pack - 伴生包](companionPack)
 * [Suspicious - 存疑内容](suspicious)
 
 <div class="line"></div>
@@ -23,6 +25,7 @@
 * [Barcode - 条码](barcode)
 * [Base64](base64)
 - [Bundled Libraries - 脚本库](bundledLibraries)
+- [Camera - 相机](camera)
 * [Canvas - 画布](canvas)
 * [Color - 颜色](color)
 - [3-Block Compose](compose)
@@ -31,6 +34,7 @@
 * [Continuation - 续体](continuation)
 * [Converter - 单位转换](cvt)
 * [Crypto - 密文](crypto)
+* [Debugging - 调试](debugging)
 * [Device - 设备](device)
 * [Dialogs - 对话框](dialogs)
 * [E4X](e4x)
@@ -64,6 +68,7 @@
 * [OCR - 光学字符识别](ocr)
 * [OpenCC - 中文转换](opencc)
 - [Pangu - 文本间距](pangu)
+- [PDF - PDF 文档](pdf)
 * [Pinyin - 拼音](pinyin)
 * [Pinyin4j](pinyin4j)
 * [Plugins - 插件](plugins)
@@ -91,6 +96,7 @@
 * [Util - 工具](util)
 * [Web - 万维网](web)
 * [WorkManager - 计划任务兼容接口](workManager)
+* [Xlsx - 表格](xlsx)
 * [YOLO - 目标检测](yolo)
 * [Zip - 压缩文件](zip)
 
@@ -127,8 +133,14 @@
 * [GalleryViewSession - 查看器会话](galleryViewSessionType)
 * [MailClient - 邮件客户端](mailClientType)
 * [MailMessage - 邮件消息](mailMessageType)
+- [PdfDocument - PDF 文档对象](pdfDocumentType)
+- [PdfViewSession - PDF 查看器会话](pdfViewSessionType)
+* [Sheet - 工作表对象](xlsxSheetType)
+* [SheetViewSession - 表格查看器会话](xlsxViewSessionType)
 * [SpeechSession - 听写会话](speechSessionType)
 * [SpeechWakeSession - 唤醒会话](speechWakeSessionType)
+* [Workbook - 工作簿对象](xlsxWorkbookType)
+* [Writer - 写出器对象](xlsxWriterType)
 * [WebSocket](webSocketType)
 * [EventEmitter - 事件发射器](eventEmitterType)
 * [ImageWrapper - 包装图像类](imageWrapperType)
@@ -201,8 +213,8 @@
 
 <div class="line"></div>
 
-* [GitHub - 应用项目地址](http://project.autojs6.com)
-* [GitHub - 文档项目地址](http://docs-project.autojs6.com)
+* [GitHub - 应用项目地址](https://github.com/SuperMonster003/AutoJs6)
+* [GitHub - 文档项目地址](https://github.com/SuperMonster003/AutoJs6-Documentation)
 
 - [TerminalSession - 终端会话](terminalSessionType)
 - [TerminalOpenOptions - 终端选项](terminalOpenOptionsType)

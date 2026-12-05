@@ -50,11 +50,12 @@ exp.test('hello');
 
 ### 提供脚本模块的插件
 
-从 AutoJs6 6.8.0 起, 部分脚本模块由外置的官方应用插件提供. 这些插件不通过 plugins.load 加载: 在插件中心安装并启用兼容的插件后, 对应的全局模块即可使用; 插件缺失或不可用时, 模块方法抛出相应的插件错误, 具体条件见各模块文档.
+从 AutoJs6 6.8.0 起, 部分脚本模块由外置的官方应用插件提供. 这些插件不通过 plugins.load 加载: 在插件中心安装并启用兼容的插件后, 对应的全局模块即可使用; 插件缺失或不可用时, 模块方法抛出相应的插件错误, 具体条件见各模块文档. 从 AutoJs6 6.7 升级时需要安装哪些插件, 常见报错的含义, 以及插件安装失败时的处理办法, 参阅 [从 6.7 升级到 6.8](upgradeTo68).
 
 | 模块 | 提供功能的插件 |
 | --- | --- |
 | [AI - 人工智能](ai) | 3-Stone AI (文本生成与会话), 3-Stove Agent (`ai.agent`) |
+| [Alarms - 闹钟](alarms) (`alarms.system` 除外) | 3-Chime Alarm |
 | [Barcode - 条码](barcode), [QR Code - 二维码](qrcode) | ML Kit Barcode |
 | [3-Block Compose](compose) | 3-Block Compose |
 | `require` 加载的 axios, cheerio, dayjs, i18n, pangu, lodash 与 Node.js 兼容模块, 见 [Bundled Libraries - 脚本库](bundledLibraries) | Bundled Libraries |
@@ -62,19 +63,87 @@ exp.test('hello');
 | [Files - 文件](files#m-batchrename) 的 files.batchRename | Batch Rename |
 | [Gallery - 相册](gallery) | 3-Maple Image |
 | [Installer - 安装器](installer) | 3-Setup Installer |
-| [Mail - 邮件](mail) | Angus Mail |
+| [Mail - 邮件](mail) | 3-Stamp Mail |
 | [OCR - 光学字符识别](ocr) | OCR 插件 |
 | [OpenCC - 中文转换](opencc) | OpenCC 插件 |
+| [PDF - PDF 文档](pdf) | 3-Paper PDF |
 | [Pinyin - 拼音](pinyin) | Pinyin 插件 |
 | [Speech - 语音](speech) | 3-Macaw Speech |
 | [Terminal - 终端](terminal) | 3-Shell Terminal |
+| [Video - 视频](video), [Audio - 音频](audio) (`video.record` 与 `audio.record` 除外) | [3-Slate Studio](threeSlateStudio) |
+| [Xlsx - 表格](xlsx) | 3-Tally Sheet |
 | [YOLO - 目标检测](yolo) | YOLO Provider 插件 |
 
 Bundled Libraries 插件不可用时, `require` 上述名称或读取 axios 等全局对象抛出代码为 `MODULE_NOT_FOUND` 的错误, 错误消息说明如何安装或开启.
 
+AutoJs6 6.8.1 起, 打包应用不再带 [Camera - 相机](camera), [Gallery - 相册](gallery), [Installer - 安装器](installer), [Terminal - 终端](terminal), [YOLO - 目标检测](yolo) 与 [插件工具](#插件工具) 的实现: 这些模块在打包应用中仍然存在, 状态查询返回 "不可用" (如 isAvailable 返回 `false`), 其余调用抛出代码为 `PACKAGED_APP_UNAVAILABLE` 的错误, 与设备上是否安装了对应插件无关, 详见各模块页.
+
+自 AutoJs6 6.8.1 起, Pinyin4j 插件 (1.4.0 及以上) 与 Java Libraries 插件 (1.0.0 及以上) 还导出 Java 包: 安装并启用后, 脚本可以照原名使用 Pinyin4j, Apache Commons Lang3, Apache Commons IO 与 Jackson 的 Java 类, 详见 [官方插件导出的 Java 包](scriptingJava#官方插件导出的-Java-包).
+
 [AutoJs4 Runtime](autojs4Runtime) 插件不提供脚本模块, 它为文件管理器增加 "使用 AutoJs4 运行" 入口.
 
+[3-Probe Debugger](threeProbeDebugger) 插件也不提供脚本模块, 它让电脑上的 VS Code, JetBrains IDE, Neovim 等调试器调试设备上的脚本, 见 [调试脚本 (Debug Scripts)](debugScripts).
+
 语言运行时插件让 AutoJs6 运行其他语言的脚本文件, 它们给脚本的 API 见各自页面: [Python 运行时](pythonRuntime) (`.py`, `autojs6` 包), [Java 运行时](javaRuntime) (`.java`) 与 [Kotlin 运行时](kotlinRuntime) (`.kt`, JVM Entry API), [Lua 运行时](luaRuntime) (`.lua`, `autojs` 模块).
+
+### 插件设置迁移
+
+自 AutoJs6 6.8.1 起, 声明支持设置迁移的官方插件, 其设置随 设置 > 配置 > "管理 AutoJs6 设置" 一同导出与导入, 首批为 3-Macaw Speech 1.5.0, MCP Server 1.3.0 与 3-Stove Agent 1.4.0 及以上版本. 迁移的范围, 敏感设置的处理, 以及插件如何以 common-plugin-api 1.1.0 声明并实现迁移, 参阅 [插件设置迁移](settings#插件设置迁移).
+
+### 插件设置页入口
+
+自 AutoJs6 6.8.1 起, 插件中心的插件设置页 (插件列表项 "更多" 菜单中的 "设置" 打开的页面) 在 "启动" 分组中显示 "打开插件设置页" 一项, 点按后打开插件自身的设置页. AutoJs6 按以下顺序查找插件的设置页:
+
+- 插件在 `AndroidManifest.xml` 的 `application` 中以 meta-data `org.autojs.plugin.SETTINGS_ACTION` 声明的 action.
+- 未声明该 meta-data 的 MCP Server 与 3-Shell Terminal, 按包名使用其原有的设置页 action.
+
+找不到设置页时不显示该项. 插件另有启动页 (`LAUNCHER` 入口) 且与设置页不是同一个 Activity 时, "跳转到启动页" 一项照常显示; 两者都没有时, "跳转到启动页" 显示为 "当前插件没有启动页" 且不可点按.
+
+从插件设置页打开插件自身的设置页时, 若同一任务中已打开该设置页 (例如插件设置页就是从它打开的), AutoJs6 回到那一页并关闭其上的页面, 不再叠加新的页面.
+
+meta-data 的值为 action 字符串. AutoJs6 只在插件自身的包内查找, 该包内须恰好有一个已启用并导出 (`android:exported="true"`) 的 Activity 以默认分类 (`android.intent.category.DEFAULT`) 响应该 action. 该 Activity 可以不受权限保护, 也可以受 `org.autojs.permission.PLUGIN` 保护, 受其他权限保护时不会被采用. 声明无效 (找不到或找到多个 Activity) 时按未声明处理.
+
+```xml
+<application>
+    <meta-data
+        android:name="org.autojs.plugin.SETTINGS_ACTION"
+        android:value="com.example.plugin.action.OPEN_SETTINGS" />
+
+    <activity
+        android:name=".SettingsActivity"
+        android:exported="true"
+        android:permission="org.autojs.permission.PLUGIN">
+        <intent-filter>
+            <action android:name="com.example.plugin.action.OPEN_SETTINGS" />
+            <category android:name="android.intent.category.DEFAULT" />
+        </intent-filter>
+    </activity>
+</application>
+```
+
+AutoJs6 6.8.0 及更早的版本忽略该 meta-data, 因此声明它不需要提高插件要求的 AutoJs6 最低版本. 官方插件 MCP Server, 3-Shell Terminal 与 3-Stove Agent 自各自的下一个版本起同样以该 meta-data 声明设置页; 未声明该 meta-data 的 3-Stove Agent 只显示 "跳转到启动页".
+
+#### 从插件打开插件设置页
+
+自 AutoJs6 6.8.1 起, 官方插件可以从自身的页面打开 AutoJs6 为它保留的插件设置页 (自动检查更新, 发行历史, 关于插件与开发者等): 以 action `org.autojs.autojs6.action.PLUGIN_SETTINGS` 启动 AutoJs6 (`org.autojs.autojs6`) 包内的 Activity, extra `packageName` 为插件自己的包名.
+
+- 该入口受 `org.autojs.permission.PLUGIN` 保护 (signature 级), 只有与 AutoJs6 同签名的官方插件能启动, 其他应用的调用被系统拒绝.
+- AutoJs6 只为插件中心列为已安装插件的包 (含已隐藏的插件) 打开设置页, 标题, 来源等由 AutoJs6 按自己的记录取得, 不读取请求中的其他 extra, 组件名或页面. 包名缺失, 不是包名 (例如组件名) 或不是已安装的插件时, AutoJs6 提示无法打开插件设置页并拒绝请求.
+- 用 `startActivityForResult` 调用时, 打开成功得到 `RESULT_OK`; 被拒绝时得到 `RESULT_CANCELED`, 结果 Intent 的 extra `error` 为 `INVALID_REQUEST` (包名缺失或格式不对) 或 `NOT_A_PLUGIN` (未安装或不是插件).
+- 从 Activity 启动且不加 `FLAG_ACTIVITY_NEW_TASK`, 插件设置页在调用方的任务中打开. 同一任务中最近打开的插件设置页属于该插件时 (例如插件的页面就是从它打开的), AutoJs6 回到那一页并关闭其上的页面, 不再叠加新的页面.
+- AutoJs6 6.8.0 及更早的版本没有该入口. 插件应先解析该 action (清单中声明 `<queries><package android:name="org.autojs.autojs6" /></queries>`), 解析不到时不显示相应的菜单项.
+
+```kotlin
+val intent = Intent("org.autojs.autojs6.action.PLUGIN_SETTINGS")
+    .setPackage("org.autojs.autojs6")
+    .putExtra("packageName", packageName)
+// AutoJs6 6.8.0 及更早的版本解析不到该 action, 此时不显示菜单项.
+if (packageManager.resolveActivity(intent, 0) != null) {
+    startActivity(intent)
+}
+```
+
+上述字面值同时定义在 AutoJs6 源码中 common-plugin-api 的 `AutoJs6PluginSettingsPageContract`.
 
 ## 项目插件
 
@@ -127,6 +196,7 @@ AutoJs6 预置以下 JavaScript 内置对象扩展模块:
 - 图片参数接受 `"screen"` (当前屏幕), 文件路径或 [ImageWrapper](imageWrapperType) 对象; 文件参数接受文件路径; 目录参数接受目录路径, AutoJs6 把目录中的文件交给插件 (例如 YOLO 模型目录中的 model.json, model.ncnn.param 与 model.ncnn.bin). 路径按 [files.path](files#m-path) 解析. 使用 `"screen"` 时, Android 11 及以上且无障碍服务运行中使用无障碍截图, 否则需先调用 [images.requestScreenCapture](image#m-images-requestscreencapture-options).
 - 工具产生的文件 (如图片) 写入调用时 `outputs` 选项指定的路径.
 - 脚本可调用所有已在插件中心授权并启用的插件的工具, 包括用户授权 (非官方) 的插件.
+- 打包应用: AutoJs6 6.8.1 起打包应用不再带插件工具的实现, 无论设备上安装了哪些插件, [plugins.tools.list](#m-toolslist) 与 [plugins.tools.providers](#m-toolsproviders) 都返回空数组, [plugins.tools.call](#m-toolscall) 与 [plugins.tools.callAsync](#m-toolscallasync) 抛出 (或以 Promise 拒绝) `code` 为 `PACKAGED_APP_UNAVAILABLE` 的错误, 消息说明该功能只在 AutoJs6 中可用, 例如 `PACKAGED_APP_UNAVAILABLE: plugins.tools.call: only available in AutoJs6, not in packaged applications.` (说明部分随打包应用的语言变化). Node.js 与 Bun 中错误的 `code` 为 `ERR_AUTOJS6_PLUGIN_TOOLS_PACKAGED_APP_UNAVAILABLE`.
 
 ```js
 let tools = plugins.tools.list();

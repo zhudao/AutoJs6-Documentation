@@ -2,7 +2,9 @@
 
 ---
 
-[AutoJs6](http://project.autojs6.com): 安卓平台 JavaScript 自动化工具.
+> 注: AutoJs6 已于 2026 年 12 月 2 日宣布永久停止维护 ([#603](https://github.com/SuperMonster003/AutoJs6/issues/603)), 6.8.1 是最后一个版本, 本文档以 6.8.1 为准. 源码, 文档与历史讨论保留在 [GitHub](https://github.com/SuperMonster003/AutoJs6). 域名 autojs6.com 在 2027 年 3 月 23 日到期后不再属于本项目, 旧版本应用里的在线文档链接届时失效, 本文档的地址是 [supermonster003.github.io/AutoJs6-Documentation](https://supermonster003.github.io/AutoJs6-Documentation/).
+
+[AutoJs6](https://github.com/SuperMonster003/AutoJs6): 安卓平台 JavaScript 自动化工具.
 
 - 脚本语言: [JavaScript](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/)<br>
 - 脚本引擎: [Rhino](https://github.com/mozilla/rhino/)<br>
@@ -18,7 +20,8 @@
 - 查看 Rhino 引擎兼容性列表
   - [Rhino ES2015 Support](https://mozilla.github.io/rhino/compat/engines.html)
 - 使用 PC (个人计算机) 开发
-  - [AutoJs6 VSCode Extension](http://vscext-project.autojs6.com)
+  - [AutoJs6 VSCode Extension](https://github.com/SuperMonster003/AutoJs6-VSCode-Extension)
+  - [AutoJs6 JetBrains Plugin](https://github.com/SuperMonster003/AutoJs6-JetBrains-Plugin) (IntelliJ IDEA, WebStorm, PyCharm, Android Studio 等)
 - 使用 Node.js 开发
   - [Node.js / Bun 运行时 API](runtimeApis)
 - 使用 TypeScript 开发

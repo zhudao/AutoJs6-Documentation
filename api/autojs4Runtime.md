@@ -2,7 +2,7 @@
 
 <!-- type=misc -->
 
-AutoJs4 运行时是一个独立安装的 AutoJs6 插件 ([AutoJs6-Plugin-AutoJs4-Runtime](https://github.com/SuperMonster003/AutoJs6-Plugin-AutoJs4-Runtime)), 它内嵌 [AutoJs4](https://github.com/SuperMonster003/AutoJs4) 的脚本引擎 (Auto.js 4.1.1 Alpha2 的克隆, Rhino 1.7.7.2, OpenCV 3.4.3), 使 AutoJs6 的文件管理器可以用 AutoJs4 引擎运行一个脚本并对照结果, 无需另外安装 AutoJs4. 本页面自 AutoJs6 6.8.0 (构建 5334) 起适用.
+AutoJs4 运行时是一个独立安装的 AutoJs6 插件 ([AutoJs6-Plugin-AutoJs4-Runtime](https://github.com/SuperMonster003/AutoJs6-Plugin-AutoJs4-Runtime)), 它内嵌 [AutoJs4](https://github.com/SuperMonster003/AutoJs4) 的脚本引擎 (Auto.js 4.1.1 Alpha2 的克隆, Rhino 1.7.7.2, OpenCV 3.4.3), 使 AutoJs6 的文件管理器可以用 AutoJs4 引擎运行一个脚本并对照结果, 无需另外安装 AutoJs4. 它主要给从 Auto.js 4.x 迁移旧脚本的用户对照运行结果用, 只在 AutoJs6 中编写新脚本的一般用户不需要安装. 本页面自 AutoJs6 6.8.0 (构建 5334) 起适用.
 
 本页面不是脚本 API. AutoJs4 运行时没有新增任何全局对象或模块, 脚本内容不需要为它做任何修改.
 
@@ -13,8 +13,8 @@ AutoJs4 运行时是一个独立安装的 AutoJs6 插件 ([AutoJs6-Plugin-AutoJs
 AutoJs4 是 AutoJs6 的行为基准: 除少数特定情况外, 能在 AutoJs4 正常运行的脚本, 在 AutoJs6 上也应正常运行且效果与结果完全一致. 当一个脚本在 AutoJs6 上的表现与预期不同时, 可以用 "使用 AutoJs4 运行" 在同一台设备上立即得到 AutoJs4 的结果:
 
 - 两者一致: 问题通常出在脚本本身或设备环境, 与 AutoJs6 的改动无关.
-- AutoJs4 正常而 AutoJs6 异常: 这是最值得反馈的情形, 见 [差异反馈](#差异反馈).
-- AutoJs4 异常而 AutoJs6 正常: 通常是 AutoJs6 已修复的旧问题, 不需要反馈.
+- AutoJs4 正常而 AutoJs6 异常: 多半是 AutoJs6 的行为差异或缺陷, 见 [已知差异](#已知差异).
+- AutoJs4 异常而 AutoJs6 正常: 通常是 AutoJs6 已修复的旧问题.
 
 ---
 
@@ -81,7 +81,7 @@ AutoJs6 运行时第一行输出 `org.autojs.autojs6`, AutoJs4 运行时输出�
 - 不共享权限: 插件的无障碍服务, 悬浮窗, 存储与截图权限都需要单独授予, 不继承 AutoJs6 的授权; Shizuku 不可用于 AutoJs4 引擎.
 - 不改变 AutoJs4: 插件原样编译 AutoJs4 的引擎模块, 不修补其脚本语义. `armeabi-v7a` 使用 AutoJs4 原版 OpenCV 3.4.3 原生库; 64 位设备使用同一 OpenCV 版本的重编库; `x86` 与 AutoJs4 一样不含 OpenCV.
 - 不参与编辑: 代码补全, 高亮与文档仍以 AutoJs6 为准, AutoJs4 引擎只用于运行.
-- 不用于打包: 打包应用 (inrt) 不包含 AutoJs4 引擎.
+- 不用于打包: 打包应用 (inrt) 不包含 AutoJs4 引擎, AutoJs6 6.8.1 起也不再带本插件的接入代码; "使用 AutoJs4 运行" 与 "使用 AutoJs4 运行并对照" 只在 AutoJs6 中提供.
 - 并发上限: 同时最多运行 16 个 AutoJs4 脚本.
 
 ---
@@ -109,16 +109,16 @@ Auto.js 4 的 Java 类位于 `com.stardust` 包 (如 `com.stardust.pio.PFiles`, 
 
 ---
 
-## 差异反馈
+## 已知差异
 
-发现 "AutoJs4 正常而 AutoJs6 异常" 的差异时, 请先排除下列已知的 "特定情况", 再向 [AutoJs6 的 issue 跟踪器](http://issues.autojs6.com) 反馈:
+发现 "AutoJs4 正常而 AutoJs6 异常" 的差异时, 先排除下列已知的 "特定情况":
 
 - 包名不同: AutoJs4 为 `org.autojs.autojs4` (插件内为其自身包名), AutoJs6 为 `org.autojs.autojs6`, 依赖包名的脚本行为必然不同.
 - Rhino 版本差异带来的语法与内置对象差异 (ES6+ 特性在 AutoJs4 不可用).
 - 已在 AutoJs6 中被明确移除或替换的功能 (如 AutoJs4 的打包插件机制).
 - `targetSdk 28` 与 AutoJs6 的 `targetSdk` 不同所带来的存储, 后台与权限模型差异.
 
-反馈时请附上: 脚本 (或最小复现片段), 两次运行的控制台输出 (AutoJs4 的输出带 `[AutoJs4]` 前缀), 设备型号与 Android 版本, AutoJs6 与插件的版本号.
+AutoJs6 项目已停止维护, 不再处理新的差异报告. 可在 AutoJs6 的 [历史议题](https://github.com/SuperMonster003/AutoJs6/issues) 中搜索相同问题的记录, 或在脚本中绕开该差异.
 
 ---
 

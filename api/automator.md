@@ -78,7 +78,7 @@ Node.js 与 Bun 的导入方式, 异步返回值与授权检查见 [运行时 AP
 ---
 
 <aside class="doc-status doc-status--incomplete" data-marked-by="SuperMonster003" data-marked-on="2022-10-22">
-<p><strong>文档状态:</strong> 此章节仍在补充或完善中.</p>
+<p><strong>文档状态:</strong> 此章节未完成, 项目已停止维护.</p>
 </aside>
 
 ## 简易自动化 (SimpleActionAutomator)
@@ -92,6 +92,31 @@ RootAutomator 通过 Root 或可访问输入设备的 Shizuku 向设备输入系
 ## 自动化配置 (AutomatorConfiguration)
 
 可调用对象 `auto` 用于管理无障碍服务状态, 自动化模式, 事件配置, 窗口过滤器及窗口根节点. 本页后半部分以临时作用域对象 `auto` 列出其成员; 选择器和控件节点的独立参考见 [UiSelector](uiSelectorType) 与 [UiObject](uiObjectType).
+
+## 受限设置 (Restricted settings)
+
+Android 13 (API 33) 起, 系统会把非应用商店方式安装的应用的无障碍服务开关设为受限. 受限时, 系统 "无障碍" 设置中的 AutoJs6 条目在 Android 15 及以上显示为灰色并标注 "由受限设置控制", 在 Android 13 / 14 中点开后弹出 "受限设置" 对话框, 开关都无法打开. 受限状态由系统保存, AutoJs6 未获得 Shizuku 或 Root 权限时无法读取或解除, 因此 `auto()`, `auto.start()` 或 `auto.launchSettings()` 打开系统设置页后, 需要先按下文解除限制, 再打开开关.
+
+受限的条件:
+
+- 通过文件管理器, 浏览器或聊天应用等打开 APK 文件, 经系统 "软件包安装程序" 安装或更新. 通过应用商店安装通常不受限.
+- 受限后再用 `adb install -r` 覆盖安装不会解除限制.
+- Android 13 / 14 中, 解除限制后再次以上述方式更新 AutoJs6 会重新受限. Android 15 及以上解除限制后的更新不再受限, 但卸载后重新安装会再次受限.
+
+解除限制:
+
+1. 在系统 "无障碍" 设置中点一次 AutoJs6 的条目, 关闭弹出的提示.
+2. 打开 AutoJs6 的系统 "应用信息" 页, 点右上角的 "更多" 菜单, 选择 "允许受限设置" (锁屏设有密码时需要验证). HyperOS 中该页面位于 "设置 > 应用设置 > 应用管理 > AutoJs6", 入口名称随系统版本略有不同.
+3. 回到系统 "无障碍" 设置, 打开 AutoJs6 的开关.
+
+不经过系统开关的启用方式 (受限时同样可用):
+
+- ADB: 在电脑上执行 `adb shell pm grant org.autojs.autojs6 android.permission.WRITE_SECURE_SETTINGS`, 授予 "修改安全设置" 权限后, AutoJs6 直接写入系统设置以启用无障碍服务.
+- Shizuku / Root: AutoJs6 获得 Shizuku 或 Root 权限后, 同样可以直接启用无障碍服务. 也可以在 ADB, Shizuku 或 Root 的 Shell 中执行 `cmd appops set org.autojs.autojs6 ACCESS_RESTRICTED_SETTINGS allow` 解除限制.
+
+AutoJs6 6.8.1 起, 从系统 "无障碍" 设置返回后服务仍未启用且安装来源可能受限时, AutoJs6 弹出说明对话框, 提供 "去应用信息", "改用 ADB / Shizuku 启用" 与 "查看说明" 三个入口, 每次安装或更新后最多自动显示一次; 无障碍服务管理器的状态区显示 "受限设置" 一行, 点击可再次查看说明.
+
+AutoJs6 已获得 Shizuku 或 Root 权限时 (优先使用 Shizuku), 上述判断改为经其 Shell 读取系统记录的实际受限状态, 不再按安装来源推测: 确认未受限时不弹出说明对话框, 服务管理器的 "受限设置" 一行显示 "否 (经 Shizuku 核实)" 等; 确认受限时对话框提供 "用 Shizuku 解除" 或 "用 Root 解除" 按钮, 点击后执行 `cmd appops set org.autojs.autojs6 ACCESS_RESTRICTED_SETTINGS allow` 解除限制, 并经同一权限直接启用无障碍服务, 无需再去系统设置页; 解除失败时提示原因并回到原说明. 使用 Root 时, Root 管理器可能弹出授权提示.
 
 ## 工具集与事件驱动等待
 
@@ -773,7 +798,7 @@ ra.tap(100, 200);
 
 # 使用 root 权限点击和滑动的简单命令
 
-注意: 本章节的函数在后续版本很可能有改动! 请勿过分依赖本章节函数的副作用. 推荐使用 `RootAutomator` 代替本章节的触摸函数.
+注意: 请勿过分依赖本章节函数的副作用. 推荐使用 `RootAutomator` 代替本章节的触摸函数.
 
 以下函数均需要 root 权限, 可以实现任意位置的点击, 滑动等.
 
@@ -979,6 +1004,68 @@ console.log(state.hasService, state.isOperational);
 
 包名和 Activity 名称均可用时返回 `packageName/activityName`, 否则返回空字符串.
 
+## 前台应用的判定 (Foreground app)
+
+**`6.8.1`** **`A11Y`**
+
+[currentPackage](global#m-currentpackage) / [currentActivity](global#m-currentactivity) 的 `a11y` 模式以窗口状态事件与系统窗口列表的焦点变化维护前台组件, 已失去焦点或已关闭的窗口补发的事件不会覆盖结果, 焦点切回此前见过的窗口时随即恢复其记录 (维护规则见 [currentPackage(mode?)](global#m-currentpackage)). 需要在脚本中借助 [registerEvent](#m-registerevent) 判定 "是否回到桌面" 时, 系统的无障碍事件有三点需要留意 _[`issue #585`](https://github.com/SuperMonster003/AutoJs6/issues/585)_:
+
+1. 桌面本体与最近任务共用包名. 最近任务 (Recents) 通常由桌面应用提供, 两者的事件只在类名上有差别, 且类名因 ROM 而异 (如同为 `com.android.launcher` 包的 `com.android.launcher.Launcher` 与 `android.widget.ListView`), 只按包名判断会把打开最近任务误判为回到桌面.
+2. 桌面的事件可能晚于应用的事件到达. 从最近任务点击卡片回到应用后, 桌面的窗口事件仍可能持续补发数秒, 此时事件的 `packageName` 并不是真实前台. 事件到达的先后本身就是信号: 应用的事件在后, 说明应用已接管. 监听器中读取 `currentPackage()` 即可避开, 它只在事件窗口确实持有焦点时更新 (**`6.8.1`** 起在监听器中读取到的结果已包含触发它的事件).
+3. 无法匹配时不判定. 类名既不像桌面本体也不像最近任务时, 保持上一次的结论, 不要强行判定. 以 Launcher3 为基础的桌面 (如 Pixel 的 Quickstep) 的最近任务与桌面本体是同一个 Activity, 类名无法区分, 此时只能确定 "已离开应用", 不能确定 "回到桌面本体".
+
+桌面应用的包名用 PackageManager 查询, 不要写死: 各 ROM 的包名不同, 用户也可能更换桌面.
+
+```js
+auto();
+
+/* 已安装的桌面应用包名. 系统设置中的后备桌面 (FallbackHome) 优先级为负, 不计入. */
+let launcherPackages = (() => {
+    let Intent = android.content.Intent;
+    let intent = new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME);
+    let list = context.getPackageManager().queryIntentActivities(intent, 0);
+    let packages = [];
+    for (let i = 0; i < list.size(); i += 1) {
+        let info = list.get(i);
+        if (info.priority >= 0) {
+            packages.push(String(info.activityInfo.packageName));
+        }
+    }
+    return packages;
+})();
+
+let isHomeClass = cls => /(^|\.)(\w*Launcher\w*|\w*Home\w*|Workspace)$/.test(cls);
+let isRecentsClass = cls => /Recents|Quickstep|Overview|TaskView|RecentApps/i.test(cls);
+
+let isOnHome = false;
+
+auto.registerEvent('window_state_changed', e => {
+    let pkg = String(e.packageName || '');
+    let cls = String(e.className || '');
+    if (!launcherPackages.includes(pkg)) {
+        if (pkg === currentPackage()) {
+            isOnHome = false; /* 应用已持有焦点. */
+        }
+        return;
+    }
+    if (currentPackage() !== pkg) {
+        return; /* 桌面的迟到事件, 焦点已在别的应用. */
+    }
+    if (isRecentsClass(cls)) {
+        isOnHome = false; /* 最近任务, 不算回到桌面. */
+    } else if (isHomeClass(cls)) {
+        isOnHome = true;
+    }
+    /* 其他类名 (如弹窗, 列表) 无法判定, 保持上一次的结论. */
+    console.log(`${pkg} / ${cls} -> ${isOnHome ? '桌面' : '非桌面'}`);
+});
+
+events.on('exit', () => auto.removeEvent('window_state_changed'));
+setInterval(() => void 0, 1e3); /* 保持脚本运行. */
+```
+
+只需要知道 "当前是否在某个应用内" 而不关心桌面本体与最近任务的区别时, 省去类名判断, 比较 `launcherPackages.includes(currentPackage())` 即可. 需要更早得到焦点变化时可同时监听 `windows_changed` 事件, 它由系统在窗口列表变化时发出, 不依赖桌面应用自身是否发送事件.
+
 ## [m] clearCache
 
 ### clearCache()
@@ -1085,6 +1172,26 @@ auto.registerEvent('view_scrolled', e => console.log('滚动结束'), { debounce
 尝试启动无障碍服务并阻塞等待服务绑定. 必要时引导用户进入无障碍设置. 超时仍未绑定会中断脚本. 此方法不等待服务进入 `isOperational` 状态, 也不同于返回 Flow 的条件等待 `auto.wait(cond, ...)`.
 
 应在工作线程调用; UI 模式中使用非阻塞入口或将等待放到工作线程.
+
+打包应用使用它自己的无障碍服务, 在系统 "无障碍" 设置里显示为打包应用的名称, 与 AutoJs6 的服务分别开启. **`6.8.1`** 起, 引导进入设置页时的提示也使用当前应用的名称.
+
+"ui" 脚本不要在首行调用 [auto()](#automode) 或此方法: 服务未开启时 `auto()` 会停止脚本, 界面不会显示, 此方法则会阻塞界面线程. 先显示界面, 再在线程中等待:
+
+```js
+"ui";
+
+ui.layout(
+    <vertical padding="16">
+        <text id="status" text="正在等待无障碍服务..."/>
+    </vertical>
+);
+
+threads.start(function () {
+    auto.waitFor();
+    ui.run(() => ui.status.setText("无障碍服务已开启"));
+    app.launch("com.android.settings");
+});
+```
 
 ## auto.setMode(mode)
 

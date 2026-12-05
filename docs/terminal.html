@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
-    <title>终端 (Terminal) | AutoJs6 文档 - 6.8.0</title>
+    <title>终端 (Terminal) | AutoJs6 文档 - 6.8.1</title>
     <link rel="stylesheet" href="assets/fonts.css">
     <link rel="stylesheet" href="assets/style.css">
     <link rel="stylesheet" href="assets/sh.css">
@@ -29,9 +29,11 @@
 <div class="line"></div>
 
 <ul>
-<li><a class="nav-manual" href="manual.html">Manual - AutoJs6 使用手册</a></li>
 <li><a class="nav-runtimeApis" href="runtimeApis.html">Runtime APIs - 运行时 API</a></li>
+<li><a class="nav-projectConfig" href="projectConfig.html">Project Config - 项目配置</a></li>
 <li><a class="nav-qa" href="qa.html">Q &amp; A - 疑难解答</a></li>
+<li><a class="nav-upgradeTo68" href="upgradeTo68.html">Upgrade to 6.8 - 从 6.7 升级到 6.8</a></li>
+<li><a class="nav-companionPack" href="companionPack.html">Companion Pack - 伴生包</a></li>
 <li><a class="nav-suspicious" href="suspicious.html">Suspicious - 存疑内容</a></li>
 </ul>
 <div class="line"></div>
@@ -45,6 +47,7 @@
 <li><a class="nav-barcode" href="barcode.html">Barcode - 条码</a></li>
 <li><a class="nav-base64" href="base64.html">Base64</a></li>
 <li><a class="nav-bundledLibraries" href="bundledLibraries.html">Bundled Libraries - 脚本库</a></li>
+<li><a class="nav-camera" href="camera.html">Camera - 相机</a></li>
 <li><a class="nav-canvas" href="canvas.html">Canvas - 画布</a></li>
 <li><a class="nav-color" href="color.html">Color - 颜色</a></li>
 <li><a class="nav-compose" href="compose.html">3-Block Compose</a></li>
@@ -53,6 +56,7 @@
 <li><a class="nav-continuation" href="continuation.html">Continuation - 续体</a></li>
 <li><a class="nav-cvt" href="cvt.html">Converter - 单位转换</a></li>
 <li><a class="nav-crypto" href="crypto.html">Crypto - 密文</a></li>
+<li><a class="nav-debugging" href="debugging.html">Debugging - 调试</a></li>
 <li><a class="nav-device" href="device.html">Device - 设备</a></li>
 <li><a class="nav-dialogs" href="dialogs.html">Dialogs - 对话框</a></li>
 <li><a class="nav-e4x" href="e4x.html">E4X</a></li>
@@ -86,6 +90,7 @@
 <li><a class="nav-ocr" href="ocr.html">OCR - 光学字符识别</a></li>
 <li><a class="nav-opencc" href="opencc.html">OpenCC - 中文转换</a></li>
 <li><a class="nav-pangu" href="pangu.html">Pangu - 文本间距</a></li>
+<li><a class="nav-pdf" href="pdf.html">PDF - PDF 文档</a></li>
 <li><a class="nav-pinyin" href="pinyin.html">Pinyin - 拼音</a></li>
 <li><a class="nav-pinyin4j" href="pinyin4j.html">Pinyin4j</a></li>
 <li><a class="nav-plugins" href="plugins.html">Plugins - 插件</a></li>
@@ -113,6 +118,7 @@
 <li><a class="nav-util" href="util.html">Util - 工具</a></li>
 <li><a class="nav-web" href="web.html">Web - 万维网</a></li>
 <li><a class="nav-workManager" href="workManager.html">WorkManager - 计划任务兼容接口</a></li>
+<li><a class="nav-xlsx" href="xlsx.html">Xlsx - 表格</a></li>
 <li><a class="nav-yolo" href="yolo.html">YOLO - 目标检测</a></li>
 <li><a class="nav-zip" href="zip.html">Zip - 压缩文件</a></li>
 </ul>
@@ -150,8 +156,14 @@
 <li><a class="nav-galleryViewSessionType" href="galleryViewSessionType.html">GalleryViewSession - 查看器会话</a></li>
 <li><a class="nav-mailClientType" href="mailClientType.html">MailClient - 邮件客户端</a></li>
 <li><a class="nav-mailMessageType" href="mailMessageType.html">MailMessage - 邮件消息</a></li>
+<li><a class="nav-pdfDocumentType" href="pdfDocumentType.html">PdfDocument - PDF 文档对象</a></li>
+<li><a class="nav-pdfViewSessionType" href="pdfViewSessionType.html">PdfViewSession - PDF 查看器会话</a></li>
+<li><a class="nav-xlsxSheetType" href="xlsxSheetType.html">Sheet - 工作表对象</a></li>
+<li><a class="nav-xlsxViewSessionType" href="xlsxViewSessionType.html">SheetViewSession - 表格查看器会话</a></li>
 <li><a class="nav-speechSessionType" href="speechSessionType.html">SpeechSession - 听写会话</a></li>
 <li><a class="nav-speechWakeSessionType" href="speechWakeSessionType.html">SpeechWakeSession - 唤醒会话</a></li>
+<li><a class="nav-xlsxWorkbookType" href="xlsxWorkbookType.html">Workbook - 工作簿对象</a></li>
+<li><a class="nav-xlsxWriterType" href="xlsxWriterType.html">Writer - 写出器对象</a></li>
 <li><a class="nav-webSocketType" href="webSocketType.html">WebSocket</a></li>
 <li><a class="nav-eventEmitterType" href="eventEmitterType.html">EventEmitter - 事件发射器</a></li>
 <li><a class="nav-imageWrapperType" href="imageWrapperType.html">ImageWrapper - 包装图像类</a></li>
@@ -229,8 +241,8 @@
 <div class="line"></div>
 
 <ul>
-<li><a class="nav-http-project-autojs6-com" href="http://project.autojs6.com">GitHub - 应用项目地址</a></li>
-<li><p><a class="nav-http-docs-project-autojs6-com" href="http://docs-project.autojs6.com">GitHub - 文档项目地址</a></p>
+<li><a class="nav-https-github-com-SuperMonster003-AutoJs6" href="https://github.com/SuperMonster003/AutoJs6">GitHub - 应用项目地址</a></li>
+<li><p><a class="nav-https-github-com-SuperMonster003-AutoJs6-Documentation" href="https://github.com/SuperMonster003/AutoJs6-Documentation">GitHub - 文档项目地址</a></p>
 </li>
 <li><p><a class="nav-terminalSessionType" href="terminalSessionType.html">TerminalSession - 终端会话</a></p>
 </li>
@@ -243,7 +255,7 @@
 
     <div id="column1" data-id="terminal" class="interior">
         <header>
-            <h1>AutoJs6 文档 - 6.8.0</h1>
+            <h1>AutoJs6 文档 - 6.8.1</h1>
             <div id="gtoc">
                 <p class="index">
                     <a href="index.html" name="toc">索引</a>
@@ -449,6 +461,7 @@
 <!-- runtime-support:end -->
 <p><code>terminal</code> 模块通过独立的 3-Shell Terminal 插件创建, 显示和驱动交互式系统终端. 全局对象 <code>terminal</code> 与 <code>$terminal</code> 指向同一对象. 本模块自 AutoJs6 6.8.0 提供, 完整脚本 API 需要包含终端模块的构建 (5315 或更新).</p>
 <p>先在插件中心安装并启用 <a href="https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Shell-Terminal">3-Shell Terminal</a>. 插件未安装, 被禁用, 未授权或连接失败时, 会话操作抛出 <a href="terminalErrorType.html">TerminalError</a>, 错误代码为 <code>PLUGIN_UNAVAILABLE</code>; 契约不兼容时为 <code>PLUGIN_INCOMPATIBLE</code>. 可用 <a href="#terminal_m_isavailable">isAvailable</a> 预先探测.</p>
+<p>打包应用: AutoJs6 6.8.1 起打包应用不再带本模块的实现, 无论设备上是否安装了 3-Shell Terminal 插件, 打包应用中的脚本都不能使用终端. 打包应用中 <code>terminal</code> 仍然存在: <a href="#terminal_m_state">state</a> 返回 <code>unavailable</code>, <a href="#terminal_m_isavailable">isAvailable</a> 返回 <code>false</code>, <a href="#terminal_m_isavailableasync">isAvailableAsync</a> 兑现 <code>false</code>, 其余方法 (包括 <code>env</code> 与 <code>npm.run</code>) 抛出 (或以 Promise 拒绝) 错误代码为 <code>PACKAGED_APP_UNAVAILABLE</code> 的 <a href="terminalErrorType.html">TerminalError</a>, 消息说明该功能只在 AutoJs6 中可用, 例如 <code>terminal.exec: only available in AutoJs6, not in packaged applications.</code> (文字随打包应用的语言变化).</p>
 <p>会话在插件进程中以插件自己的 UID 和权限运行. 它不继承宿主的存储授权, 不提供 root 或 Shizuku 权限. 与返回命令执行结果的 <a href="shell.html">shell()</a> 不同, <code>terminal.exec()</code> 返回可显示, 输入和监听的 <a href="terminalSessionType.html">TerminalSession</a>. 需要一次性执行命令并读取结果时可使用 <code>shell()</code>; 需要持续交互或可见会话时使用 <code>terminal</code>.</p>
 <p>同步方法阻塞当前脚本线程, 不可在 Android UI 线程调用. 对应的 <code>Async</code> 方法返回 <a href="https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise">Promise</a>, 结果和事件在发起调用的脚本线程交付. <code>session()</code> 和 <code>state()</code> 仅有同步形态. 同步终端等待期间仍会交付终端事件, 因此 <code>output</code> 监听器可以在 <code>waitFor()</code> 等待时调用 <code>write()</code>.</p>
 <p>脚本退出会取消本脚本的调用, 订阅和回调, 已创建的终端会话继续运行. 关闭 AutoJs6 或离开终端界面也不会主动关闭会话. 插件进程被系统终止时, 会话不能恢复; 前台服务有助于保活, 仍受设备的后台限制影响.</p>
@@ -562,7 +575,7 @@ session.show();
 <ul>
 <li><ins><strong>returns</strong></ins> { <span class="type"><a href="dataTypes.html#datatypes_string">string</a></span> }</li>
 </ul>
-<p>返回 <code>available</code>, <code>not_installed</code>, <code>disabled</code>, <code>incompatible</code> 或 <code>unavailable</code>. <code>disabled</code> 包含 Android 禁用, 插件中心禁用和未授权; <code>unavailable</code> 表示已安装但服务不能正常应答. 插件缺失不会因为缺失本身而抛出异常. 此方法没有 <code>stateAsync</code> 形态.</p>
+<p>返回 <code>available</code>, <code>not_installed</code>, <code>disabled</code>, <code>incompatible</code> 或 <code>unavailable</code>. <code>disabled</code> 包含 Android 禁用, 插件中心禁用和未授权; <code>unavailable</code> 表示已安装但服务不能正常应答. 插件缺失不会因为缺失本身而抛出异常. 此方法没有 <code>stateAsync</code> 形态. AutoJs6 6.8.1 起, 打包应用中返回 <code>unavailable</code>.</p>
 <h2>[m] isAvailable<span><a class="mark" href="#terminal_m_isavailable" id="terminal_m_isavailable">#</a></span></h2>
 <h3>terminal.isAvailable()<span><a class="mark" href="#terminal_terminal_isavailable" id="terminal_terminal_isavailable">#</a></span></h3>
 <p><strong><code>6.8.0</code></strong> <strong><code>Non-UI</code></strong></p>

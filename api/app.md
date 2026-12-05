@@ -18,7 +18,7 @@ Node.js 与 Bun 的导入方式, 异步返回值与授权检查见 [运行时 AP
 ---
 
 <aside class="doc-status doc-status--incomplete" data-marked-by="SuperMonster003" data-marked-on="2022-10-22">
-<p><strong>文档状态:</strong> 此章节仍在补充或完善中.</p>
+<p><strong>文档状态:</strong> 此章节未完成, 项目已停止维护.</p>
 </aside>
 
 app 模块提供一系列函数, 用于使用其他应用, 与其他应用交互. 例如发送意图, 打开文件, 发送邮件等.
@@ -63,34 +63,55 @@ AutoJs6 版本名称, 例如 "3.0.0 Beta".
 
 ## app.launchApp(appName)
 
-- **appName** { [string](dataTypes#string) } 应用名称
+**`Global`**
 
-通过应用名称启动应用. 如果该名称对应的应用不存在, 则返回 false; 否则返回 true. 如果该名称对应多个应用, 则只启动其中某一个.
+- **appName** { [string](dataTypes#string) | [App](appType) } - 应用显示名, 预设别名或应用枚举
+- <ins>**returns**</ins> { [boolean](dataTypes#boolean) } - 是否已找到应用并提交启动请求
 
-该函数也可以作为全局函数使用.
+按应用显示名启动应用. 预设别名和应用枚举先对应到其应用. 找不到该名称的应用, 或该名称的应用都没有启动入口时返回 `false`.
 
-```
+名称对应多个应用时只启动其中一个: **`6.8.1`** 起优先选择有启动入口的应用, 此前取第一个匹配的应用, 它没有启动入口时返回 `false`. [app.getPackageName](#app-getpackagename-name) 不受影响, 仍返回第一个匹配的包名.
+
+应用显示名随 AutoJs6 (或打包应用) 的界面语言而不同. 例如 MIUI 在英文界面下有两个名为 "Settings" 的应用 (com.android.settings 与没有启动入口的 com.xiaomi.misettings), 在简体中文界面下则分别为 "设置" 与 "小米设置".
+
+返回 `true` 只表示启动请求已提交, 界面是否打开见 [启动失败或界面未打开](#启动失败或界面未打开-launch-failures).
+
+```js
 launchApp("AutoJs6");
 ```
 
 ## app.launch(packageName)
 
-- **packageName** { [string](dataTypes#string) } 应用包名
+**`Global`**
 
-通过应用包名启动应用. 如果该包名对应的应用不存在, 则返回 false; 否则返回 true.
+- **packageName** { [string](dataTypes#string) | [App](appType) } - 应用包名, 预设别名或应用枚举
+- <ins>**returns**</ins> { [boolean](dataTypes#boolean) } - 是否已找到启动入口并提交启动请求
 
-该函数也可以作为全局函数使用.
+按应用包名启动应用. 预设别名和应用枚举先转换为对应包名. 应用未安装, 当前应用看不到它, 或它没有启动入口 (没有桌面图标或已停用) 时返回 `false`.
 
-```
-// 启动微信.
+返回 `true` 只表示启动请求已提交, 界面是否打开见 [启动失败或界面未打开](#启动失败或界面未打开-launch-failures).
+
+```js
+/* 启动微信. */
 launch("com.tencent.mm");
 ```
 
 ## app.launchPackage(packageName)
 
-- **packageName** { [string](dataTypes#string) } 应用包名
+**`Global`**
 
-相当于 `app.launch(packageName)`.
+- **packageName** { [string](dataTypes#string) | [App](appType) } - 应用包名, 预设别名或应用枚举
+- <ins>**returns**</ins> { [boolean](dataTypes#boolean) } - 是否已找到启动入口并提交启动请求
+
+等同于 [app.launch(packageName)](#app-launch-packagename).
+
+## 启动失败或界面未打开 (Launch failures)
+
+[app.launch](#app-launch-packagename), [app.launchPackage](#app-launchpackage-packagename) 与 [app.launchApp](#app-launchapp-appname) 在以下情况下返回 `false`, 或返回 `true` 但界面没有打开. **`6.8.1`** 起, 这些情况会在控制台输出警告, 说明原因与处理办法, 返回值不变.
+
+- 包可见性 (Android 11 及以上): 应用只能看到声明过的应用. AutoJs6 声明了 QUERY_ALL_PACKAGES, 能看到所有应用; 打包应用只有在打包页勾选 QUERY_ALL_PACKAGES 时才能看到所有应用, **`6.8.1`** 起不勾选也能看到有桌面图标的应用. 看不到的应用如同未安装: 启动返回 `false`, [app.isInstalled](#m-isinstalled) 返回 `false`, [app.getPackageName](#app-getpackagename-name) 返回 `null`. 需要操作没有桌面图标的应用, 或使用 6.8.0 及之前版本打包时, 在打包页勾选 QUERY_ALL_PACKAGES 后重新打包.
+- 后台启动限制 (Android 10 及以上): 应用在后台时, 系统可能拦截它打开界面的请求, 此时返回 `true` 但界面不打开. 授予 "显示在其他应用的上层" 权限或开启该应用的无障碍服务后可从后台启动; MIUI / HyperOS 还需要允许 "后台弹出界面" (与 Android 版本无关). **`6.8.1`** 起, 缺少这些权限时控制台警告写明缺少哪一项与在系统设置中的授予位置; 打包应用没有声明 SYSTEM_ALERT_WINDOW 时系统设置中无法授予, 警告提示在打包页勾选后重新打包, 参阅 [缺少权限时的表现](projectConfig#缺少权限时的表现).
+- 脚本已停止: 首行调用的 [auto()](automator#automode) 在无障碍服务未开启时会停止脚本, 之后的启动语句不会执行. 打包应用使用它自己的无障碍服务, 参阅 [auto.waitFor](automator#auto-waitfor).
 
 ## [m] launchDual
 
@@ -415,6 +436,8 @@ app.sendEmail({
 
 `target` 为 Intent 时, `options` 用于补充或覆盖 Intent 配置. `target` 为对象时, 两个对象会合并, 且 `options` 中的同名属性优先. 字符串或 URI 只能作为唯一参数.
 
+**`6.8.1`** 起, 打包应用中只能使用两组 Activity 简称: `settings` / `preferences` / `pref` 打开打包应用自己的设置页, `console` / `log` 打开它自己的日志页. 其余简称 (`homepage`, `documentation`, `about`, `build` 等) 对应 AutoJs6 自身的页面, 在打包应用中抛出错误, 错误信息含所传的简称. AutoJs6 中的行为不变. 参阅 [IntentShortFormForActivity](dataTypes#intentshortformforactivity).
+
 Intent 选项除 [app.intent](#app-intent-options) 支持的字段外, 还支持以下启动路由字段:
 
 - **[ dual = false ]** { [boolean](dataTypes#boolean) } - 在非当前用户配置文件中启动, 优先级最高
@@ -428,7 +451,7 @@ app.startActivity('console');
 
 app.startActivity({
     action: 'VIEW',
-    data: 'https://docs.autojs6.com',
+    data: 'https://supermonster003.github.io/AutoJs6-Documentation',
     shizuku: true,
 });
 ```
@@ -436,6 +459,7 @@ app.startActivity({
 > 方法变更记录
 > - 6.6.0 - Intent 选项支持 `dual`.
 > - 6.6.1 - 支持 Intent, URI 和双对象形式, Intent 选项支持 `shizuku`.
+> - 6.8.1 - 打包应用中只支持 `settings` / `preferences` / `pref` 与 `console` / `log` 两组简称, 分别打开打包应用自己的设置页与日志页, 其余简称抛出错误.
 
 ## [m] startDualActivity
 
@@ -447,7 +471,7 @@ app.startActivity({
 - **[ options ]** { [Object](dataTypes#object) } - Intent 补充选项或覆盖选项
 - <ins>**returns**</ins> { [void](dataTypes#void) }
 
-在非当前用户配置文件中启动 Activity. 字符串和 URI 的识别规则与 [app.startActivity](#m-startactivity) 相同. `target` 为 Intent 或对象时可传入第二个选项对象; 对象合并时 `options` 中的同名属性优先.
+在非当前用户配置文件中启动 Activity. 字符串和 URI 的识别规则与 [app.startActivity](#m-startactivity) 相同, 打包应用中可用的 Activity 简称也相同. `target` 为 Intent 或对象时可传入第二个选项对象; 对象合并时 `options` 中的同名属性优先.
 
 双开操作需要可用的 Shizuku 或 Root 权限. `target` 为 Intent 选项对象时, `shizuku` 和 `root` 可用于指定命令执行优先级; 默认优先使用 Shizuku.
 
@@ -504,10 +528,12 @@ context.startActivity(i);
 ```
 app.startActivity({
     packageName: "org.autojs.autojs6",
-    className: "org.autojs.autojs.ui.settings.SettingsActivity_",
+    className: "org.autojs.autojs.ui.settings.PreferencesActivity",
     root: true
 });
 ```
+
+此例只为演示 `root` 的写法. AutoJs6 的设置页本身对外开放, 不用 root 也能打开; 在 AutoJs6 中直接使用 `app.startActivity('settings')` 即可. 打包应用自身没有这个页面 (参阅 [打包应用中没有的 AutoJs6 页面与类](qa#打包应用中没有的-autojs6-页面与类)); 上例写明了 AutoJs6 的包名, 在打包应用中运行时打开的是设备上已安装的 AutoJs6 的设置页.
 
 另外, 关于 intent 的参数如何获取的问题, 一些 intent 是意外发现并且在网络中传播的 (例如跳转 QQ 聊天窗口是因为 QQ 给网页提供了跳转到客服 QQ 的方法), 如果要自己获取活动的 intent 的参数, 可以通过例如 "intent 记录", "隐式启动" 等应用拦截内部 intent 或者查询暴露的 intent. 其中拦截内部 intent 需要 XPosed 框架, 或者可以通过反编译等手段获取参数. 总之, 没有简单直接的方法.
 
@@ -533,7 +559,9 @@ app.startActivity({
     * `inspect_layout_hierarchy` 布局层次分析
     * `inspect_layout_bounds` 布局范围
 
-发送以上特定名称的广播可以触发 AutoJs6 的布局分析, 方便脚本调试. 这些广播在 AutoJs6 发送才有效, 在打包的脚本上运行将没有任何效果.
+发送以上特定名称的广播可以触发布局分析, 方便脚本调试. 布局分析需要已启用的无障碍服务与悬浮窗权限.
+
+打包应用中同样可用 (项目需声明无障碍服务, 参阅 [项目配置 > 打包内容](projectConfig#打包内容)), 打开的是打包应用自己的布局分析窗口. 其菜单中没有 "生成代码", 该功能只在 AutoJs6 中提供 (**`6.8.1`** 起).
 
 ```
 app.sendBroadcast("inspect_layout_bounds");
@@ -565,9 +593,11 @@ app.sendBroadcast("inspect_layout_bounds");
 ```
 shell("am start " + app.intentToShell({
     packageName: "org.autojs.autojs6",
-    className: "org.autojs.autojs.ui.settings.SettingsActivity_"
+    className: "org.autojs.autojs.ui.settings.PreferencesActivity"
 }), true);
 ```
+
+上例以 root 执行 `am start`, 打开 AutoJs6 的设置页. 不带 root 时, 脚本执行的 `am start` 在 Android 11 及以上会被系统拒绝 (参阅 [shell.fromIntent](shell#m-fromintent)).
 
 参见 [intent 参数的规范](https://developer.android.com/studio/command-line/adb#IntentSpec/).
 

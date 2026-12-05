@@ -4,7 +4,7 @@
     {
       "textRaw": "数据类型 (Data Types)",
       "name": "数据类型_(data_types)",
-      "desc": "<hr>\n<aside class=\"doc-status doc-status--incomplete\" data-marked-by=\"SuperMonster003\" data-marked-on=\"2023-02-22\">\n<p><strong>文档状态:</strong> 此章节仍在补充或完善中.</p>\n</aside>\n\n<p>数据类型是用来约束数据的解释.<br>\n本章节的数据类型包括 [ number / void / any / object / 泛型 / 交叉类型 ] 等.</p>\n<blockquote>\n<p>注: 此章节的类型概念与 JavaScript 数据类型 (如 <a href=\"https://developer.mozilla.org/zh-CN/docs/Glossary/Primitive/\">基本类型</a>) 以及 TypeScript 数据类型 (如 <a href=\"https://www.typescriptlang.org/docs/handbook/2/everyday-types.html\">基础类型</a>) 在概念上可能存在出入, 因此仅适用于对文档内容的辅助理解, 不适用于严格的概念参考.</p>\n</blockquote>\n<hr>\n",
+      "desc": "<hr>\n<aside class=\"doc-status doc-status--incomplete\" data-marked-by=\"SuperMonster003\" data-marked-on=\"2023-02-22\">\n<p><strong>文档状态:</strong> 此章节未完成, 项目已停止维护.</p>\n</aside>\n\n<p>数据类型是用来约束数据的解释.<br>\n本章节的数据类型包括 [ number / void / any / object / 泛型 / 交叉类型 ] 等.</p>\n<blockquote>\n<p>注: 此章节的类型概念与 JavaScript 数据类型 (如 <a href=\"https://developer.mozilla.org/zh-CN/docs/Glossary/Primitive/\">基本类型</a>) 以及 TypeScript 数据类型 (如 <a href=\"https://www.typescriptlang.org/docs/handbook/2/everyday-types.html\">基础类型</a>) 在概念上可能存在出入, 因此仅适用于对文档内容的辅助理解, 不适用于严格的概念参考.</p>\n</blockquote>\n<hr>\n",
       "modules": [
         {
           "textRaw": "Boolean",
@@ -294,14 +294,14 @@
         {
           "textRaw": "IntentShortFormForActivity",
           "name": "intentshortformforactivity",
-          "desc": "<p>AutoJs6 内置 Activity 简称字符串类型.</p>\n<p>支持以下值:</p>\n<ul>\n<li><code>settings</code>, <code>preferences</code>, <code>pref</code></li>\n<li><code>documentation</code>, <code>docs</code>, <code>doc</code></li>\n<li><code>console</code>, <code>log</code></li>\n<li><code>homepage</code>, <code>home</code></li>\n<li><code>about</code></li>\n<li><code>build</code></li>\n</ul>\n<p>这些简称可传入 <a href=\"app#m-startactivity\">app.startActivity</a> 或 <a href=\"app#m-startdualactivity\">app.startDualActivity</a>.</p>\n",
+          "desc": "<p>AutoJs6 内置 Activity 简称字符串类型.</p>\n<p>支持以下值:</p>\n<ul>\n<li><code>settings</code>, <code>preferences</code>, <code>pref</code></li>\n<li><code>documentation</code>, <code>docs</code>, <code>doc</code></li>\n<li><code>console</code>, <code>log</code></li>\n<li><code>homepage</code>, <code>home</code></li>\n<li><code>about</code></li>\n<li><code>build</code></li>\n</ul>\n<p>这些简称可传入 <a href=\"app#m-startactivity\">app.startActivity</a> 或 <a href=\"app#m-startdualactivity\">app.startDualActivity</a>.</p>\n<p><strong><code>6.8.1</code></strong> 起, 打包应用中只能使用 <code>settings</code>, <code>preferences</code>, <code>pref</code> (打开打包应用自己的设置页) 与 <code>console</code>, <code>log</code> (打开它自己的日志页). 其余简称对应 AutoJs6 自身的页面, 在打包应用中抛出错误, 错误信息含所传的简称.</p>\n",
           "type": "module",
           "displayName": "IntentShortFormForActivity"
         },
         {
           "textRaw": "IntentUriString",
           "name": "intenturistring",
-          "desc": "<p>可作为 Activity 启动目标的 URI 字符串类型.</p>\n<p>字符串包含 <code>://</code> 时直接作为 URI 使用. 字符串符合网站地址格式但不包含协议时, AutoJs6 自动添加 <code>http://</code> 前缀.</p>\n<pre><code class=\"lang-js\">app.startActivity(&quot;https://docs.autojs6.com&quot;);\napp.startActivity(&quot;docs.autojs6.com&quot;);\n</code></pre>\n",
+          "desc": "<p>可作为 Activity 启动目标的 URI 字符串类型.</p>\n<p>字符串包含 <code>://</code> 时直接作为 URI 使用. 字符串符合网站地址格式但不包含协议时, AutoJs6 自动添加 <code>http://</code> 前缀.</p>\n<pre><code class=\"lang-js\">app.startActivity(&quot;https://github.com/SuperMonster003/AutoJs6&quot;);\napp.startActivity(&quot;github.com/SuperMonster003/AutoJs6&quot;);\n</code></pre>\n",
           "type": "module",
           "displayName": "IntentUriString"
         },
@@ -329,7 +329,7 @@
         {
           "textRaw": "ScriptExecuteActivity",
           "name": "scriptexecuteactivity",
-          "desc": "<p><a href=\"https://developer.android.com/reference/android/app/Activity\">android.app.Activity</a> 的子类.</p>\n<p>ScriptExecuteActivity 是 UI 模式下, 全局对象 activity 的类型:</p>\n<pre><code class=\"lang-js\">&#39;ui&#39;;\nactivity instanceof org.autojs.autojs.execution.ScriptExecuteActivity; // true\n</code></pre>\n<p>一些 activity 相关的示例:</p>\n<pre><code class=\"lang-js\">/* 结束当前 activity. */\nactivity.finish();\n/* 设置状态栏颜色为深红色. */\nactivity.getWindow().setStatusBarColor(colors.toInt(&#39;dark-red&#39;));\n/* 将视图对象作为内容加载. */\nactivity.setContentView(web.newInjectableWebView(&#39;www.github.com&#39;));\n/* 获取顶层窗口的高度. */\nactivity.getWindow().getDecorView().getRootView().getHeight();\n</code></pre>\n<p>因 ScriptExecuteActivity 继承了 android.app.Activity 等非常多的 Java 类, 因此 activity 获得了非常丰富的属性和方法, 详情参阅 <a href=\"https://developer.android.com/reference/android/app/Activity\">Android Docs</a> 及 <a href=\"http://project.autojs6.com/blob/10960ddbee71f75ef80907ad5b6ab42f3e1bf31e/app/src/main/java/org/autojs/autojs/execution/ScriptExecuteActivity.java#L30\">AutoJs6 源码</a>.</p>\n",
+          "desc": "<p><a href=\"https://developer.android.com/reference/android/app/Activity\">android.app.Activity</a> 的子类.</p>\n<p>ScriptExecuteActivity 是 UI 模式下, 全局对象 activity 的类型:</p>\n<pre><code class=\"lang-js\">&#39;ui&#39;;\nactivity instanceof org.autojs.autojs.execution.ScriptExecuteActivity; // true\n</code></pre>\n<p>一些 activity 相关的示例:</p>\n<pre><code class=\"lang-js\">/* 结束当前 activity. */\nactivity.finish();\n/* 设置状态栏颜色为深红色. */\nactivity.getWindow().setStatusBarColor(colors.toInt(&#39;dark-red&#39;));\n/* 将视图对象作为内容加载. */\nactivity.setContentView(web.newInjectableWebView(&#39;www.github.com&#39;));\n/* 获取顶层窗口的高度. */\nactivity.getWindow().getDecorView().getRootView().getHeight();\n</code></pre>\n<p>因 ScriptExecuteActivity 继承了 android.app.Activity 等非常多的 Java 类, 因此 activity 获得了非常丰富的属性和方法, 详情参阅 <a href=\"https://developer.android.com/reference/android/app/Activity\">Android Docs</a> 及 <a href=\"https://github.com/SuperMonster003/AutoJs6/blob/10960ddbee71f75ef80907ad5b6ab42f3e1bf31e/app/src/main/java/org/autojs/autojs/execution/ScriptExecuteActivity.java#L30\">AutoJs6 源码</a>.</p>\n",
           "type": "module",
           "displayName": "ScriptExecuteActivity"
         },
@@ -614,14 +614,14 @@
         {
           "textRaw": "ActivityShortForm",
           "name": "activityshortform",
-          "desc": "<p>AutoJs6 跳转内部 Activity 的页面简称.</p>\n<p>这些简称全部对应于 AutoJs6 内置的 Activity 页面, 如 AutoJs6 的日志页面和设置页面等.</p>\n<pre><code class=\"lang-js\">/* 跳转至 AutoJs6 日志页面. */\napp.startActivity(&#39;console&#39;);\napp.startActivity(&#39;log&#39;); /* 同上. */\n\n/* 跳转至 AutoJs6 主页页面. */\napp.startActivity(&#39;homepage&#39;);\napp.startActivity(&#39;home&#39;); /* 同上. */\n</code></pre>\n<p>支持的全部页面简称:</p>\n<ul>\n<li>日志页面 - <code>console</code> / <code>log</code></li>\n<li>设置页面 - <code>settings</code> / <code>preferences</code> / <code>pref</code></li>\n<li>主页页面 - <code>homepage</code> / <code>home</code></li>\n<li>关于页面 - <code>about</code></li>\n<li>打包页面 - <code>build</code></li>\n<li>文档页面 - <code>documentation</code> / <code>doc</code> / <code>docs</code></li>\n</ul>\n",
+          "desc": "<p>AutoJs6 跳转内部 Activity 的页面简称.</p>\n<p>这些简称全部对应于 AutoJs6 内置的 Activity 页面, 如 AutoJs6 的日志页面和设置页面等.</p>\n<pre><code class=\"lang-js\">/* 跳转至 AutoJs6 日志页面. */\napp.startActivity(&#39;console&#39;);\napp.startActivity(&#39;log&#39;); /* 同上. */\n\n/* 跳转至 AutoJs6 主页页面. */\napp.startActivity(&#39;homepage&#39;);\napp.startActivity(&#39;home&#39;); /* 同上. */\n</code></pre>\n<p>支持的全部页面简称:</p>\n<ul>\n<li>日志页面 - <code>console</code> / <code>log</code></li>\n<li>设置页面 - <code>settings</code> / <code>preferences</code> / <code>pref</code></li>\n<li>主页页面 - <code>homepage</code> / <code>home</code></li>\n<li>关于页面 - <code>about</code></li>\n<li>打包页面 - <code>build</code></li>\n<li>文档页面 - <code>documentation</code> / <code>doc</code> / <code>docs</code></li>\n</ul>\n<p>打包应用中只有日志页面与设置页面两组简称可用, 打开的是打包应用自己的页面; 其余简称抛出错误 (<strong><code>6.8.1</code></strong> 起, 参阅 <a href=\"#intentshortformforactivity\">IntentShortFormForActivity</a>).</p>\n",
           "type": "module",
           "displayName": "ActivityShortForm"
         },
         {
           "textRaw": "BroadcastShortForm",
           "name": "broadcastshortform",
-          "desc": "<p>AutoJs6 可接收的广播行为简称.</p>\n<p>这些简称全部对应于 AutoJs6 可接收的广播行为, 如进行布局范围分析等.</p>\n<pre><code class=\"lang-js\">/* 发送 &quot;布局范围分析&quot; 广播. */\napp.sendBroadcast(&#39;inspect_layout_bounds&#39;);\napp.sendBroadcast(&#39;layout_bounds&#39;); /* 同上. */\napp.sendBroadcast(&#39;bounds&#39;); /* 同上. */\n\n/* 发送 &quot;布局层次分析&quot; 广播. */\napp.sendBroadcast(&#39;inspect_layout_hierarchy&#39;);\napp.sendBroadcast(&#39;layout_hierarchy&#39;);\napp.sendBroadcast(&#39;hierarchy&#39;); /* 同上. */\n</code></pre>\n<p>支持的全部广播行为简称:</p>\n<ul>\n<li>布局范围分析 - <code>inspect_layout_bounds</code> / <code>layout_bounds</code> / <code>bounds</code></li>\n<li>布局层次分析 - <code>inspect_layout_hierarchy</code> / <code>layout_hierarchy</code> / <code>hierarchy</code></li>\n</ul>\n",
+          "desc": "<p>AutoJs6 可接收的广播行为简称.</p>\n<p>这些简称全部对应于 AutoJs6 可接收的广播行为, 如进行布局范围分析等. 打包应用中同样可用, 但布局分析的菜单中没有 &quot;生成代码&quot; (<strong><code>6.8.1</code></strong> 起, 参阅 <a href=\"app#app-sendbroadcast-name\">app.sendBroadcast</a>).</p>\n<pre><code class=\"lang-js\">/* 发送 &quot;布局范围分析&quot; 广播. */\napp.sendBroadcast(&#39;inspect_layout_bounds&#39;);\napp.sendBroadcast(&#39;layout_bounds&#39;); /* 同上. */\napp.sendBroadcast(&#39;bounds&#39;); /* 同上. */\n\n/* 发送 &quot;布局层次分析&quot; 广播. */\napp.sendBroadcast(&#39;inspect_layout_hierarchy&#39;);\napp.sendBroadcast(&#39;layout_hierarchy&#39;);\napp.sendBroadcast(&#39;hierarchy&#39;); /* 同上. */\n</code></pre>\n<p>支持的全部广播行为简称:</p>\n<ul>\n<li>布局范围分析 - <code>inspect_layout_bounds</code> / <code>layout_bounds</code> / <code>bounds</code></li>\n<li>布局层次分析 - <code>inspect_layout_hierarchy</code> / <code>layout_hierarchy</code> / <code>hierarchy</code></li>\n</ul>\n",
           "type": "module",
           "displayName": "BroadcastShortForm"
         },
@@ -1043,6 +1043,48 @@
           "desc": "<p>参阅 <a href=\"galleryViewSessionType\">GalleryViewSession - 查看器会话</a> 类型章节.</p>\n",
           "type": "module",
           "displayName": "GalleryViewSession"
+        },
+        {
+          "textRaw": "PdfDocument",
+          "name": "pdfdocument",
+          "desc": "<p>参阅 <a href=\"pdfDocumentType\">PdfDocument - PDF 文档对象</a> 类型章节.</p>\n",
+          "type": "module",
+          "displayName": "PdfDocument"
+        },
+        {
+          "textRaw": "PdfViewSession",
+          "name": "pdfviewsession",
+          "desc": "<p>参阅 <a href=\"pdfViewSessionType\">PdfViewSession - PDF 查看器会话</a> 类型章节.</p>\n",
+          "type": "module",
+          "displayName": "PdfViewSession"
+        },
+        {
+          "textRaw": "Sheet",
+          "name": "sheet",
+          "desc": "<p>参阅 <a href=\"xlsxSheetType\">Sheet - 工作表对象</a> 类型章节.</p>\n",
+          "type": "module",
+          "displayName": "Sheet"
+        },
+        {
+          "textRaw": "SheetViewSession",
+          "name": "sheetviewsession",
+          "desc": "<p>参阅 <a href=\"xlsxViewSessionType\">SheetViewSession - 表格查看器会话</a> 类型章节.</p>\n",
+          "type": "module",
+          "displayName": "SheetViewSession"
+        },
+        {
+          "textRaw": "Workbook",
+          "name": "workbook",
+          "desc": "<p>参阅 <a href=\"xlsxWorkbookType\">Workbook - 工作簿对象</a> 类型章节.</p>\n",
+          "type": "module",
+          "displayName": "Workbook"
+        },
+        {
+          "textRaw": "Writer",
+          "name": "writer",
+          "desc": "<p>参阅 <a href=\"xlsxWriterType\">Writer - 写出器对象</a> 类型章节.</p>\n",
+          "type": "module",
+          "displayName": "Writer"
         },
         {
           "textRaw": "InstallSource",

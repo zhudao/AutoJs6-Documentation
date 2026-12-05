@@ -41,7 +41,7 @@
             {
               "textRaw": "AutoJs6 特色",
               "name": "autojs6_特色",
-              "desc": "<p>AutoJs6 对以下功能进行了十足的打磨:</p>\n<ul>\n<li>夜间模式</li>\n<li>多语言</li>\n</ul>\n<p>同时对已有模块进行了精心优化及扩展:</p>\n<ul>\n<li><a href=\"color\">颜色 (colors)</a></li>\n<li><a href=\"uiSelectorType\">选择器 (UiSelector)</a></li>\n<li><a href=\"uiObjectType\">控件节点 (UiObject)</a></li>\n<li>... ...</li>\n</ul>\n<p>其中尤其具备 AutoJs6 特色的, 当属 <a href=\"uiSelectorType#m-pickup\">pickup 选择器</a> 及 <a href=\"uiObjectType#m-compass\">compass 控件罗盘</a>.</p>\n<p>关于 AutoJs6 的更多内容, 可参阅 <a href=\"http://changelog.autojs6.com\">项目更新日志</a>.</p>\n",
+              "desc": "<p>AutoJs6 对以下功能进行了十足的打磨:</p>\n<ul>\n<li>夜间模式</li>\n<li>多语言</li>\n</ul>\n<p>同时对已有模块进行了精心优化及扩展:</p>\n<ul>\n<li><a href=\"color\">颜色 (colors)</a></li>\n<li><a href=\"uiSelectorType\">选择器 (UiSelector)</a></li>\n<li><a href=\"uiObjectType\">控件节点 (UiObject)</a></li>\n<li>... ...</li>\n</ul>\n<p>其中尤其具备 AutoJs6 特色的, 当属 <a href=\"uiSelectorType#m-pickup\">pickup 选择器</a> 及 <a href=\"uiObjectType#m-compass\">compass 控件罗盘</a>.</p>\n<p>关于 AutoJs6 的更多内容, 可参阅 <a href=\"https://github.com/SuperMonster003/AutoJs6/blob/master/app/src/main/assets-app/doc/CHANGELOG.md\">项目更新日志</a>.</p>\n",
               "type": "module",
               "displayName": "AutoJs6 特色"
             }
@@ -70,7 +70,7 @@
             {
               "textRaw": "内容难以理解",
               "name": "内容难以理解",
-              "desc": "<p>对于存在阅读障碍的文档内容, 可尝试暂时略过, 继续阅读后续内容.<br>\n当完整阅读一个章节或小节后, 可能对之前略过内容的进一步理解有所帮助.<br>\n也可提交反馈至 GitHub 项目页面, 开发者可能会根据提交的反馈适当调整文档内容.</p>\n",
+              "desc": "<p>对于存在阅读障碍的文档内容, 可尝试暂时略过, 继续阅读后续内容.<br>\n当完整阅读一个章节或小节后, 可能对之前略过内容的进一步理解有所帮助.</p>\n",
               "type": "module",
               "displayName": "内容难以理解"
             }
@@ -85,7 +85,7 @@
             {
               "textRaw": "OCR 特性",
               "name": "ocr_特性",
-              "desc": "<p>AutoJs6 的 OCR 特性是基于 <a href=\"https://developers.google.com/ml-kit?hl=zh-cn\">Google ML Kit</a> 的 <a href=\"https://developers.google.com/ml-kit/vision/text-recognition/android?hl=zh-cn\">文字识别 API</a> 及 <a href=\"https://www.paddlepaddle.org.cn/\">Baidu PaddlePaddle</a> 的 <a href=\"https://github.com/PaddlePaddle/Paddle-Lite\">Paddle Lite</a> 实现的.</p>\n<blockquote>\n<p>注:<br>\nAutoJs6 基于 MLKit 引擎的 <a href=\"http://project.autojs6.com/blob/master/app/src/main/java/org/autojs/autojs/runtime/api/OcrMLKit.kt\">OCR 实现源码</a> 参考自 <a href=\"https://github.com/TonyJiangWJ\">TonyJiangWJ</a> 的 <a href=\"https://github.com/TonyJiangWJ/Auto.js\">Auto.js</a> 项目.<br>\nAutoJs6 基于 Paddle Lite 引擎的 <a href=\"http://project.autojs6.com/blob/master/app/src/main/java/org/autojs/autojs/runtime/api/OcrPaddle.kt\">OCR 实现源码</a> 源自 <a href=\"https://github.com/TonyJiangWJ\">TonyJiangWJ</a> 的 <a href=\"http://pr.autojs6.com/120\">GitHub PR</a>.</p>\n</blockquote>\n<blockquote>\n<p>参阅: <a href=\"ocr\">光学字符识别 (OCR)</a> 模块</p>\n</blockquote>\n",
+              "desc": "<p>AutoJs6 的 OCR 特性是基于 <a href=\"https://developers.google.com/ml-kit?hl=zh-cn\">Google ML Kit</a> 的 <a href=\"https://developers.google.com/ml-kit/vision/text-recognition/android?hl=zh-cn\">文字识别 API</a> 及 <a href=\"https://www.paddlepaddle.org.cn/\">Baidu PaddlePaddle</a> 的 <a href=\"https://github.com/PaddlePaddle/Paddle-Lite\">Paddle Lite</a> 实现的.</p>\n<blockquote>\n<p>注:<br>\nAutoJs6 基于 MLKit 引擎的 <a href=\"https://github.com/SuperMonster003/AutoJs6/blob/master/app/src/main/java/org/autojs/autojs/runtime/api/OcrMLKit.kt\">OCR 实现源码</a> 参考自 <a href=\"https://github.com/TonyJiangWJ\">TonyJiangWJ</a> 的 <a href=\"https://github.com/TonyJiangWJ/Auto.js\">Auto.js</a> 项目.<br>\nAutoJs6 基于 Paddle Lite 引擎的 <a href=\"https://github.com/SuperMonster003/AutoJs6/blob/master/app/src/main/java/org/autojs/autojs/runtime/api/OcrPaddle.kt\">OCR 实现源码</a> 源自 <a href=\"https://github.com/TonyJiangWJ\">TonyJiangWJ</a> 的 <a href=\"https://github.com/SuperMonster003/AutoJs6/pull/120\">GitHub PR</a>.</p>\n</blockquote>\n<blockquote>\n<p>参阅: <a href=\"ocr\">光学字符识别 (OCR)</a> 模块</p>\n</blockquote>\n",
               "type": "module",
               "displayName": "OCR 特性"
             },
@@ -107,7 +107,7 @@
             {
               "textRaw": "定时运行脚本",
               "name": "定时运行脚本",
-              "desc": "<p>脚本右侧菜单 -&gt; 定时任务, 即可定时运行脚本.<br>\n需保持 AutoJs6 后台运行, 包括 [ 自启动白名单 / 忽略电池优化 / 忽略后台活动限制 / 系统多任务保留 ] 等.<br>\n在设备关屏情况下, 可使用 <code>device.wakeUp()</code> 唤醒屏幕.<br>\n但 AutoJs6 暂未提供解锁功能, 因此可能需要根据设备自行设计解锁代码.</p>\n",
+              "desc": "<p>脚本右侧菜单 -&gt; 定时任务, 即可定时运行脚本.<br>\n需保持 AutoJs6 后台运行, 包括 [ 自启动白名单 / 忽略电池优化 / 忽略后台活动限制 / 系统多任务保留 ] 等.<br>\n在设备关屏情况下, 可使用 <code>device.wakeUp()</code> 唤醒屏幕.<br>\n但 AutoJs6 没有提供解锁功能, 因此可能需要根据设备自行设计解锁代码.</p>\n",
               "type": "module",
               "displayName": "定时运行脚本"
             },
@@ -121,6 +121,36 @@
           ],
           "type": "module",
           "displayName": "定时任务"
+        },
+        {
+          "textRaw": "无响应与自动重启",
+          "name": "无响应与自动重启",
+          "desc": "<p>AutoJs6 的主线程负责界面与悬浮窗. 主线程卡住或 AutoJs6 进程被系统冻结时, 界面没有反应, 悬浮窗停止刷新, 日志也不再更新. 下面两种情况的处理方式不同. 进程在开启前台服务时被冻结或被禁止启动, 还会导致应用崩溃, 见 <a href=\"#前台服务启动超时\">前台服务启动超时</a>.</p>\n",
+          "modules": [
+            {
+              "textRaw": "主线程无响应",
+              "name": "主线程无响应",
+              "desc": "<p>脚本在 UI 线程中执行耗时操作或死循环 (如在 <code>ui.post</code> 的回调或界面控件的点击回调中) 时, 主线程无法响应.</p>\n<p>AutoJs6 6.8.1 起:</p>\n<ul>\n<li>主线程 10 秒没有响应时, 写入一份无响应报告, 包括全部线程的调用栈, 运行中的脚本与最近一条日志的时间. 报告最多保留 5 份, 可在 &quot;设置 &gt; 开发者 &gt; 开发者选项 &gt; 诊断报告 &gt; 无响应报告&quot; 中查看, 复制或分享.</li>\n<li>主线程持续无响应达到 &quot;设置 &gt; 脚本运行 &gt; 无响应时自动重启&quot; 所选的时长 (30 秒, 60 秒或 120 秒, 默认 60 秒) 时, 先写入报告, 再自动重启 AutoJs6. 重启后由 &quot;AutoJs6 启动时&quot; 触发的定时任务重新运行, 下次打开 AutoJs6 时提示一次.</li>\n<li>10 分钟内最多自动重启 2 次, 之后只写入报告, 以免脚本一运行就卡住时反复重启.</li>\n<li>选择 &quot;关闭&quot; 时只写入报告, 不会重启.</li>\n<li>调试器已连接或脚本停在断点时不判定为无响应.</li>\n</ul>\n<blockquote>\n<p>注: 自动重启会结束 AutoJs6 进程, 运行中的脚本随之停止. 需要在重启后继续运行的脚本, 可在 &quot;脚本右侧菜单 -&gt; 定时任务&quot; 中添加由 &quot;AutoJs6 启动时&quot; 触发的任务.</p>\n</blockquote>\n",
+              "type": "module",
+              "displayName": "主线程无响应"
+            },
+            {
+              "textRaw": "进程被系统冻结",
+              "name": "进程被系统冻结",
+              "desc": "<p>部分系统会在息屏一段时间后冻结或挂起后台应用的进程. 冻结期间脚本无法运行, 悬浮窗与日志停在冻结前的状态. 这不是主线程无响应, AutoJs6 无法自行察觉或恢复, 直到系统解冻进程 (如重新打开 AutoJs6).</p>\n<p>AutoJs6 6.8.1 起, 进程解冻后会记录冻结的起始时间与时长 (不含设备深度睡眠), 显示在 &quot;无响应报告&quot; 页面的冻结记录中. 冻结只记录, 下次打开 AutoJs6 时不会提示.</p>\n<p>需要在息屏后保持运行时, 可在系统设置中解除对 AutoJs6 的后台限制, 包括 [ 允许自启动 / 忽略电池优化 / 允许后台高耗电 / 在最近任务中锁定 ] 等 (名称因系统而异), 并在 AutoJs6 主页侧拉菜单中开启 &quot;前台服务&quot;.</p>\n",
+              "type": "module",
+              "displayName": "进程被系统冻结"
+            },
+            {
+              "textRaw": "前台服务启动超时",
+              "name": "前台服务启动超时",
+              "desc": "<p>开启 &quot;前台服务&quot; (AutoJs6 主页侧拉菜单, 或打包应用设置页中的同名开关) 约 10 秒后应用崩溃, 崩溃日志的开头为:</p>\n<pre><code class=\"lang-text\">android.app.ForegroundServiceDidNotStartInTimeException: Context.startForegroundService() did not then call Service.startForeground(): ServiceRecord{... org.autojs.autojs.external.foreground.AppForegroundService}\n</code></pre>\n<p>Android 11 及以下的异常名为 <code>android.app.RemoteServiceException</code>, 消息相同.</p>\n<p>应用请求启动前台服务后, 须在系统规定的时限 (约 10 秒) 内调用 <code>startForeground()</code>, 否则系统抛出上述异常并结束应用. 第三方启动管理或冻结工具 (如 Shizuku Next 的 &quot;禁止启动&quot;, 绿色守护, 冰箱, 小黑屋) 以及部分厂商的省电策略, 会在这段时间内冻结或拦截应用进程, 使其来不及执行到 <code>startForeground()</code>. 该异常由系统在应用主线程的消息中抛出, 调用栈中没有 AutoJs6 的代码, 应用无法捕获, 也无法提前察觉.</p>\n<p>处理办法: 在这类工具与系统的省电设置中, 把 AutoJs6 (使用打包应用时为该应用) 加入例外, 不要冻结或禁止启动, 然后重新开启 &quot;前台服务&quot;. 系统设置中的后台限制可参阅上一节 <a href=\"#进程被系统冻结\">进程被系统冻结</a> <em><a href=\"https://github.com/SuperMonster003/AutoJs6/issues/592\"><code>issue #592</code></a></em>.</p>\n<blockquote>\n<p>注: 这与缺少前台服务权限无关. 打包应用缺少前台服务所需的权限时, 开启 &quot;前台服务&quot; 的表现见 <a href=\"projectConfig#始终保留的前台服务权限\">项目配置 &gt; 始终保留的前台服务权限</a>.</p>\n</blockquote>\n",
+              "type": "module",
+              "displayName": "前台服务启动超时"
+            }
+          ],
+          "type": "module",
+          "displayName": "无响应与自动重启"
         },
         {
           "textRaw": "脚本执行差异",
@@ -151,7 +181,7 @@
             {
               "textRaw": "不同的 AutoJs6 版本",
               "name": "不同的_autojs6_版本",
-              "desc": "<p>随着 AutoJs6 版本的更新, 一些 <code>API</code> 可能出现 [ 新增 / 修改 / 废弃 / 移除 ] 等操作.</p>\n<p>当升级 AutoJs6 后, 某个或某些 <code>API</code> 出现异常时, 可查询应用文档并定位到相关章节, 根据文档的提示排查并解决上述问题.</p>\n<p>如问题仍未解决, 可在项目的 GitHub 议题页面提交 <a href=\"#反馈\">反馈</a>.</p>\n",
+              "desc": "<p>随着 AutoJs6 版本的更新, 一些 <code>API</code> 可能出现 [ 新增 / 修改 / 废弃 / 移除 ] 等操作.</p>\n<p>当升级 AutoJs6 后, 某个或某些 <code>API</code> 出现异常时, 可查询应用文档并定位到相关章节, 根据文档的提示排查并解决上述问题.</p>\n<p>如问题仍未解决, 可在 GitHub 的 <a href=\"#源码与历史讨论\">历史讨论</a> 中搜索相关记录.</p>\n",
               "type": "module",
               "displayName": "不同的 AutoJs6 版本"
             }
@@ -162,7 +192,7 @@
         {
           "textRaw": "打包应用",
           "name": "打包应用",
-          "desc": "<p>AutoJs6 打包功能尚不完善, 打包应用与 AutoJs6 主应用可能有较大的功能和界面差异.</p>\n<p>AutoJs6 开发者暂不考虑参与打包功能相关的开发工作, 目前以 <a href=\"https://github.com/LZX284\">LZX284</a> 为主要贡献者进行打包功能的开发及维护, 后续将继续由其他开发者贡献相关代码.</p>\n",
+          "desc": "<p>AutoJs6 打包功能并不完善, 打包应用与 AutoJs6 主应用可能有较大的功能和界面差异.</p>\n<p>打包功能主要由 <a href=\"https://github.com/LZX284\">LZX284</a> 贡献开发.</p>\n",
           "modules": [
             {
               "textRaw": "图片等资源共同打包及多脚本打包",
@@ -174,16 +204,23 @@
             {
               "textRaw": "打包应用不显示主界面",
               "name": "打包应用不显示主界面",
-              "desc": "<p>需使用 &quot;项目&quot; 功能.<br>\n新建项目后, 在项目目录 <code>project.json</code> 文件中增加以下条目:</p>\n<pre><code class=\"lang-json\">{\n  &quot;launchConfig&quot;: {\n    &quot;hideLogs&quot;: true\n  }\n}\n</code></pre>\n<p>例如:</p>\n<pre><code class=\"lang-json\">{\n  &quot;name&quot;: &quot;First-Project&quot;,\n  &quot;versionName&quot;: &quot;1.0.0&quot;,\n  &quot;versionCode&quot;: 1,\n  &quot;packageName&quot;: &quot;org.autojs.example.first&quot;,\n  &quot;main&quot;: &quot;main.js&quot;,\n  &quot;launchConfig&quot;: {\n    &quot;hideLogs&quot;: true\n  }\n}\n</code></pre>\n",
+              "desc": "<p>需使用 &quot;项目&quot; 功能.<br>\n新建项目后, 在项目目录 <code>project.json</code> 文件中增加以下条目:</p>\n<pre><code class=\"lang-json\">{\n  &quot;launchConfig&quot;: {\n    &quot;logsVisible&quot;: false\n  }\n}\n</code></pre>\n<p>例如:</p>\n<pre><code class=\"lang-json\">{\n  &quot;name&quot;: &quot;First-Project&quot;,\n  &quot;versionName&quot;: &quot;1.0.0&quot;,\n  &quot;versionCode&quot;: 1,\n  &quot;packageName&quot;: &quot;org.autojs.example.first&quot;,\n  &quot;main&quot;: &quot;main.js&quot;,\n  &quot;launchConfig&quot;: {\n    &quot;logsVisible&quot;: false\n  }\n}\n</code></pre>\n<p>也可以在打包页的 &quot;运行配置&quot; 中取消勾选 &quot;启动时显示日志&quot;. 已安装的打包应用以其设置页的 &quot;不显示主界面&quot; 开关为准 (参阅 <a href=\"projectConfig#launchconfig-1\">项目配置 &gt; launchConfig</a>).</p>\n<blockquote>\n<p>注: 旧版文档使用的 <code>&quot;hideLogs&quot;: true</code> 与 <code>&quot;logsVisible&quot;: false</code> 含义相同, 但 AutoJs6 6.8.1 之前用 hideLogs 写的值在打包出的应用中与写法相反, 每保存一次 project.json (包括打包) 也翻转一次, 建议改用 logsVisible (参阅 <a href=\"projectConfig#反向别名\">项目配置 &gt; 反向别名</a>).</p>\n</blockquote>\n",
               "type": "module",
               "displayName": "打包应用不显示主界面"
             },
             {
               "textRaw": "打包应用的共享存储权限",
               "name": "打包应用的共享存储权限",
-              "desc": "<p><strong><code>6.8.0</code></strong></p>\n<p><code>project.json</code> 中的 <code>launchConfig.requiresSharedStorage</code> 是布尔值, 默认 <code>false</code>. 打包界面的 &quot;启动需要共享存储访问&quot; 选项与此字段对应, 可随打包配置保存.</p>\n<pre><code class=\"lang-json\">{\n  &quot;launchConfig&quot;: {\n    &quot;requiresSharedStorage&quot;: true\n  }\n}\n</code></pre>\n<p>此选项适用于启动后需要直接读写 <code>/sdcard/Download</code> 等共享路径的项目. 打包资源会解包到应用私有目录, 仅使用这些资源或应用专属文件的脚本无需开启. 通过系统文件选择器或 MediaStore 访问文件的项目, 应按相应接口的授权规则处理, 无需仅为这些访问开启此选项. 打包器不会分析脚本代码来推断文件访问需求.</p>\n<table>\n<thead>\n<tr>\n<th>配置或状态</th>\n<th>启动行为</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>requiresSharedStorage: false</code> 或未配置</td>\n<td>不在启动时申请存储权限, 直接执行脚本. 运行中的共享路径访问仍受 Android 权限限制</td>\n</tr>\n<tr>\n<td><code>requiresSharedStorage: true</code>, 已有可用授权</td>\n<td>执行脚本</td>\n</tr>\n<tr>\n<td><code>requiresSharedStorage: true</code>, 缺少授权</td>\n<td>显示存储说明并暂停启动; 取消或拒绝授权不会执行脚本</td>\n</tr>\n<tr>\n<td>从系统权限设置返回</td>\n<td>重新检查实际权限; 返回设置页本身不代表授权成功</td>\n</tr>\n<tr>\n<td>缺少 Manifest 权限声明</td>\n<td>提示作者重新打包并包含所需权限</td>\n</tr>\n</tbody>\n</table>\n<p>Android 11 及以上使用 &quot;所有文件访问&quot; 设置. Android 10 及以下申请旧存储运行时权限, 无法再次弹出授权框时进入应用设置. 旧安装仍具有可用的传统存储访问权限时, 可直接继续启动. &quot;所有文件访问&quot; 不允许访问其他应用的私有目录, 也不保证可访问不可用的卷或任意受限路径.</p>\n<p>如果自定义了打包权限列表, 跨系统支持需要保留 <code>READ_EXTERNAL_STORAGE</code>, <code>WRITE_EXTERNAL_STORAGE</code> 和 <code>MANAGE_EXTERNAL_STORAGE</code> 对应的 Android 权限声明. 勾选启动选项不会自动修改权限列表. 更新旧项目后, 作者应按其实际共享路径需求设置此字段, 并验证原有文件能否访问.</p>\n<p>同时关闭桌面入口时, 缺少必要存储权限期间会保留桌面入口供用户恢复. 授权后重新启动会应用原有隐藏设置; 也可从打包应用设置页点击 &quot;运行脚本&quot;. 开机入口缺少权限时记录停止原因, 保留恢复入口, 不自动弹出授权页面. 存储授权不会豁免开机启动, 后台服务或音频播放的其他系统限制.</p>\n",
+              "desc": "<p><strong><code>6.8.0</code></strong></p>\n<p><code>project.json</code> 中的 <a href=\"projectConfig#launchconfigrequiressharedstorage\">launchConfig.requiresSharedStorage</a> 是布尔值, 默认 <code>false</code>. 打包界面的 &quot;启动需要共享存储访问&quot; 选项与此字段对应, 可随打包配置保存.</p>\n<pre><code class=\"lang-json\">{\n  &quot;launchConfig&quot;: {\n    &quot;requiresSharedStorage&quot;: true\n  }\n}\n</code></pre>\n<p>此选项适用于启动后需要直接读写 <code>/sdcard/Download</code> 等共享路径的项目. 打包资源会解包到应用私有目录, 仅使用这些资源或应用专属文件的脚本无需开启. 通过系统文件选择器或 MediaStore 访问文件的项目, 应按相应接口的授权规则处理, 无需仅为这些访问开启此选项. 打包器不会分析脚本代码来推断文件访问需求.</p>\n<table>\n<thead>\n<tr>\n<th>配置或状态</th>\n<th>启动行为</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>requiresSharedStorage: false</code> 或未配置</td>\n<td>不在启动时申请存储权限, 直接执行脚本. 运行中的共享路径访问仍受 Android 权限限制</td>\n</tr>\n<tr>\n<td><code>requiresSharedStorage: true</code>, 已有可用授权</td>\n<td>执行脚本</td>\n</tr>\n<tr>\n<td><code>requiresSharedStorage: true</code>, 缺少授权</td>\n<td>显示存储说明并暂停启动; 取消或拒绝授权不会执行脚本</td>\n</tr>\n<tr>\n<td>从系统权限设置返回</td>\n<td>重新检查实际权限; 返回设置页本身不代表授权成功</td>\n</tr>\n<tr>\n<td>缺少 Manifest 权限声明</td>\n<td>提示作者重新打包并包含所需权限</td>\n</tr>\n</tbody>\n</table>\n<p>Android 11 及以上使用 &quot;所有文件访问&quot; 设置. Android 10 及以下申请旧存储运行时权限, 无法再次弹出授权框时进入应用设置. 旧安装仍具有可用的传统存储访问权限时, 可直接继续启动. &quot;所有文件访问&quot; 不允许访问其他应用的私有目录, 也不保证可访问不可用的卷或任意受限路径.</p>\n<p>如果自定义了打包权限列表, 跨系统支持需要保留 <code>READ_EXTERNAL_STORAGE</code>, <code>WRITE_EXTERNAL_STORAGE</code> 和 <code>MANAGE_EXTERNAL_STORAGE</code> 对应的 Android 权限声明. 勾选启动选项不会自动修改权限列表. 更新旧项目后, 作者应按其实际共享路径需求设置此字段, 并验证原有文件能否访问.</p>\n<p>同时关闭桌面入口时, 缺少必要存储权限期间会保留桌面入口供用户恢复. 授权后重新启动会应用原有隐藏设置; 也可从打包应用设置页点击 &quot;运行脚本&quot;. 开机入口缺少权限时记录停止原因, 保留恢复入口, 不自动弹出授权页面. 存储授权不会豁免开机启动, 后台服务或音频播放的其他系统限制.</p>\n",
               "type": "module",
               "displayName": "打包应用的共享存储权限"
+            },
+            {
+              "textRaw": "打包应用中没有的 AutoJs6 页面与类",
+              "name": "打包应用中没有的_autojs6_页面与类",
+              "desc": "<p><strong><code>6.8.1</code></strong></p>\n<p>打包应用只带运行脚本所需的部分. AutoJs6 自身的页面 (主页, 文件管理, 代码编辑器, 设置, 文档, 打包页等), 以及桌面小部件, 快捷方式, 快捷设置磁贴与 Tasker 插件, 都不在打包应用中. 打包应用有自己的日志页与设置页.</p>\n<p>AutoJs6 6.8.1 起, 这些页面与功能的代码, 资源与文字也不再打进打包应用 (此前虽然打进了打包应用, 但其中的页面没有在打包应用中声明, 无法打开), 模板因此约小 4.8 MiB (参阅 <a href=\"projectConfig#打包内容\">项目配置 &gt; 打包内容</a>). 对脚本的影响:</p>\n<ul>\n<li>按类名引用 AutoJs6 的界面类 (例如 <code>org.autojs.autojs.ui</code> 下的类) 时, 在打包应用中得到的是 Java 包对象而不是类: 用它创建对象或调用静态方法时抛出 TypeError, 传给 importClass 时抛出 &quot;must be called with a class&quot; 错误.</li>\n<li>这些类不是 AutoJs6 的公开 API, 在 AutoJs6 中也可能随版本变化, 脚本不应依赖它们.</li>\n<li>需要判断时, 可以检查 <code>typeof</code> 的结果: 类存在时为 <code>&quot;function&quot;</code>, 不存在时为 <code>&quot;object&quot;</code> (Java 包对象).</li>\n</ul>\n<pre><code class=\"lang-js\">let MainActivity = Packages.org.autojs.autojs.ui.main.MainActivity;\nif (typeof MainActivity !== &#39;function&#39;) {\n    console.log(&#39;当前应用中没有这个类&#39;);\n}\n</code></pre>\n<p>替代做法:</p>\n<ul>\n<li>打开页面: <a href=\"app#m-startactivity\">app.startActivity</a> 在打包应用中可以用 <code>settings</code> (<code>preferences</code>, <code>pref</code>) 与 <code>console</code> (<code>log</code>) 打开打包应用自己的设置页与日志页, 其他页面简称抛出错误. 打开系统页面或其他应用时使用 Intent (例如指定 action 与 data).</li>\n<li><a href=\"console#m-launch\">console.launch</a> 在打包应用中没有效果, 改用 <code>app.startActivity(&#39;console&#39;)</code>.</li>\n<li>布局分析 (参阅 <a href=\"app#app-sendbroadcast-name\">app.sendBroadcast</a>) 在打包应用中可用, 但菜单中没有 &quot;生成代码&quot;, 该功能只在 AutoJs6 中提供.</li>\n<li>运行时编译: 打包应用不带 TypeScript 编译器与 R8 编译器的接入代码, 脚本在运行时编译 TypeScript, 调用 <a href=\"runtime#m-loadjarwithr8\">runtime.loadJarWithR8</a> 或 <a href=\"runtime#m-retracer8stack\">runtime.retraceR8Stack</a> 时抛出异常, 说明该功能只在 AutoJs6 中可用. 项目中的 TypeScript 在打包时已编译为 JavaScript, 打包应用直接运行编译结果. 加载运行时才得到的 class jar 照旧由打包时的 &quot;运行时 DEX 编译&quot; 决定 (参阅 <a href=\"projectConfig#运行时-dex-编译\">项目配置 &gt; 运行时 DEX 编译</a>).</li>\n<li>打包: 打包应用中没有打包功能, 用 AutoJs6 的 ApkBuilder 类打包时抛出异常, 请在 AutoJs6 中打包.</li>\n<li>其他语言的脚本引擎: Python, Lua, QuickJS, Java 与 Kotlin 脚本由各自的运行时插件执行, 打包应用不能使用这些插件, AutoJs6 6.8.1 起也不再带它们 (以及 AutoJs4 Runtime 插件) 的接入代码. 打包应用中的脚本运行 <code>.py</code> 文件时立即抛出异常, 运行 <code>.lua</code>, <code>.java</code> 或 <code>.kt</code> 文件或以 <code>&quot;quickjs&quot;;</code> 指令开头的脚本时, 该脚本以错误结束; 消息都说明该功能只在 AutoJs6 中可用, 例如 <code>Lua scripts: only available in AutoJs6, not in packaged applications.</code>. Python 项目与类型为 <code>&quot;quickjs&quot;</code> 的项目不能打包 (参阅 <a href=\"projectConfig#type\">项目配置 &gt; type</a>), 打包应用中的脚本请使用 JavaScript (Rhino).</li>\n<li>插件提供的部分模块: AutoJs6 6.8.1 起打包应用不再带 <a href=\"camera\">camera</a>, <a href=\"gallery\">gallery</a>, <a href=\"terminal\">terminal</a>, <a href=\"yolo\">yolo</a>, <a href=\"installer\">installer</a> 与 <a href=\"plugins#插件工具\">plugins.tools</a> 的实现, 与设备上是否安装了对应插件无关. 这些模块在打包应用中仍然存在, 状态查询返回 &quot;不可用&quot; (isAvailable 一类返回 <code>false</code>, <code>terminal.state</code> 返回 <code>unavailable</code>, <code>installer.status</code> 返回 <code>{ available: false, reason }</code>, <code>installer.authorizer.available</code> 与 <code>plugins.tools.list</code> / <code>providers</code> 返回空数组), 其余调用抛出 (Node.js 与 Bun 中以 Promise 拒绝) <code>code</code> 为 <code>PACKAGED_APP_UNAVAILABLE</code> 的错误, 消息说明该功能只在 AutoJs6 中可用, 例如 <code>camera.open: only available in AutoJs6, not in packaged applications.</code>. 需要同时在 AutoJs6 与打包应用中运行的脚本, 先检查状态查询的结果再调用.</li>\n<li>需要插件的部分功能: AutoJs6 6.8.1 起打包应用也不再带 <a href=\"alarms\">alarms</a>, <a href=\"video\">video</a>, <a href=\"audio\">audio</a>, <a href=\"files#m-batchrename\">files.batchRename</a> 与 Rhino 的 <a href=\"ai#aiagent\">ai.agent</a> 中需要插件的实现, 与设备上是否安装了对应插件无关. 不需要插件的部分照常可用: <a href=\"alarms#p-system\">alarms.system</a>, <a href=\"video#m-record\">video.record</a> 与 <a href=\"audio#m-record\">audio.record</a> 与 AutoJs6 中相同, <code>files.batchRename</code> 的历史成员按撤销日志为空时的结果应答 (<code>history</code> 返回 <code>[]</code>, <code>undo</code> 抛出 <code>UNDO_UNAVAILABLE</code>), Node.js 与 Bun 的 <code>ai.agent</code> 仍委托给已安装的 AutoJs6 执行. 其余部分与上一条相同: <code>isAvailable</code> 返回 <code>false</code>, Rhino 的 <code>ai.agent.status()</code> 返回 <code>errorCode</code> 为 <code>PACKAGED_APP_UNAVAILABLE</code> 的状态, 其余调用抛出 (Node.js 与 Bun 中以 Promise 拒绝) <code>code</code> 为 <code>PACKAGED_APP_UNAVAILABLE</code> 的错误, 例如 <code>video.trim: only available in AutoJs6, not in packaged applications.</code>. 各模块的细节见各页的 &quot;打包应用&quot; 一段.</li>\n<li>其他功能使用 AutoJs6 提供的脚本 API, 不调用 AutoJs6 的内部类.</li>\n</ul>\n<p>只供 AutoJs6 页面使用的几个库 (ZXing, LicensesDialog, JDeferred 等) 同样不在打包应用中, 用到时错误消息之后附带说明; 库的清单与 ZXing 的替代办法见 <a href=\"scriptingJava#打包应用不包含的库\">打包应用不包含的库</a>.</p>\n",
+              "type": "module",
+              "displayName": "打包应用中没有的 AutoJs6 页面与类"
             }
           ],
           "type": "module",
@@ -197,11 +234,11 @@
           "displayName": "代码转换"
         },
         {
-          "textRaw": "反馈",
-          "name": "反馈",
-          "desc": "<p>如有任何问题或建议, 可在 GitHub 项目议题页面发起新的反馈.</p>\n<p>关于 <strong>应用文档</strong> 的反馈:<br>\n<a href=\"http://docs-issues.autojs6.com\">http://docs-issues.autojs6.com</a></p>\n<p>关于 <strong>AutoJs6</strong> 的反馈:<br>\n<a href=\"http://issues.autojs6.com\">http://issues.autojs6.com</a></p>\n",
+          "textRaw": "源码与历史讨论",
+          "name": "源码与历史讨论",
+          "desc": "<p>AutoJs6 项目已停止维护, 不再处理新的问题与建议. 源码与历史讨论见 GitHub:</p>\n<ul>\n<li>应用文档: <a href=\"https://github.com/SuperMonster003/AutoJs6-Documentation\">源码</a>, <a href=\"https://github.com/SuperMonster003/AutoJs6-Documentation/issues\">历史议题</a></li>\n<li>AutoJs6: <a href=\"https://github.com/SuperMonster003/AutoJs6\">源码</a>, <a href=\"https://github.com/SuperMonster003/AutoJs6/issues\">历史议题</a></li>\n</ul>\n",
           "type": "module",
-          "displayName": "反馈"
+          "displayName": "源码与历史讨论"
         }
       ],
       "type": "module",

@@ -2,10 +2,6 @@
 
 ---
 
-<aside class="doc-status doc-status--incomplete" data-marked-by="SuperMonster003" data-marked-on="2022-10-22">
-<p><strong>文档状态:</strong> 此章节仍在补充或完善中.</p>
-</aside>
-
 ## 内置模块
 
 本文档中的 "内置模块" 泛指 AutoJs6 向脚本运行环境提供的模块对象或可加载模块.
@@ -13,9 +9,9 @@
 ### 查看内置模块源代码
 
 自 AutoJs6 6.6.0 起, 主要脚本 API 的实现位于
-[`runtime/api/augment`](http://project.autojs6.com/tree/master/app/src/main/java/org/autojs/autojs/runtime/api/augment).
+[`runtime/api/augment`](https://github.com/SuperMonster003/AutoJs6/tree/master/app/src/main/java/org/autojs/autojs/runtime/api/augment).
 脚本运行时使用的少量 JavaScript 模块仍位于
-[`assets/modules`](http://project.autojs6.com/tree/master/app/src/main/assets/modules),
+[`assets/modules`](https://github.com/SuperMonster003/AutoJs6/tree/master/app/src/main/assets/modules),
 例如 `continuation` 和 `result-adapter`.
 自 AutoJs6 6.8.0 起, `axios`, `i18n`, `events` 等脚本库与 Node.js 兼容模块改由
 [脚本库 (Bundled Libraries)](bundledLibraries) 插件提供, 源代码见插件仓库.

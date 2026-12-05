@@ -18,7 +18,7 @@ AutoJs6 的 Rhino, Node.js Runtime 和 Bun Runtime 使用独立的执行环境. 
 
 独立脚本可以在首条字符串语句中使用 `"nodejs";` 或 `"bun";`. Node 也支持 `node` 标记. Node 的 `.node.js`, `.cjs`, `.mjs`, `.mts`, `.cts` 后缀和 Bun 的 `.bun.js`, `.bun.ts`, `.bun.tsx` 后缀用于选择对应环境. 普通 `.ts` / `.tsx` 默认仍按 Rhino 的 TypeScript 路径处理; 项目的 `type` / `projectType` 为 `node` 时可选择 Node. 当前 `type: 'bun'` 元数据本身不选择 Bun 引擎, 应使用 Bun 标记或后缀. 标记不能与固定引擎后缀冲突. 作为 Bun 入口的相对依赖导入的 `.mjs` 文件由 Bun 解释, 将该文件单独运行则按其后缀选择 Node.
 
-Node.js 脚本与项目默认不限执行时长, 与 Rhino 脚本相同, 可随时停止. 项目可在 project.json 的 node 配置中设置 `timeoutMs` (毫秒) 作为执行总预算: 从 Node.js Runtime 插件收到请求时开始计时, 包含排队与工作区准备, 耗尽后脚本停止并报告 `ERR_AUTOJS6_SCRIPT_TIMEOUT`; 未设置或为 0 时不限. TypeScript 项目设置的预算不少于 30000 毫秒. 运行期间的输出 (console.log 及 process.stdout / process.stderr) 逐段转发到 AutoJs6 控制台, 不等脚本结束.
+Node.js 脚本与项目默认不限执行时长, 与 Rhino 脚本相同, 可随时停止. 项目可在 project.json 的 node 配置中设置 [timeoutMs](projectConfig#nodetimeoutms) (毫秒) 作为执行总预算: 从 Node.js Runtime 插件收到请求时开始计时, 包含排队与工作区准备, 耗尽后脚本停止并报告 `ERR_AUTOJS6_SCRIPT_TIMEOUT`; 未设置或为 0 时不限. TypeScript 项目设置的预算不少于 30000 毫秒. 运行期间的输出 (console.log 及 process.stdout / process.stderr) 逐段转发到 AutoJs6 控制台, 不等脚本结束.
 
 ### 相对路径
 
@@ -215,7 +215,7 @@ Node.js 的 `image` / `images` 与 Bun 的 `host.images` 已提供宿主 images 
 | 相似度 | `psnr`, `ssim`, `mssim`, `hist`, `mse`, `ncc` 返回 number; `isEqual` 返回 boolean; `getSimilarity(a, b, { metric })` 默认 mssim, 兼容 type 和 pnsr 拼写别名 |
 | 压缩 | `compress(image, format?, quality?)` 返回新图像; `compressToBytes(...)` 返回独立编码字节; 默认 PNG/quality 60; PNG quality 非 100 时使用量化插件 |
 | 下采样 | `downsample(source, width, height, withAlpha?)` 返回新图像, source 可为图像句柄, 路径/URL 或编码字节; withAlpha 默认 true |
-| 截图辅助 | `requestScreenCaptureAsync` 是异步授权入口的别名; `getScreenCaptureOptions()` 返回当前 width/height/orientation, 无会话时返回 null |
+| 截图辅助 | `requestScreenCaptureAsync` 是异步授权入口的别名; `getScreenCaptureOptions()` 返回当前 width/height/orientation 以及 shared / participants (是否与其他脚本共用屏幕捕获会话, 会话的参与者数; AutoJs6 6.8.1), 无会话时返回 null |
 
 `adaptiveThreshold` 可使用 maxValue/adaptiveMethod/type/blockSize/C 选项, 也支持对应的位置参数. 默认值为 255/MEAN_C/BINARY/3/0; 输入先转换为灰度, blockSize 必须为大于 1 的奇数. `bilateralFilter` 支持 d/sigmaColor/sigmaSpace/borderType, 默认 0/40/20/DEFAULT, 同时支持位置参数. RGBA 输入会保留原 alpha. `cvtColor` 的结果保留原生通道信息, 例如 RGBA2RGB -> RGB2HSV -> HSV2RGB -> RGB2RGBA 可以连续调用. `findCircles` 支持 region/dp/minDst/param1/param2/minRadius/maxRadius, 返回原图坐标.
 
@@ -292,7 +292,7 @@ try {
 | `captureScreen()` | `Promise<ImageHandle>`, 从本次执行已授权的屏幕会话取得一帧; 不会静默弹出授权或改用其他截图来源 |
 | `stopScreenCapture()` | `Promise<boolean>`, 停止已授权会话或取消待处理授权; 没有持有请求/会话时返回 `false` |
 
-`options` 支持 `orientation: 'auto' | 'portrait' | 'landscape'`, 同时指定的 `width` / `height` (各为 1-8192), `requireExistingPermission` 以及 `timeoutMs` (1-120000 毫秒, 默认 120000). 默认方向为自动. `requireExistingPermission: true` 在本次执行没有有效会话时直接失败, 不显示授权对话框. 同一客户端的并发申请共用一个 Promise, 已生效的会话可复用; 停止或系统撤销后再次申请会重新经过 Android 授权流程.
+`options` 支持 `orientation: 'auto' | 'portrait' | 'landscape'`, 同时指定的 `width` / `height` (各为 1-8192), `requireExistingPermission` 以及 `timeoutMs` (1-120000 毫秒, 默认 120000). 默认方向为自动. `requireExistingPermission: true` 不显示授权对话框: 本次执行没有有效会话时加入其他脚本或执行已有的兼容会话 (AutoJs6 6.8.1), 也没有这样的会话时直接失败. 同一客户端的并发申请共用一个 Promise, 已生效的会话可复用; 停止或系统撤销后再次申请会重新经过 Android 授权流程. AutoJs6 6.8.1 起各执行与 Rhino 脚本共用进程内的屏幕捕获会话, 已有兼容会话时申请直接兑现, 见 [屏幕捕获会话共享](image#screen-capture-session-sharing).
 
 权限开关只允许请求系统授权, 不代替 Android 的明确同意. 关闭开关影响下一次执行. 运行结束或取消时会释放会话及待处理授权, 已产生的图像句柄仍按执行作用域清理. 视频文件使用下述 `host.screenRecorder` 接口, 另需 `screen.record` 授权.
 
@@ -357,6 +357,8 @@ try {
 **`Async`**
 
 `screen_recorder` / `autojs6:screen_recorder` 在主线程和 CJS/ESM/嵌套 Worker 中提供同一组方法. 先通过 `images.requestScreenCapture()` 或 `media_projection.requestScreenCapture()` 完成 Android 授权. `screen_capture` 是必要的执行能力; 有声录屏另需 `media` 和 `media.recording`, 并要求宿主具有 Android RECORD_AUDIO 权限. 原始 `autojs6:bridge` 调用同样执行这些检查.
+
+Node.js 的 `images.requestScreenCapture()` 以一次普通桥接调用等待用户确认, 受桥接调用 30 秒的等待上限约束: 用户 30 秒内没有在系统对话框中确认时, 调用以 `ERR_AUTOJS6_BRIDGE_TIMEOUT` 失败, 对话框随之关闭. 需要录屏的脚本应提示用户及时确认, 失败后可以重新调用. AutoJs6 6.8.1 起 Node.js 与 Bun 还可以使用 [视频 (Video)](video) 与 [音频 (Audio)](audio) 模块 (`autojs6:video` / `autojs6:audio`, Bun 为 `host.video` / `host.audio`), 其录屏与内录同样先经过这一步, 见 [Node.js 与 Bun](video#nodejs-与-bun).
 
 | 方法 | 返回值 | 行为 |
 | --- | --- | --- |
@@ -1501,9 +1503,9 @@ let ui = require('ui'); // Bun 使用 host.ui.
 
 Node.js/Bun 项目 APK 使用已安装的外部 Runtime 插件和 3-Block Compose 插件, 自己的应用版本号可以从 1 开始. runtimeVersionCode 表示内置宿主运行库版本, applicationVersionCode 表示应用声明版本. APK Builder 需要匹配的 Runtime Kit (本批为 6.8.0+5567).
 
-Node 项目通过 node.permissions 声明 ui. Bun 项目使用 projectType=bun 或 bun 入口标记, 并在 project.json 明确声明 bun.hostCapabilities, 例如:
+Node 项目通过 node.permissions 声明 ui. Bun 项目使用 projectType=bun 或 bun 入口标记, 并在 project.json 明确声明 [bun.hostCapabilities](projectConfig#bunhostcapabilities), 例如:
 
-WebView 网络加载和下载还需要打包项目的 Android INTERNET 权限. 在项目的 permissions 数组中保留 android.permission.INTERNET; Runtime 插件自身的联网权限不能替代打包应用的权限. HTTPS/明文流量仍遵循应用的 Android 网络安全配置.
+WebView 网络加载和下载还需要打包项目的 Android INTERNET 权限. 在项目的 [permissions](projectConfig#权限清单) 数组中保留 android.permission.INTERNET (写了 permissions 即替换默认清单); Runtime 插件自身的联网权限不能替代打包应用的权限. HTTPS/明文流量仍遵循应用的 Android 网络安全配置.
 
 Node.js/Bun 项目的执行总预算与 WebView 回调超时相互独立. Node.js 项目未设置 timeoutMs 时不限执行时长; 设置了 node.timeoutMs 的 Node.js 项目与 Bun 项目 (bun.timeoutMs 默认 60000 毫秒) 需要等待用户选择文件或操作界面时, 应留出足够的预算, 例如 `"node": {"permissions": ["ui"], "timeoutMs": 120000}`. evaluateJavascript 的 timeoutMs 不会延长整个项目的执行预算.
 
@@ -1736,7 +1738,7 @@ try {
 
 #### 打包权限与平台边界
 
-屏幕共享项目需声明 FOREGROUND_SERVICE_MEDIA_PROJECTION; APK Builder 1.2.7 会保留其配套 FOREGROUND_SERVICE. 选择 CAMERA/RECORD_AUDIO 时, Builder 同时保留对应 FOREGROUND_SERVICE_CAMERA/FOREGROUND_SERVICE_MICROPHONE; RECORD_AUDIO 仍会保留 MODIFY_AUDIO_SETTINGS. 这些普通权限不会替代 Android 的相机/麦克风授权或每次屏幕共享授权.
+屏幕共享项目需声明 FOREGROUND_SERVICE_MEDIA_PROJECTION; APK Builder 1.2.7 会保留其配套 FOREGROUND_SERVICE. 选择 CAMERA/RECORD_AUDIO 时, Builder 同时保留对应 FOREGROUND_SERVICE_CAMERA/FOREGROUND_SERVICE_MICROPHONE; RECORD_AUDIO 仍会保留 MODIFY_AUDIO_SETTINGS. 这些普通权限不会替代 Android 的相机/麦克风授权或每次屏幕共享授权. 打包应用缺少这些前台服务权限时的表现见 [项目配置 (project.json)](projectConfig#缺少权限时的表现).
 
 本批后台行为指应用退到其他应用之后继续运行的受保护前台服务. 不承诺开机启动, 系统强停后恢复, 绕过屏幕锁定时的撤销, 厂商省电限制或无限时录制. Android 和 WebView 的限制仍然适用. 参阅 [Android 前台服务类型](https://developer.android.com/develop/background-work/services/fgs/service-types) 与 [Screen Capture 标准](https://www.w3.org/TR/screen-capture/).
 
@@ -2031,6 +2033,13 @@ Bun 通过 AUTOJS6_HOST_CLIENT_MODULE 加载 SDK 并 createHostClient, 再使用
 | speaker.remove(name, callOptions?) | 是否删除 |
 | synthesize(text, path, options?, callOptions?) / synthesizeAsync | 已发布 WAV 文件的路径, 大小, 采样率, 时长与模型信息 |
 | speak(text, options?, callOptions?) | 使用插件系统 TTS 引擎完成朗读的结果 |
+| prepare(options?, callOptions?) / prepareAsync | 预加载模型引擎后的 leaseId, modelId 和 loadMillis (引擎已加载时为 0) |
+| release(leaseId?, callOptions?) | 带 leaseId 时为插件是否仍持有该租约; 省略时归还本客户端的全部租约, 结果为插件仍持有的个数 |
+| resident.get(callOptions?) | 常驻唤醒词配置 (enabled 和 rules; 3-Macaw Speech 1.7.0 起还有 paused 和 autoYield) |
+| resident.set(config, callOptions?) | 保存后的常驻唤醒词配置; config 也可以是 { autoYield } 或 { rules, autoYield } |
+| resident.enable(callOptions?) / resident.disable(callOptions?) | started 和 restartNeeded |
+| resident.enabled | 属性 (getter), Promise 的结果为常驻唤醒词是否开启; 插件无法判断时为 false, 不会拒绝 |
+| resident.on('hit', listener) / resident.off('hit', listener?) | undefined; on 在命中观察登记后完成 |
 | models.list(filter?, callOptions?) | ModelInfo 数组, 支持 kind/language/installed 过滤 |
 | models.install(id, options?, callOptions?) / models.installAsync | 安装后的 ModelInfo |
 | models.importFile(path, options?, callOptions?) | 导入本地 tar.bz2/zip 模型后的 ModelInfo |
@@ -2076,6 +2085,48 @@ listen/wake 返回后应立即注册监听器. ready 之前的 state 为 pending
 Session 的 id, modelId, startedAt, source, round, state, reason, isEnded, result() 和 isActive() 在当前 JS 线程读取. on/once/off/removeListener/removeAllListeners 同步返回会话. stop(), cancel() 和 feed(pcm) 返回 Promise, resolve 为会话本身; feed 仅适用于 external 会话, 固定 16 kHz, 单次最多 1 MiB. 同一会话的 feed/stop/cancel 按调用顺序执行. stop 等待的是停止请求完成, 最终文本以 end 事件为准.
 
 WakeSession 提供 keywords 和共同状态属性, 支持 stop/isActive 及事件方法. 一个听写轮次的 stop/cancel 只结束该轮次; 旧轮次句柄不会停止后续轮次. WakeSession.stop 结束唤醒及仍活动的轮次.
+
+### 预加载与常驻唤醒词
+
+宿主 AutoJs6 6.8.1, Node Runtime 2.2.0 和 Bun Runtime 0.23.0 提供语音契约第 3 版的 prepare, release 和 resident, 以及 listen/wake 的 keepLoaded 与 wake 的 background 选项. Bun 使用 host.speech.prepare, host.speech.resident 等同名成员. 语音插件需要提供对应功能 (speechPrepare, speechResident, speechBackgroundWake, 可通过 capabilities().features 查询); 插件或宿主不支持时, Promise 以 code 为 FEATURE_UNAVAILABLE 的 SpeechError 拒绝, resident.enabled 为 false.
+
+prepare(options?) 在首个会话之前加载模型引擎. options 支持 model, language 和 kind ('asr' 为默认值, 或 'kws'), 省略 model 时加载该类别的默认模型. 加载的等待期限为 2 分钟, 插件报告进度时顺延. 得到的租约属于当前客户端, 持续到 release, close 或脚本结束.
+
+listen 与 wake 的 keepLoaded 在会话结束后继续保留引擎: true 保留到 release 或脚本结束, 1..1440 表示保留的分钟数, false, 0 或省略时不保留, 更大的值为 LIMIT_EXCEEDED. 保留时会话的 ready 事件带 leaseId. thenListen 的轮次选项不接受 keepLoaded.
+
+release(leaseId) 归还一个租约, 结果为插件是否仍持有它; 本客户端未持有的租约结果为 false. release() 归还本客户端的全部租约, 结果为插件仍持有的个数; 没有租约时直接得到 0, 不访问插件.
+
+wake 的 background 为 true 时, 唤醒会话把麦克风让给其他麦克风会话, 对方结束后自动恢复, 期间依次收到 paused 和 resumed 事件. 默认值为 false.
+
+AutoJs6 6.8.1 与 3-Macaw Speech 1.7.0 起 (插件声明 speechAutoYield), wake 的 autoYield 选项决定其他应用录音时是否自动让出麦克风 (paused 和 resumed 事件的 reason 为 'app'), resident.set({ autoYield }) 写入插件设置页的同名开关, 其他应用正在录音时错误代码为 MICROPHONE_BUSY; 见 [与其他应用同时录音](speech#与其他应用同时录音). 唤醒会话的 pause / resume 与 speech.resident 的 pause, resume, paused 只在 Rhino 中提供.
+
+resident 管理插件在没有脚本运行时也保持监听的常驻唤醒词. set 接受规则数组或 { rules }, 最多 10 条, 替换全部规则. 规则可以是关键词字符串 (动作为 'open'), 也可以是 { keyword, action, script, arguments } 对象:
+
+- keyword 为 1..32 个字符, 去除首尾空白后不能重复.
+- action 为 'open' (打开插件面板, 默认值), 'script', 'broadcast' 或 'notify'.
+- script 仅用于且必须用于 'script' 动作, 相对路径按工作目录解析.
+- arguments 仅用于 'script' 动作, 最多 1024 个字符.
+
+宿主先校验规则 (INVALID_OPTIONS / LIMIT_EXCEEDED), 再交给插件保存. enable/disable 的 restartNeeded 为 true 表示系统拒绝了后台启动, 开关已保存, 下次打开插件时生效.
+
+resident.on('hit', listener) 的首个监听器登记命中观察, 登记完成后 Promise 完成; 插件拒绝时 Promise 拒绝并移除该监听器. 存在监听器期间脚本保持运行. hit 事件包含 keyword, matchedText, action 和 timeMillis. off('hit', listener) 移除该监听器最近一次的登记, 省略 listener 时移除全部; 最后一个监听器移除后观察结束. close 和脚本结束同样结束观察.
+
+```js
+"nodejs";
+let speech = require('autojs6:speech');
+try {
+    let lease = await speech.prepare({ kind: 'kws' });
+    console.log(lease.loadMillis);
+    await speech.resident.set(['hello', { keyword: 'run', action: 'script', script: 'task.js' }]);
+    console.log(await speech.resident.enabled);
+    await speech.release(lease.leaseId);
+} catch (e) {
+    if (e.code !== 'FEATURE_UNAVAILABLE') throw e;
+    console.log('The speech plugin does not offer contract version 3');
+} finally {
+    await speech.close();
+}
+```
 
 ### 错误, 资源和运行条件
 
@@ -2342,6 +2393,181 @@ MailError 可直接调用或通过 new 创建, 提供 name, code, message, detai
 独立签名应用需要匹配的 Runtime Kit 与 Builder. Builder 根据 mail/mail.control 能力添加 `org.autojs.plugin.mail.permission.RUNTIME`. 插件通过单独入口接受调用者显式提供的连接配置, 返回的会话和监听仅允许创建它们的 UID 调用. 已保存账户别名, accounts.list/accounts.has 和后台守望状态仍只允许原签名宿主访问; 打包应用尝试访问时以 PLUGIN_UNAVAILABLE 拒绝. 本入口不要求麦克风权限, 也不打开账户管理页面.
 
 Bun 的 mail.control 分片和监听调用不计入普通能力的单次执行 1024 次累计额度; 授权, 请求/响应大小, 四个并发请求及单次 RPC 期限仍保留. 大附件按文件流传输, 内联消息参数仍受运行时请求大小限制. mail 的根方法与 providers/accounts 共覆盖 57 个现有方法名, 不表示完整 Rhino 对象或 EventEmitter 原型一致. 本批不改变 Node/Bun 引擎版本或 Android/ABI 兼容范围; Node 的宿主桥接库随封装实现重新构建.
+
+## Node.js / Bun / Worker 的 xlsx
+
+Node.js Runtime 2.2.0 与 Bun Runtime 0.23.0 的本地开发版本提供与 AutoJs6 脚本相同的 [xlsx](xlsx) 模块, 读写 xlsx, xlsm, xls, csv 与 tsv 表格, 需要 AutoJs6 6.8.1 与 3-Tally Sheet 1.0.0 或以上; ods 表格, 模板填充 (fill), 表格转图片 (renderImage) 与图表的方法 (Sheet 的 addChart, charts, updateChart, removeChart 与 Writer 的 addChart) 需要 3-Tally Sheet 1.1.0 或以上, 插件为 1.0.x 时以 `UNSUPPORTED` 拒绝, 见 [插件版本](xlsx#插件版本). 此处描述开发版本, 不表示已公开发布. 表格的读写, 公式计算与查看器由 3-Tally Sheet 插件提供; 插件缺失, 停用或不兼容时 isAvailable 返回 false, 其他调用以 XlsxError `PLUGIN_UNAVAILABLE` 拒绝.
+
+Node.js 主线程与 CommonJS/ESM/嵌套 Worker 使用 `require('xlsx')`, `require('autojs6:xlsx')` 或对应的 ESM import, 主线程也可使用显式 `$autojs.xlsx` 与 `autojs6:compat` 的同名成员. Bun 通过 `createHostClient()` 返回的 `host.xlsx` 使用同一接口. 路径由宿主解析并打开, 规则同 [相对路径](#相对路径).
+
+```js
+"nodejs";
+let xlsx = require('autojs6:xlsx');
+let rows = await xlsx.read('/sdcard/Documents/sales.xlsx', { sheet: 1 });
+console.log(rows.length, rows[0]);
+await xlsx.write('/sdcard/Documents/copy.xlsx', rows, {
+    onProgress: p => console.log(p.percent, p.stage),
+});
+```
+
+Bun 中对应入口为:
+
+```js
+"bun";
+let { createHostClient } = await import(process.env.AUTOJS6_HOST_CLIENT_MODULE);
+let host = await createHostClient();
+console.log(await host.xlsx.sheetNames('/sdcard/Documents/sales.xlsx'));
+```
+
+### 成员, 能力与授权
+
+成员与 AutoJs6 脚本的 xlsx 模块相同, 共 46 个: isAvailable, info, sheetNames, read, readAll, write, writeAll, append, convert, toCsv, merge, split, dedupe, recalc, encrypt, decrypt, sniff, fill, renderImage, open, create, createWriter, view, 除 isAvailable 外各带 Async 形态, 以及 XlsxError. 参数, 选项, 结果与错误码同 AutoJs6 脚本, 差别只有:
+
+- 全部成员返回 Promise. 不带后缀的名称与 Async 形态是同一个调用, 两者都接受选项中的 `onProgress`; 不提供阻塞式调用.
+- 参数个数或类型不符时 Promise 以 `INVALID_ARGUMENT` 拒绝, 不同步抛出. 参数须能表示为 JSON, NaN 与 Infinity 也是 `INVALID_ARGUMENT`; 日期以 Date 读写.
+- 返回的 Promise 带不可枚举的 `cancel()`: 调用进行中返回 true, 宿主取消任务, Promise 以 `CANCELLED` 拒绝.
+- `onProgress` 在调用方的 JS 线程运行, 收到 `{ opId, percent, stage, current, total }`, 只有报告进度的方法 (写文件的模块方法, sniff, Workbook.save, Sheet.renderImage 与 Writer.close) 调用它, TypeScript 声明也只在这些方法的选项中列出它. 它抛出错误或返回被拒绝的 Promise 时, 任务被取消, 调用以该错误拒绝.
+- renderImage 与 Sheet.renderImage 不给输出路径时, 结果不是 AutoJs6 脚本中的 ImageWrapper, 而是运行时的冻结图像句柄 (单页 PNG, 带 `id`, `width` 与 `height`), 与 Node.js 的 images 模块和 Bun 的 `host.images` 返回的图像相同, 可以直接交给这些模块的方法. 用 `images.recycle` (Bun 为 `host.images.recycle`) 回收, 或留到执行结束时由运行时回收.
+
+能力按每次调用声明, 与 AutoJs6 脚本相同:
+
+| 调用 | Node 能力 | Bun 授权 |
+| --- | --- | --- |
+| 全部调用 (含 isAvailable) | files | xlsx.control |
+| write, writeAll, append, convert, toCsv, merge, split, dedupe, recalc, encrypt, decrypt, fill, renderImage, createWriter 及其 Async 形态, Workbook.save, Sheet.renderImage, Writer 的全部方法 | 另需 files.write | xlsx.control |
+| view 与查看器会话 | files 与 ui | xlsx.control |
+
+编辑打开的工作簿只改内存中的副本, 调用 save 之前只需 files. Node 项目在 nodeConfig.permissions 中声明能力, 缺少时调用被拒绝, 错误码为 `ERR_AUTOJS6_CAPABILITY_NOT_DECLARED`, 并带有 capability 与 missingCapabilities. Bun 的 xlsx.control 独立且默认关闭, 在插件中心的 Bun 运行时设置页开启, 打包应用在 bunConfig.hostCapabilities 中声明; 一项授权覆盖读取, 写文件与查看器, 未授权时以 XlsxError `NOT_GRANTED` 拒绝, 并带有 capability.
+
+### Workbook, Sheet 与逐行读取
+
+open 与 create 返回冻结的 Workbook (format, mode, isClosed, 与 AutoJs6 脚本相同的 12 个方法及其 Async 形态, properties, close); sheet, addSheet 与 copySheet 返回冻结的 Sheet (name, index, rows, cols, dimension, 与 AutoJs6 脚本相同的 33 个方法, eachRow 及其 Async 形态, properties). index, rows, cols 与 dimension 与 AutoJs6 脚本相同, 是每次读取都向插件查询一次的实时属性, 区别是读取结果为 Promise (带 `cancel()`), 用 `await sheet.rows` 取得数值. 查询排在同一工作簿之前的调用之后执行, 所以反映这些调用的修改; 不等待的读取失败时不会作为未处理的拒绝结束脚本. 一次取得全部数值用 `properties()`. name 随 renameSheet 更新, 被 removeSheet 删除的工作表之后的调用与属性读取以 `SHEET_NOT_FOUND` 拒绝.
+
+同一工作簿 (含其工作表), 同一 Writer, 同一查看器会话上的调用按脚本发起的顺序执行, 前一个结束后才开始下一个. eachRow 开始读取后即放行后续调用, 所以回调里可以读写同一工作表; 在等待中被取消的调用只撤下它自己. close 重复调用安全, 排在之前的调用之后执行, 之后的调用以 `SESSION_CLOSED` 拒绝. 脚本或 Worker 结束时, 宿主关闭它未关闭的工作簿; 打开的工作簿不会让脚本保持运行.
+
+`sheet.eachRow(callback, options?)` 逐块读取大表, Promise 的结果为已交付的行数. 回调收到 `(rows, startRow)`, 返回 `false` 时停止 (该块的行已计入), 返回 Promise 时等它完成再交付下一块. 不传回调时 `sheet.eachRow(options?)` 返回异步迭代器, 每块为 `{ rows, startRow }`, 第一次取值时才开始读取, `for await` 中 break 或调用 `cancel()` 停止读取. 脚本落后两块时宿主暂停读取, 不会把整张表堆积在内存中.
+
+```js
+"nodejs";
+let xlsx = require('xlsx');
+let book = await xlsx.open('/sdcard/Documents/big.xlsx');
+try {
+    let sheet = await book.sheet(1);
+    let total = 0;
+    for await (let { rows, startRow } of sheet.eachRow({ batch: 500 })) {
+        total += rows.length;
+        if (startRow > 100000) break;
+    }
+    console.log(total, await sheet.rows);
+} finally {
+    await book.close();
+}
+```
+
+### Writer 与查看器
+
+createWriter 返回冻结的 Writer (format, rowCount, addSheet, addRow, addRows, addChart, close, abort 及其 Async 形态). 不带选项的 addRow 先缓存在当前 JS 线程, 每 1000 行作为一次 addRows 发给宿主; 其他调用会先发出缓存的行. rowCount 包括已发出, 正在发送与缓存中的行. 与 AutoJs6 脚本相同, 发送失败时只有插件未接收的行留在缓存, 显式调用的 addRows 失败时插件已接收的行计入 rowCount, 所以重试时只需再发其余的行, 不会重复写出. 不等待的调用也保持脚本中的顺序: 一次发送失败或被 `cancel()` 取消后, 之后的调用等宿主答复已接收的行数再执行, 留下的行先于之后加入的行发出, 并写入它们加入时的工作表. 被取消的发送在宿主答复后以 `CANCELLED` 拒绝, 插件在取消前已接收的行计入 rowCount, 不会再发. 较早的 AutoJs6 6.8.1 开发版本不报告接收的行数, 此时按全部未接收处理, 被取消的发送在 30 秒后结束. `close({ onProgress })` 发出余下的行并完成文件, 这些行写入失败时 Writer 中止, 与 AutoJs6 脚本相同. close (包括失败的 close), abort 或宿主报告 `SESSION_CLOSED` 之后, 除 abort 外的调用立即以 `SESSION_CLOSED` 拒绝, rowCount 不再变化; abort 重复调用安全. 脚本结束时宿主丢弃未完成的文件.
+
+view 返回冻结的 SheetViewSession, 有 isClosed, reason, update, select, state, close, 以及与 AutoJs6 脚本相同的 EventEmitter 成员: on/addListener, once, prependListener, prependOnceListener, off/removeListener, removeAllListeners, emit, emitSticky, eventNames, listenerCount, listeners, getMaxListeners, setMaxListeners 与 getTimer. 监听器按添加顺序调用, prepend 形态排在最前; emit 返回是否有监听器; emitSticky 保存的参数会立即交给之后用 on, addListener 或 once 添加的监听器 (此时 once 不再注册); 每个事件名最多 getMaxListeners() 个监听器 (默认 10, 0 为不限, 超出时抛出 RangeError); 添加与移除监听器时触发 newListener 与 removeListener 事件; getTimer 返回 null, 与 AutoJs6 脚本中的会话相同. select 事件的数据为 `{ sheet, row, col, values }`, close 事件为 `{ reason }`. 尚无监听器时查看器的每个事件名最多保留 32 条, 添加监听器后补发; 脚本自己 emit 的事件不保留. update 与 select 的结果为会话本身, state 返回 `{ sheet, row, col, rows, cols, token }`. `close()` 结束脚本会话并把查看器留给用户, `close({ finish: true })` 同时关闭查看器, 随后收到 reason 为 `finished` 的 close 事件; 其他 reason 为 `closed`, `replaced`, `timeout`, `overflow` (脚本不处理的事件积压过多) 与 `error`. 查看器打开期间脚本保持运行.
+
+查看器正显示同一线程 (Node.js 的主线程或同一个 Worker; Bun 为同一个 `host`) 上一个会话时, 再次 view 就地替换它, 不要求 AutoJs6 在前台: 查看器改为显示新会话的内容与选项, 上一个会话收到 reason 为 `replaced` 的 close 事件, 之后对它的 update, select 与 state 以 `SESSION_CLOSED` 拒绝, close 不再起作用. 这个 close 事件与新 view 的 Promise 谁先完成不保证. 其他线程打开的会话不会被替换, 此时仍要求 AutoJs6 在前台, 否则以 `UI_REQUIRES_FOREGROUND` 拒绝. view 的 selectable 可为布尔值或 `'row'`, `'cell'`, `'none'` (true 同 `'row'`, false 与不写同 `'none'`); 为 `'cell'` 时选择单个单元格, select 事件的 col 为该单元格的列.
+
+### 打包应用与额度
+
+独立签名的打包应用需要匹配的 Runtime Kit, 插件通过单独的服务与查看器入口接受调用. Builder 为声明了 files 能力的 Node 项目和声明了 xlsx.control 的 Bun 项目添加 `org.autojs.plugin.xlsx.permission.RUNTIME`, 返回的工作簿, Writer 与查看器会话只允许创建它们的应用调用.
+
+Bun 的 xlsx.control 在操作进行, 逐行读取或查看器打开期间轮询宿主, 这些请求不计入普通能力的单次执行 1024 次调用额度; 授权, 请求与响应大小, 并发数和单次请求期限的检查仍然保留.
+
+## Node.js / Bun / Worker 的 pdf
+
+Node.js Runtime 2.2.0 与 Bun Runtime 0.23.0 的本地开发版本提供与 AutoJs6 脚本相同的 [pdf](pdf) 模块, 读取, 渲染, 编辑, 生成与查看 PDF 文档, 需要 AutoJs6 6.8.1 与 3-Paper PDF 1.0.0 或以上; 表单, 水印与页码, 可搜索 PDF, 压缩与文档属性的方法 (forms, fillForm, watermark, stamp, addTextLayer, compress, setInfo, setOutline, makeSearchable) 需要 3-Paper PDF 1.1.0 或以上, 见 [插件版本](pdf#插件版本). 此处描述开发版本, 不表示已公开发布. 文档的解析, 编辑与查看器由 3-Paper PDF 插件提供; 插件缺失, 停用或不兼容时 isAvailable 返回 false, 其他调用以 PdfError `PLUGIN_UNAVAILABLE` 拒绝.
+
+Node.js 主线程与 CommonJS/ESM/嵌套 Worker 使用 `require('pdf')`, `require('autojs6:pdf')` 或对应的 ESM import, 主线程也可使用显式 `$autojs.pdf` 与 `autojs6:compat` 的同名成员. Bun 通过 `createHostClient()` 返回的 `host.pdf` 使用同一接口. 路径由宿主解析并打开, 规则同 [相对路径](#相对路径).
+
+```js
+"nodejs";
+let pdf = require('autojs6:pdf');
+let info = await pdf.info('/sdcard/Documents/manual.pdf');
+console.log(info.pageCount, info.title);
+let { texts } = await pdf.text('/sdcard/Documents/manual.pdf', { pages: '1-3' });
+console.log(texts[0]);
+await pdf.merge(['./a.pdf', './b.pdf'], './merged.pdf', {
+    onProgress: p => console.log(p.percent, p.stage),
+    timeoutMs: 60000,
+});
+```
+
+Bun 中对应入口为:
+
+```js
+"bun";
+let { createHostClient } = await import(process.env.AUTOJS6_HOST_CLIENT_MODULE);
+let host = await createHostClient();
+console.log((await host.pdf.info('/sdcard/Documents/manual.pdf')).pageCount);
+```
+
+### 成员, 能力与授权
+
+成员与 AutoJs6 脚本的 pdf 模块相同, 共 63 个: isAvailable, info, text, outline, search, render, renderToFile, images, extractImages, merge, split, extract, delete, reorder, rotate, fromImages, fromText, fromHtml, encrypt, decrypt, open, view, forms, fillForm, watermark, stamp, addTextLayer, compress, setInfo, setOutline, makeSearchable, 各带 Async 形态, 以及 PdfError. 参数个数, 参数, 选项与错误码同 AutoJs6 脚本, 差别只有:
+
+- 全部成员返回 Promise. 不带后缀的名称与 Async 形态是同一个调用, 不提供阻塞式调用.
+- 参数个数不符时 Promise 以 `INVALID_ARGUMENT` 拒绝, 不同步抛出. 参数须能表示为 JSON (函数只允许出现在 `onProgress`), 否则同样是 `INVALID_ARGUMENT`.
+- text 的结果为 `{ texts, pages, sources }`: texts 与 pages 一一对应, sources 标明每页文字取自文字层还是 OCR.
+- render 默认把 PNG 写到 `<当前工作目录>/.pdf-render/`, 结果为 `{ path, width, height, format, sizeBytes }`; 选项 `encoding: 'base64'` 时不写文件, 结果为 `{ base64, width, height, format, sizeBytes }`, 图片超过 16 MiB 时以 `LIMIT_EXCEEDED` 拒绝.
+- 返回的 Promise 带不可枚举的 `cancel()`: 调用进行中返回 true, 宿主取消任务, Promise 以 `CANCELLED` 拒绝.
+- `onProgress` 在调用方的 JS 线程运行, 收到 `{ opId, percent, stage, current, total }`. 它抛出错误或返回被拒绝的 Promise 时, 任务被取消, 调用以该错误拒绝.
+- 选项 `signal` (AbortSignal) 与 `timeoutMs` (毫秒) 留在调用方的 JS 线程, 不发给宿主. 进行中中止等同 `cancel()`; 传入已中止的 signal 时调用立即拒绝, 不启动任务; timeoutMs 等同 `AbortSignal.timeout(timeoutMs)`, 与 signal 同时给出时先到者取消. 三种情形都以 `CANCELLED` 拒绝, `cause` 为中止原因 (超时为 `TimeoutError` DOMException). timeoutMs 须大于 0 且不超过 2147483647, 小数向上取整, 否则为 `INVALID_ARGUMENT`; 不写或为 null 时不限时. open 与 view 的 signal 与 timeoutMs 只作用到文档或查看器就绪为止.
+- fillForm 的 `values` 不参与选项的识别: 名为 `signal` 或 `timeoutMs` 的表单字段照常作为字段值. 名为 `onProgress` 的字段与 AutoJs6 脚本一样被当作进度回调, 不能这样填写.
+- 失败为 PdfError, `code` 与 `message` 不可枚举, toString 为 `PdfError [CODE]: message`. 请求本身被拒绝 (例如缺少能力) 时, 宿主错误码 `ERR_AUTOJS6_PDF_<code>` 去掉前缀后作为 code.
+
+能力按每次调用声明:
+
+| 调用 | Node 能力 | Bun 授权 |
+| --- | --- | --- |
+| 全部调用 (含 isAvailable) | files | pdf.control |
+| merge, split, extract, delete, reorder, rotate, fromImages, fromText, fromHtml, encrypt, decrypt, renderToFile, extractImages, fillForm, watermark, stamp, addTextLayer, compress, setInfo, setOutline, makeSearchable 及其 Async 形态, PdfDocument 的 renderToFile, extractImages, save 与这 8 个写出方法, 不带 `encoding: 'base64'` 的 render | 另需 files.write | pdf.control |
+| `ocr` 为 true 或 `'always'` 的 text (含 PdfDocument.text) | 另需 ocr | 另需 ocr.control |
+| makeSearchable 及其 Async 形态 (含 PdfDocument.makeSearchable) | 另需 ocr | 另需 ocr.control |
+| view 与查看器会话 | files 与 ui | pdf.control |
+
+Node 项目在 nodeConfig.permissions 中声明能力, 缺少时调用被拒绝, 错误码为 `ERR_AUTOJS6_CAPABILITY_NOT_DECLARED`, 并带有 capability 与 missingCapabilities. Bun 的 pdf.control 独立且默认关闭, 在插件中心的 Bun 运行时设置页开启; 一项授权覆盖读取, 写文件与查看器, 识别文字另需 ocr.control (操作开始时检查), 未授权时以 PdfError `NOT_GRANTED` 拒绝, 并带有 capability.
+
+### PdfDocument 与查看器
+
+open 返回冻结的 PdfDocument (path, pageCount, isClosed, 与 AutoJs6 脚本相同的 info, pageSize, text, outline, search, render, renderToFile, images, extractImages, save, forms, fillForm, watermark, stamp, addTextLayer, compress, setInfo, setOutline, makeSearchable 及其 Async 形态, close). close 重复调用安全且总是完成, 之后的调用以 `SESSION_CLOSED` 拒绝. 脚本或 Worker 结束时, 宿主关闭它未关闭的文档; 打开的文档不会让脚本保持运行.
+
+view 返回冻结的 PdfViewSession, 有 path, page, pageCount, isClosed, reason, on/addListener, once, off/removeListener, removeAllListeners, listenerCount, goTo, state 和 close. page 事件的数据为 `{ page, pageCount }`, close 事件为 `{ reason }`. 尚无监听器时每个事件名最多保留 32 条, 添加监听器后补发. goTo 与 close 的结果为会话本身, state 返回 `{ page, pageCount, zoom, token, visible }`; 这三个方法不可取消, 不理会 signal 与 timeoutMs. `close()` 结束脚本会话并把查看器留给用户, `close({ finish: true })` 同时关闭查看器, 随后收到 close 事件. reason 与 [PdfViewSession](pdfViewSessionType#事件-events) 相同, 另有 `overflow` (脚本不处理的事件积压到 1024 条) 与 `error` (与宿主的连接失败). 查看器打开期间脚本保持运行.
+
+```js
+"nodejs";
+let pdf = require('pdf');
+let doc = await pdf.open('/sdcard/Documents/manual.pdf');
+try {
+    console.log(doc.pageCount, await doc.pageSize(1));
+    let hits = await doc.search('Android', { limit: 20 });
+    console.log(hits.length);
+} finally {
+    await doc.close();
+}
+let session = await pdf.view('/sdcard/Documents/manual.pdf', { page: 3 });
+session.on('page', e => console.log(e.page, '/', e.pageCount));
+session.on('close', e => console.log('closed:', e.reason));
+```
+
+### 打包应用与额度
+
+由 AutoJs6 6.8.1 及以上版本打包的独立签名应用需要匹配的 Runtime Kit 与 3-Paper PDF 1.0.0 或以上, 插件通过单独的服务与查看器入口接受调用, 原宿主签名入口保留. Builder 为声明了 files 能力的 Node 项目和声明了 pdf.control 的 Bun 项目添加 `org.autojs.plugin.pdf.permission.RUNTIME`, 不需要修改 `project.json`. 返回的 PdfDocument, 查看器会话与进行中的操作只允许创建它们的应用调用. 路径仍由调用的应用打开后以文件描述符交给插件, 插件不为打包应用开放额外的文件访问.
+
+Bun 的 pdf.control 在操作进行或查看器打开期间轮询宿主, 这些请求不计入普通能力的单次执行 1024 次调用额度; 授权, 请求与响应大小, 并发数和单次请求期限的检查仍然保留.
+
+### 大参数
+
+Node.js Runtime 2.2.0 与 Bun Runtime 0.23.0 在 AutoJs6 6.8.1 上自动处理较大的参数: 一次调用的参数 (UTF-8 JSON) 超过 32 KiB 时, 运行时把参数写入插件的私有临时文件, 以只读文件描述符交给宿主, 不再随请求内联发送, 脚本无须改写. 写回很长的大纲 (setOutline), fromText 与 fromHtml 的长文本, addTextLayer 与 fillForm 的大载荷都属于这种情况. Node.js 主线程, CommonJS, ESM, Worker 与 Bun 相同.
+
+- 参数总上限为 16,842,752 字节, 即 pdf 载荷上限 16 MiB 加选项上限 64 KiB. 超出时调用在发送前以 PdfError 拒绝, 消息写明上限; Node.js 的 code 为 `ERR_AUTOJS6_BRIDGE_RESOURCE_LIMIT`, Bun 为 `PAYLOAD_TOO_LARGE`.
+- 宿主读出参数后照常按参数内容检查能力与授权, 例如 `ocr` 为 true 的 text 仍需 Node 的 ocr 能力或 Bun 的 ocr.control 授权.
+- 临时文件只在插件的私有目录中, 调用结束 (成功, 失败, 取消, 超时或脚本停止) 后删除; 运行时进程被系统结束后留下的文件在之后的执行开始时清理. 不需要存储权限.
+- AutoJs6, Node.js Runtime 或 Bun Runtime 任一方较旧时参数照旧内联发送, 超过 32 KiB 仍以原来的错误拒绝.
 
 ## Flow 异步链与等待核心
 

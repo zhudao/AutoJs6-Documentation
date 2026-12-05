@@ -62,7 +62,7 @@ AutoJs6 对以下功能进行了十足的打磨:
 
 其中尤其具备 AutoJs6 特色的, 当属 [pickup 选择器](uiSelectorType#m-pickup) 及 [compass 控件罗盘](uiObjectType#m-compass).
 
-关于 AutoJs6 的更多内容, 可参阅 [项目更新日志](http://changelog.autojs6.com).
+关于 AutoJs6 的更多内容, 可参阅 [项目更新日志](https://github.com/SuperMonster003/AutoJs6/blob/master/app/src/main/assets-app/doc/CHANGELOG.md).
 
 ## 文档
 
@@ -82,8 +82,7 @@ AutoJs6 文档是在开源版本文档的基础上进行更新和修改的, 目�
 ### 内容难以理解
 
 对于存在阅读障碍的文档内容, 可尝试暂时略过, 继续阅读后续内容.<br>
-当完整阅读一个章节或小节后, 可能对之前略过内容的进一步理解有所帮助.<br>
-也可提交反馈至 GitHub 项目页面, 开发者可能会根据提交的反馈适当调整文档内容.
+当完整阅读一个章节或小节后, 可能对之前略过内容的进一步理解有所帮助.
 
 ## 图像
 
@@ -92,8 +91,8 @@ AutoJs6 文档是在开源版本文档的基础上进行更新和修改的, 目�
 AutoJs6 的 OCR 特性是基于 [Google ML Kit](https://developers.google.com/ml-kit?hl=zh-cn) 的 [文字识别 API](https://developers.google.com/ml-kit/vision/text-recognition/android?hl=zh-cn) 及 [Baidu PaddlePaddle](https://www.paddlepaddle.org.cn/) 的 [Paddle Lite](https://github.com/PaddlePaddle/Paddle-Lite) 实现的.
 
 > 注:<br>
-> AutoJs6 基于 MLKit 引擎的 [OCR 实现源码](http://project.autojs6.com/blob/master/app/src/main/java/org/autojs/autojs/runtime/api/OcrMLKit.kt) 参考自 [TonyJiangWJ](https://github.com/TonyJiangWJ) 的 [Auto.js](https://github.com/TonyJiangWJ/Auto.js) 项目.<br>
-> AutoJs6 基于 Paddle Lite 引擎的 [OCR 实现源码](http://project.autojs6.com/blob/master/app/src/main/java/org/autojs/autojs/runtime/api/OcrPaddle.kt) 源自 [TonyJiangWJ](https://github.com/TonyJiangWJ) 的 [GitHub PR](http://pr.autojs6.com/120).
+> AutoJs6 基于 MLKit 引擎的 [OCR 实现源码](https://github.com/SuperMonster003/AutoJs6/blob/master/app/src/main/java/org/autojs/autojs/runtime/api/OcrMLKit.kt) 参考自 [TonyJiangWJ](https://github.com/TonyJiangWJ) 的 [Auto.js](https://github.com/TonyJiangWJ/Auto.js) 项目.<br>
+> AutoJs6 基于 Paddle Lite 引擎的 [OCR 实现源码](https://github.com/SuperMonster003/AutoJs6/blob/master/app/src/main/java/org/autojs/autojs/runtime/api/OcrPaddle.kt) 源自 [TonyJiangWJ](https://github.com/TonyJiangWJ) 的 [GitHub PR](https://github.com/SuperMonster003/AutoJs6/pull/120).
 
 > 参阅: [光学字符识别 (OCR)](ocr) 模块
 
@@ -110,11 +109,53 @@ AutoJs6 不支持区域截图.
 脚本右侧菜单 -> 定时任务, 即可定时运行脚本.<br>
 需保持 AutoJs6 后台运行, 包括 [ 自启动白名单 / 忽略电池优化 / 忽略后台活动限制 / 系统多任务保留 ] 等.<br>
 在设备关屏情况下, 可使用 `device.wakeUp()` 唤醒屏幕.<br>
-但 AutoJs6 暂未提供解锁功能, 因此可能需要根据设备自行设计解锁代码.
+但 AutoJs6 没有提供解锁功能, 因此可能需要根据设备自行设计解锁代码.
 
 ### 定时任务获取外部参数
 
 若脚本由 intent (如网络状态变化等特定事件) 触发启动, 可通过 `engines.myEngine().execArgv.intent` 获取 intent, 进而获取外部参数.
+
+## 无响应与自动重启
+
+AutoJs6 的主线程负责界面与悬浮窗. 主线程卡住或 AutoJs6 进程被系统冻结时, 界面没有反应, 悬浮窗停止刷新, 日志也不再更新. 下面两种情况的处理方式不同. 进程在开启前台服务时被冻结或被禁止启动, 还会导致应用崩溃, 见 [前台服务启动超时](#前台服务启动超时).
+
+### 主线程无响应
+
+脚本在 UI 线程中执行耗时操作或死循环 (如在 `ui.post` 的回调或界面控件的点击回调中) 时, 主线程无法响应.
+
+AutoJs6 6.8.1 起:
+
+- 主线程 10 秒没有响应时, 写入一份无响应报告, 包括全部线程的调用栈, 运行中的脚本与最近一条日志的时间. 报告最多保留 5 份, 可在 "设置 > 开发者 > 开发者选项 > 诊断报告 > 无响应报告" 中查看, 复制或分享.
+- 主线程持续无响应达到 "设置 > 脚本运行 > 无响应时自动重启" 所选的时长 (30 秒, 60 秒或 120 秒, 默认 60 秒) 时, 先写入报告, 再自动重启 AutoJs6. 重启后由 "AutoJs6 启动时" 触发的定时任务重新运行, 下次打开 AutoJs6 时提示一次.
+- 10 分钟内最多自动重启 2 次, 之后只写入报告, 以免脚本一运行就卡住时反复重启.
+- 选择 "关闭" 时只写入报告, 不会重启.
+- 调试器已连接或脚本停在断点时不判定为无响应.
+
+> 注: 自动重启会结束 AutoJs6 进程, 运行中的脚本随之停止. 需要在重启后继续运行的脚本, 可在 "脚本右侧菜单 -> 定时任务" 中添加由 "AutoJs6 启动时" 触发的任务.
+
+### 进程被系统冻结
+
+部分系统会在息屏一段时间后冻结或挂起后台应用的进程. 冻结期间脚本无法运行, 悬浮窗与日志停在冻结前的状态. 这不是主线程无响应, AutoJs6 无法自行察觉或恢复, 直到系统解冻进程 (如重新打开 AutoJs6).
+
+AutoJs6 6.8.1 起, 进程解冻后会记录冻结的起始时间与时长 (不含设备深度睡眠), 显示在 "无响应报告" 页面的冻结记录中. 冻结只记录, 下次打开 AutoJs6 时不会提示.
+
+需要在息屏后保持运行时, 可在系统设置中解除对 AutoJs6 的后台限制, 包括 [ 允许自启动 / 忽略电池优化 / 允许后台高耗电 / 在最近任务中锁定 ] 等 (名称因系统而异), 并在 AutoJs6 主页侧拉菜单中开启 "前台服务".
+
+### 前台服务启动超时
+
+开启 "前台服务" (AutoJs6 主页侧拉菜单, 或打包应用设置页中的同名开关) 约 10 秒后应用崩溃, 崩溃日志的开头为:
+
+```text
+android.app.ForegroundServiceDidNotStartInTimeException: Context.startForegroundService() did not then call Service.startForeground(): ServiceRecord{... org.autojs.autojs.external.foreground.AppForegroundService}
+```
+
+Android 11 及以下的异常名为 `android.app.RemoteServiceException`, 消息相同.
+
+应用请求启动前台服务后, 须在系统规定的时限 (约 10 秒) 内调用 `startForeground()`, 否则系统抛出上述异常并结束应用. 第三方启动管理或冻结工具 (如 Shizuku Next 的 "禁止启动", 绿色守护, 冰箱, 小黑屋) 以及部分厂商的省电策略, 会在这段时间内冻结或拦截应用进程, 使其来不及执行到 `startForeground()`. 该异常由系统在应用主线程的消息中抛出, 调用栈中没有 AutoJs6 的代码, 应用无法捕获, 也无法提前察觉.
+
+处理办法: 在这类工具与系统的省电设置中, 把 AutoJs6 (使用打包应用时为该应用) 加入例外, 不要冻结或禁止启动, 然后重新开启 "前台服务". 系统设置中的后台限制可参阅上一节 [进程被系统冻结](#进程被系统冻结) _[`issue #592`](https://github.com/SuperMonster003/AutoJs6/issues/592)_.
+
+> 注: 这与缺少前台服务权限无关. 打包应用缺少前台服务所需的权限时, 开启 "前台服务" 的表现见 [项目配置 > 始终保留的前台服务权限](projectConfig#始终保留的前台服务权限).
 
 ## 脚本执行差异
 
@@ -188,13 +229,13 @@ AutoJs6 可以安装在 `Andoird API 24 (7.0) [N]` 及以上的操作系统.
 
 当升级 AutoJs6 后, 某个或某些 `API` 出现异常时, 可查询应用文档并定位到相关章节, 根据文档的提示排查并解决上述问题.
 
-如问题仍未解决, 可在项目的 GitHub 议题页面提交 [反馈](#反馈).
+如问题仍未解决, 可在 GitHub 的 [历史讨论](#源码与历史讨论) 中搜索相关记录.
 
 ## 打包应用
 
-AutoJs6 打包功能尚不完善, 打包应用与 AutoJs6 主应用可能有较大的功能和界面差异.
+AutoJs6 打包功能并不完善, 打包应用与 AutoJs6 主应用可能有较大的功能和界面差异.
 
-AutoJs6 开发者暂不考虑参与打包功能相关的开发工作, 目前以 [LZX284](https://github.com/LZX284) 为主要贡献者进行打包功能的开发及维护, 后续将继续由其他开发者贡献相关代码.
+打包功能主要由 [LZX284](https://github.com/LZX284) 贡献开发.
 
 ### 图片等资源共同打包及多脚本打包
 
@@ -217,7 +258,7 @@ AutoJs6 内置模块支持相对路径引用, 其他情况可能需借助 `files
 ```json
 {
   "launchConfig": {
-    "hideLogs": true
+    "logsVisible": false
   }
 }
 ```
@@ -232,16 +273,20 @@ AutoJs6 内置模块支持相对路径引用, 其他情况可能需借助 `files
   "packageName": "org.autojs.example.first",
   "main": "main.js",
   "launchConfig": {
-    "hideLogs": true
+    "logsVisible": false
   }
 }
 ```
+
+也可以在打包页的 "运行配置" 中取消勾选 "启动时显示日志". 已安装的打包应用以其设置页的 "不显示主界面" 开关为准 (参阅 [项目配置 > launchConfig](projectConfig#launchconfig-1)).
+
+> 注: 旧版文档使用的 `"hideLogs": true` 与 `"logsVisible": false` 含义相同, 但 AutoJs6 6.8.1 之前用 hideLogs 写的值在打包出的应用中与写法相反, 每保存一次 project.json (包括打包) 也翻转一次, 建议改用 logsVisible (参阅 [项目配置 > 反向别名](projectConfig#反向别名)).
 
 ### 打包应用的共享存储权限
 
 __`6.8.0`__
 
-`project.json` 中的 `launchConfig.requiresSharedStorage` 是布尔值, 默认 `false`. 打包界面的 "启动需要共享存储访问" 选项与此字段对应, 可随打包配置保存.
+`project.json` 中的 [launchConfig.requiresSharedStorage](projectConfig#launchconfigrequiressharedstorage) 是布尔值, 默认 `false`. 打包界面的 "启动需要共享存储访问" 选项与此字段对应, 可随打包配置保存.
 
 ```json
 {
@@ -266,6 +311,39 @@ Android 11 及以上使用 "所有文件访问" 设置. Android 10 及以下申�
 如果自定义了打包权限列表, 跨系统支持需要保留 `READ_EXTERNAL_STORAGE`, `WRITE_EXTERNAL_STORAGE` 和 `MANAGE_EXTERNAL_STORAGE` 对应的 Android 权限声明. 勾选启动选项不会自动修改权限列表. 更新旧项目后, 作者应按其实际共享路径需求设置此字段, 并验证原有文件能否访问.
 
 同时关闭桌面入口时, 缺少必要存储权限期间会保留桌面入口供用户恢复. 授权后重新启动会应用原有隐藏设置; 也可从打包应用设置页点击 "运行脚本". 开机入口缺少权限时记录停止原因, 保留恢复入口, 不自动弹出授权页面. 存储授权不会豁免开机启动, 后台服务或音频播放的其他系统限制.
+
+### 打包应用中没有的 AutoJs6 页面与类
+
+__`6.8.1`__
+
+打包应用只带运行脚本所需的部分. AutoJs6 自身的页面 (主页, 文件管理, 代码编辑器, 设置, 文档, 打包页等), 以及桌面小部件, 快捷方式, 快捷设置磁贴与 Tasker 插件, 都不在打包应用中. 打包应用有自己的日志页与设置页.
+
+AutoJs6 6.8.1 起, 这些页面与功能的代码, 资源与文字也不再打进打包应用 (此前虽然打进了打包应用, 但其中的页面没有在打包应用中声明, 无法打开), 模板因此约小 4.8 MiB (参阅 [项目配置 > 打包内容](projectConfig#打包内容)). 对脚本的影响:
+
+- 按类名引用 AutoJs6 的界面类 (例如 `org.autojs.autojs.ui` 下的类) 时, 在打包应用中得到的是 Java 包对象而不是类: 用它创建对象或调用静态方法时抛出 TypeError, 传给 importClass 时抛出 "must be called with a class" 错误.
+- 这些类不是 AutoJs6 的公开 API, 在 AutoJs6 中也可能随版本变化, 脚本不应依赖它们.
+- 需要判断时, 可以检查 `typeof` 的结果: 类存在时为 `"function"`, 不存在时为 `"object"` (Java 包对象).
+
+```js
+let MainActivity = Packages.org.autojs.autojs.ui.main.MainActivity;
+if (typeof MainActivity !== 'function') {
+    console.log('当前应用中没有这个类');
+}
+```
+
+替代做法:
+
+- 打开页面: [app.startActivity](app#m-startactivity) 在打包应用中可以用 `settings` (`preferences`, `pref`) 与 `console` (`log`) 打开打包应用自己的设置页与日志页, 其他页面简称抛出错误. 打开系统页面或其他应用时使用 Intent (例如指定 action 与 data).
+- [console.launch](console#m-launch) 在打包应用中没有效果, 改用 `app.startActivity('console')`.
+- 布局分析 (参阅 [app.sendBroadcast](app#app-sendbroadcast-name)) 在打包应用中可用, 但菜单中没有 "生成代码", 该功能只在 AutoJs6 中提供.
+- 运行时编译: 打包应用不带 TypeScript 编译器与 R8 编译器的接入代码, 脚本在运行时编译 TypeScript, 调用 [runtime.loadJarWithR8](runtime#m-loadjarwithr8) 或 [runtime.retraceR8Stack](runtime#m-retracer8stack) 时抛出异常, 说明该功能只在 AutoJs6 中可用. 项目中的 TypeScript 在打包时已编译为 JavaScript, 打包应用直接运行编译结果. 加载运行时才得到的 class jar 照旧由打包时的 "运行时 DEX 编译" 决定 (参阅 [项目配置 > 运行时 DEX 编译](projectConfig#运行时-dex-编译)).
+- 打包: 打包应用中没有打包功能, 用 AutoJs6 的 ApkBuilder 类打包时抛出异常, 请在 AutoJs6 中打包.
+- 其他语言的脚本引擎: Python, Lua, QuickJS, Java 与 Kotlin 脚本由各自的运行时插件执行, 打包应用不能使用这些插件, AutoJs6 6.8.1 起也不再带它们 (以及 AutoJs4 Runtime 插件) 的接入代码. 打包应用中的脚本运行 `.py` 文件时立即抛出异常, 运行 `.lua`, `.java` 或 `.kt` 文件或以 `"quickjs";` 指令开头的脚本时, 该脚本以错误结束; 消息都说明该功能只在 AutoJs6 中可用, 例如 `Lua scripts: only available in AutoJs6, not in packaged applications.`. Python 项目与类型为 `"quickjs"` 的项目不能打包 (参阅 [项目配置 > type](projectConfig#type)), 打包应用中的脚本请使用 JavaScript (Rhino).
+- 插件提供的部分模块: AutoJs6 6.8.1 起打包应用不再带 [camera](camera), [gallery](gallery), [terminal](terminal), [yolo](yolo), [installer](installer) 与 [plugins.tools](plugins#插件工具) 的实现, 与设备上是否安装了对应插件无关. 这些模块在打包应用中仍然存在, 状态查询返回 "不可用" (isAvailable 一类返回 `false`, `terminal.state` 返回 `unavailable`, `installer.status` 返回 `{ available: false, reason }`, `installer.authorizer.available` 与 `plugins.tools.list` / `providers` 返回空数组), 其余调用抛出 (Node.js 与 Bun 中以 Promise 拒绝) `code` 为 `PACKAGED_APP_UNAVAILABLE` 的错误, 消息说明该功能只在 AutoJs6 中可用, 例如 `camera.open: only available in AutoJs6, not in packaged applications.`. 需要同时在 AutoJs6 与打包应用中运行的脚本, 先检查状态查询的结果再调用.
+- 需要插件的部分功能: AutoJs6 6.8.1 起打包应用也不再带 [alarms](alarms), [video](video), [audio](audio), [files.batchRename](files#m-batchrename) 与 Rhino 的 [ai.agent](ai#aiagent) 中需要插件的实现, 与设备上是否安装了对应插件无关. 不需要插件的部分照常可用: [alarms.system](alarms#p-system), [video.record](video#m-record) 与 [audio.record](audio#m-record) 与 AutoJs6 中相同, `files.batchRename` 的历史成员按撤销日志为空时的结果应答 (`history` 返回 `[]`, `undo` 抛出 `UNDO_UNAVAILABLE`), Node.js 与 Bun 的 `ai.agent` 仍委托给已安装的 AutoJs6 执行. 其余部分与上一条相同: `isAvailable` 返回 `false`, Rhino 的 `ai.agent.status()` 返回 `errorCode` 为 `PACKAGED_APP_UNAVAILABLE` 的状态, 其余调用抛出 (Node.js 与 Bun 中以 Promise 拒绝) `code` 为 `PACKAGED_APP_UNAVAILABLE` 的错误, 例如 `video.trim: only available in AutoJs6, not in packaged applications.`. 各模块的细节见各页的 "打包应用" 一段.
+- 其他功能使用 AutoJs6 提供的脚本 API, 不调用 AutoJs6 的内部类.
+
+只供 AutoJs6 页面使用的几个库 (ZXing, LicensesDialog, JDeferred 等) 同样不在打包应用中, 用到时错误消息之后附带说明; 库的清单与 ZXing 的替代办法见 [打包应用不包含的库](scriptingJava#打包应用不包含的库).
 
 ## 代码转换
 
@@ -303,12 +381,9 @@ function rotate(src, degrees, px, py) {
 
 关于脚本化 Java 的更多信息, 参阅 [Scripting Java - 脚本化 Java](scriptingJava) 章节.
 
-## 反馈
+## 源码与历史讨论
 
-如有任何问题或建议, 可在 GitHub 项目议题页面发起新的反馈.
+AutoJs6 项目已停止维护, 不再处理新的问题与建议. 源码与历史讨论见 GitHub:
 
-关于 <strong>应用文档</strong> 的反馈:<br>
-http://docs-issues.autojs6.com
-
-关于 <strong>AutoJs6</strong> 的反馈:<br>
-http://issues.autojs6.com
+- 应用文档: [源码](https://github.com/SuperMonster003/AutoJs6-Documentation), [历史议题](https://github.com/SuperMonster003/AutoJs6-Documentation/issues)
+- AutoJs6: [源码](https://github.com/SuperMonster003/AutoJs6), [历史议题](https://github.com/SuperMonster003/AutoJs6/issues)

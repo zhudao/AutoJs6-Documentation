@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
-    <title>Shizuku | AutoJs6 文档 - 6.8.0</title>
+    <title>Shizuku | AutoJs6 文档 - 6.8.1</title>
     <link rel="stylesheet" href="assets/fonts.css">
     <link rel="stylesheet" href="assets/style.css">
     <link rel="stylesheet" href="assets/sh.css">
@@ -29,9 +29,11 @@
 <div class="line"></div>
 
 <ul>
-<li><a class="nav-manual" href="manual.html">Manual - AutoJs6 使用手册</a></li>
 <li><a class="nav-runtimeApis" href="runtimeApis.html">Runtime APIs - 运行时 API</a></li>
+<li><a class="nav-projectConfig" href="projectConfig.html">Project Config - 项目配置</a></li>
 <li><a class="nav-qa" href="qa.html">Q &amp; A - 疑难解答</a></li>
+<li><a class="nav-upgradeTo68" href="upgradeTo68.html">Upgrade to 6.8 - 从 6.7 升级到 6.8</a></li>
+<li><a class="nav-companionPack" href="companionPack.html">Companion Pack - 伴生包</a></li>
 <li><a class="nav-suspicious" href="suspicious.html">Suspicious - 存疑内容</a></li>
 </ul>
 <div class="line"></div>
@@ -45,6 +47,7 @@
 <li><a class="nav-barcode" href="barcode.html">Barcode - 条码</a></li>
 <li><a class="nav-base64" href="base64.html">Base64</a></li>
 <li><a class="nav-bundledLibraries" href="bundledLibraries.html">Bundled Libraries - 脚本库</a></li>
+<li><a class="nav-camera" href="camera.html">Camera - 相机</a></li>
 <li><a class="nav-canvas" href="canvas.html">Canvas - 画布</a></li>
 <li><a class="nav-color" href="color.html">Color - 颜色</a></li>
 <li><a class="nav-compose" href="compose.html">3-Block Compose</a></li>
@@ -53,6 +56,7 @@
 <li><a class="nav-continuation" href="continuation.html">Continuation - 续体</a></li>
 <li><a class="nav-cvt" href="cvt.html">Converter - 单位转换</a></li>
 <li><a class="nav-crypto" href="crypto.html">Crypto - 密文</a></li>
+<li><a class="nav-debugging" href="debugging.html">Debugging - 调试</a></li>
 <li><a class="nav-device" href="device.html">Device - 设备</a></li>
 <li><a class="nav-dialogs" href="dialogs.html">Dialogs - 对话框</a></li>
 <li><a class="nav-e4x" href="e4x.html">E4X</a></li>
@@ -86,6 +90,7 @@
 <li><a class="nav-ocr" href="ocr.html">OCR - 光学字符识别</a></li>
 <li><a class="nav-opencc" href="opencc.html">OpenCC - 中文转换</a></li>
 <li><a class="nav-pangu" href="pangu.html">Pangu - 文本间距</a></li>
+<li><a class="nav-pdf" href="pdf.html">PDF - PDF 文档</a></li>
 <li><a class="nav-pinyin" href="pinyin.html">Pinyin - 拼音</a></li>
 <li><a class="nav-pinyin4j" href="pinyin4j.html">Pinyin4j</a></li>
 <li><a class="nav-plugins" href="plugins.html">Plugins - 插件</a></li>
@@ -113,6 +118,7 @@
 <li><a class="nav-util" href="util.html">Util - 工具</a></li>
 <li><a class="nav-web" href="web.html">Web - 万维网</a></li>
 <li><a class="nav-workManager" href="workManager.html">WorkManager - 计划任务兼容接口</a></li>
+<li><a class="nav-xlsx" href="xlsx.html">Xlsx - 表格</a></li>
 <li><a class="nav-yolo" href="yolo.html">YOLO - 目标检测</a></li>
 <li><a class="nav-zip" href="zip.html">Zip - 压缩文件</a></li>
 </ul>
@@ -150,8 +156,14 @@
 <li><a class="nav-galleryViewSessionType" href="galleryViewSessionType.html">GalleryViewSession - 查看器会话</a></li>
 <li><a class="nav-mailClientType" href="mailClientType.html">MailClient - 邮件客户端</a></li>
 <li><a class="nav-mailMessageType" href="mailMessageType.html">MailMessage - 邮件消息</a></li>
+<li><a class="nav-pdfDocumentType" href="pdfDocumentType.html">PdfDocument - PDF 文档对象</a></li>
+<li><a class="nav-pdfViewSessionType" href="pdfViewSessionType.html">PdfViewSession - PDF 查看器会话</a></li>
+<li><a class="nav-xlsxSheetType" href="xlsxSheetType.html">Sheet - 工作表对象</a></li>
+<li><a class="nav-xlsxViewSessionType" href="xlsxViewSessionType.html">SheetViewSession - 表格查看器会话</a></li>
 <li><a class="nav-speechSessionType" href="speechSessionType.html">SpeechSession - 听写会话</a></li>
 <li><a class="nav-speechWakeSessionType" href="speechWakeSessionType.html">SpeechWakeSession - 唤醒会话</a></li>
+<li><a class="nav-xlsxWorkbookType" href="xlsxWorkbookType.html">Workbook - 工作簿对象</a></li>
+<li><a class="nav-xlsxWriterType" href="xlsxWriterType.html">Writer - 写出器对象</a></li>
 <li><a class="nav-webSocketType" href="webSocketType.html">WebSocket</a></li>
 <li><a class="nav-eventEmitterType" href="eventEmitterType.html">EventEmitter - 事件发射器</a></li>
 <li><a class="nav-imageWrapperType" href="imageWrapperType.html">ImageWrapper - 包装图像类</a></li>
@@ -229,8 +241,8 @@
 <div class="line"></div>
 
 <ul>
-<li><a class="nav-http-project-autojs6-com" href="http://project.autojs6.com">GitHub - 应用项目地址</a></li>
-<li><p><a class="nav-http-docs-project-autojs6-com" href="http://docs-project.autojs6.com">GitHub - 文档项目地址</a></p>
+<li><a class="nav-https-github-com-SuperMonster003-AutoJs6" href="https://github.com/SuperMonster003/AutoJs6">GitHub - 应用项目地址</a></li>
+<li><p><a class="nav-https-github-com-SuperMonster003-AutoJs6-Documentation" href="https://github.com/SuperMonster003/AutoJs6-Documentation">GitHub - 文档项目地址</a></p>
 </li>
 <li><p><a class="nav-terminalSessionType" href="terminalSessionType.html">TerminalSession - 终端会话</a></p>
 </li>
@@ -243,7 +255,7 @@
 
     <div id="column1" data-id="shizuku" class="interior">
         <header>
-            <h1>AutoJs6 文档 - 6.8.0</h1>
+            <h1>AutoJs6 文档 - 6.8.1</h1>
             <div id="gtoc">
                 <p class="index">
                     <a href="index.html" name="toc">索引</a>
@@ -353,7 +365,10 @@
 <li><span class="stability_undefined"><a href="#shizuku_currentcomponent">currentComponent()</a></span></li>
 </ul>
 </li>
-<li><span class="stability_undefined"><a href="#shizuku_p_state">[p] state</a></span></li>
+<li><span class="stability_undefined"><a href="#shizuku_p_state">[p] state</a></span><ul>
+<li><span class="stability_undefined"><a href="#shizuku_shizuku_2">等待 Shizuku 可用</a></span></li>
+</ul>
+</li>
 </ul>
 </li>
 </ul>
@@ -564,7 +579,7 @@ setTimeout(() =&gt; proc.kill(), 30000);
 </ul>
 <p>结果通常采用 <code>package/class</code> 形式. Shizuku 不可操作或查询失败时返回空字符串.</p>
 <h2>[p] state<span><a class="mark" href="#shizuku_p_state" id="shizuku_p_state">#</a></span></h2>
-<p><strong><code>6.7.0</code></strong> <strong><code>Getter</code></strong></p>
+<p><strong><code>6.7.0</code></strong> <strong><code>[6.8.1]</code></strong> <strong><code>Getter</code></strong></p>
 <ul>
 <li>{{<ul>
 <li>isInstalled: <a href="dataTypes.html#datatypes_boolean">boolean</a>;</li>
@@ -579,14 +594,35 @@ setTimeout(() =&gt; proc.kill(), 30000);
 <p>返回 Shizuku 状态快照. 每次读取都会创建一个新对象:</p>
 <ul>
 <li><code>isInstalled</code> 表示设备上是否存在可启动的 Shizuku 应用</li>
-<li><code>hasService</code> 表示 AutoJs6 是否已取得其 Shizuku 用户服务实例</li>
-<li><code>isRunning</code> 表示 AutoJs6 是否已收到 Shizuku Binder</li>
-<li><code>hasPermission</code> 表示 Shizuku 是否已向 AutoJs6 授权</li>
-<li><code>isOperational</code> 表示 <code>isRunning</code> 和 <code>hasPermission</code> 是否同时为 <code>true</code></li>
+<li><code>isRunning</code> 表示 AutoJs6 是否已收到 Shizuku 服务端的 Binder, 即 Shizuku 正在运行且已与当前 AutoJs6 进程连接</li>
+<li><code>hasPermission</code> 表示 Shizuku 是否已向 AutoJs6 授权. 收到 Binder 之前无法读取授权状态, 此时总为 <code>false</code>, 即使 Shizuku 应用中显示已授权</li>
+<li><code>isOperational</code> 表示 <code>isRunning</code> 和 <code>hasPermission</code> 是否同时为 <code>true</code>, 此时即可执行 Shizuku 命令</li>
+<li><code>hasService</code> 表示 AutoJs6 是否已绑定其 Shizuku 用户服务 (执行命令的进程)</li>
 </ul>
+<p>Shizuku 服务端在 AutoJs6 进程启动后才向其发送 Binder, 因此进程刚启动时 (如退出后重新打开 AutoJs6, 或开机后由 &quot;AutoJs6 启动时&quot; 任务运行脚本), 以及 Shizuku 晚于 AutoJs6 启动时, <code>isRunning</code> 与 <code>hasPermission</code> 会短暂为 <code>false</code>.</p>
+<p><code>isOperational</code> 为 <code>true</code> 而用户服务尚未绑定时, 读取 <code>state</code> (或调用 <code>hasService()</code>, <code>isOperational()</code>) 会在后台发起绑定且不等待, 用户服务进程启动后 <code>hasService</code> 变为 <code>true</code>, 通常约需 2 秒 (视设备而定). AutoJs6 6.8.1 之前的版本只在执行 Shizuku 命令时绑定用户服务, 在此之前 <code>hasService</code> 一直为 <code>false</code>.</p>
 <pre><code class="lang-js">let state = shizuku.state;
 console.log(state.isInstalled, state.isOperational);
 </code></pre>
+<h3>等待 Shizuku 可用<span><a class="mark" href="#shizuku_shizuku_2" id="shizuku_shizuku_2">#</a></span></h3>
+<p>脚本启动时 Shizuku 可能尚未连接. 需要等待时, 轮询 <code>shizuku.state</code> 直到 <code>isOperational</code> 为 <code>true</code>, 或直接执行一次命令: 执行命令时若尚未收到 Binder, 会先等待最多 3 秒 (AutoJs6 6.8.1). 不需要 <code>auto.restart()</code> 或打开 Shizuku 应用.</p>
+<pre><code class="lang-js">/* 最多等待 10 秒, 直到 Shizuku 可用. */
+let deadline = Date.now() + 10e3;
+while (!shizuku.state.isOperational &amp;&amp; Date.now() &lt; deadline) {
+    sleep(200);
+}
+if (!shizuku.state.isOperational) {
+    throw Error(&#39;Shizuku 不可用, 请确认 Shizuku 服务已启动并已授权 AutoJs6&#39;);
+}
+console.log(shizuku(&#39;id&#39;).result.trim());
+</code></pre>
+<p>Shizuku 不可用时执行命令会抛出异常, 消息按以下顺序说明原因:</p>
+<ul>
+<li>未收到 Binder (等待 3 秒后仍未连接): &quot;Shizuku 未运行或尚未连接&quot;, AutoJs6 6.8.1 之前的版本此时报 &quot;缺少 Shizuku 访问权限&quot;</li>
+<li>已连接但未授权: &quot;缺少 Shizuku 访问权限&quot;</li>
+<li>已授权但用户服务无法绑定: &quot;无法使用 Shizuku 服务&quot;</li>
+</ul>
+<p>首页抽屉的 &quot;Shizuku 权限&quot; 项在 Shizuku 已安装但尚未收到 Binder 时显示 &quot;未运行或尚未连接&quot; (AutoJs6 6.8.1).</p>
 
         </div>
     </div>

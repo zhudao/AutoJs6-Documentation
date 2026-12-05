@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
-    <title>3-Block Compose 设计器 (Compose 与 UI 工程) | AutoJs6 文档 - 6.8.0</title>
+    <title>3-Block Compose 设计器 (Compose 与 UI 工程) | AutoJs6 文档 - 6.8.1</title>
     <link rel="stylesheet" href="assets/fonts.css">
     <link rel="stylesheet" href="assets/style.css">
     <link rel="stylesheet" href="assets/sh.css">
@@ -29,9 +29,11 @@
 <div class="line"></div>
 
 <ul>
-<li><a class="nav-manual" href="manual.html">Manual - AutoJs6 使用手册</a></li>
 <li><a class="nav-runtimeApis" href="runtimeApis.html">Runtime APIs - 运行时 API</a></li>
+<li><a class="nav-projectConfig" href="projectConfig.html">Project Config - 项目配置</a></li>
 <li><a class="nav-qa" href="qa.html">Q &amp; A - 疑难解答</a></li>
+<li><a class="nav-upgradeTo68" href="upgradeTo68.html">Upgrade to 6.8 - 从 6.7 升级到 6.8</a></li>
+<li><a class="nav-companionPack" href="companionPack.html">Companion Pack - 伴生包</a></li>
 <li><a class="nav-suspicious" href="suspicious.html">Suspicious - 存疑内容</a></li>
 </ul>
 <div class="line"></div>
@@ -45,6 +47,7 @@
 <li><a class="nav-barcode" href="barcode.html">Barcode - 条码</a></li>
 <li><a class="nav-base64" href="base64.html">Base64</a></li>
 <li><a class="nav-bundledLibraries" href="bundledLibraries.html">Bundled Libraries - 脚本库</a></li>
+<li><a class="nav-camera" href="camera.html">Camera - 相机</a></li>
 <li><a class="nav-canvas" href="canvas.html">Canvas - 画布</a></li>
 <li><a class="nav-color" href="color.html">Color - 颜色</a></li>
 <li><a class="nav-compose" href="compose.html">3-Block Compose</a></li>
@@ -53,6 +56,7 @@
 <li><a class="nav-continuation" href="continuation.html">Continuation - 续体</a></li>
 <li><a class="nav-cvt" href="cvt.html">Converter - 单位转换</a></li>
 <li><a class="nav-crypto" href="crypto.html">Crypto - 密文</a></li>
+<li><a class="nav-debugging" href="debugging.html">Debugging - 调试</a></li>
 <li><a class="nav-device" href="device.html">Device - 设备</a></li>
 <li><a class="nav-dialogs" href="dialogs.html">Dialogs - 对话框</a></li>
 <li><a class="nav-e4x" href="e4x.html">E4X</a></li>
@@ -86,6 +90,7 @@
 <li><a class="nav-ocr" href="ocr.html">OCR - 光学字符识别</a></li>
 <li><a class="nav-opencc" href="opencc.html">OpenCC - 中文转换</a></li>
 <li><a class="nav-pangu" href="pangu.html">Pangu - 文本间距</a></li>
+<li><a class="nav-pdf" href="pdf.html">PDF - PDF 文档</a></li>
 <li><a class="nav-pinyin" href="pinyin.html">Pinyin - 拼音</a></li>
 <li><a class="nav-pinyin4j" href="pinyin4j.html">Pinyin4j</a></li>
 <li><a class="nav-plugins" href="plugins.html">Plugins - 插件</a></li>
@@ -113,6 +118,7 @@
 <li><a class="nav-util" href="util.html">Util - 工具</a></li>
 <li><a class="nav-web" href="web.html">Web - 万维网</a></li>
 <li><a class="nav-workManager" href="workManager.html">WorkManager - 计划任务兼容接口</a></li>
+<li><a class="nav-xlsx" href="xlsx.html">Xlsx - 表格</a></li>
 <li><a class="nav-yolo" href="yolo.html">YOLO - 目标检测</a></li>
 <li><a class="nav-zip" href="zip.html">Zip - 压缩文件</a></li>
 </ul>
@@ -150,8 +156,14 @@
 <li><a class="nav-galleryViewSessionType" href="galleryViewSessionType.html">GalleryViewSession - 查看器会话</a></li>
 <li><a class="nav-mailClientType" href="mailClientType.html">MailClient - 邮件客户端</a></li>
 <li><a class="nav-mailMessageType" href="mailMessageType.html">MailMessage - 邮件消息</a></li>
+<li><a class="nav-pdfDocumentType" href="pdfDocumentType.html">PdfDocument - PDF 文档对象</a></li>
+<li><a class="nav-pdfViewSessionType" href="pdfViewSessionType.html">PdfViewSession - PDF 查看器会话</a></li>
+<li><a class="nav-xlsxSheetType" href="xlsxSheetType.html">Sheet - 工作表对象</a></li>
+<li><a class="nav-xlsxViewSessionType" href="xlsxViewSessionType.html">SheetViewSession - 表格查看器会话</a></li>
 <li><a class="nav-speechSessionType" href="speechSessionType.html">SpeechSession - 听写会话</a></li>
 <li><a class="nav-speechWakeSessionType" href="speechWakeSessionType.html">SpeechWakeSession - 唤醒会话</a></li>
+<li><a class="nav-xlsxWorkbookType" href="xlsxWorkbookType.html">Workbook - 工作簿对象</a></li>
+<li><a class="nav-xlsxWriterType" href="xlsxWriterType.html">Writer - 写出器对象</a></li>
 <li><a class="nav-webSocketType" href="webSocketType.html">WebSocket</a></li>
 <li><a class="nav-eventEmitterType" href="eventEmitterType.html">EventEmitter - 事件发射器</a></li>
 <li><a class="nav-imageWrapperType" href="imageWrapperType.html">ImageWrapper - 包装图像类</a></li>
@@ -229,8 +241,8 @@
 <div class="line"></div>
 
 <ul>
-<li><a class="nav-http-project-autojs6-com" href="http://project.autojs6.com">GitHub - 应用项目地址</a></li>
-<li><p><a class="nav-http-docs-project-autojs6-com" href="http://docs-project.autojs6.com">GitHub - 文档项目地址</a></p>
+<li><a class="nav-https-github-com-SuperMonster003-AutoJs6" href="https://github.com/SuperMonster003/AutoJs6">GitHub - 应用项目地址</a></li>
+<li><p><a class="nav-https-github-com-SuperMonster003-AutoJs6-Documentation" href="https://github.com/SuperMonster003/AutoJs6-Documentation">GitHub - 文档项目地址</a></p>
 </li>
 <li><p><a class="nav-terminalSessionType" href="terminalSessionType.html">TerminalSession - 终端会话</a></p>
 </li>
@@ -243,7 +255,7 @@
 
     <div id="column1" data-id="composeDesigner" class="interior">
         <header>
-            <h1>AutoJs6 文档 - 6.8.0</h1>
+            <h1>AutoJs6 文档 - 6.8.1</h1>
             <div id="gtoc">
                 <p class="index">
                     <a href="index.html" name="toc">索引</a>
@@ -779,7 +791,7 @@
 </ul>
 <h4>文件夹工程<span><a class="mark" href="#composedesigner_11" id="composedesigner_11">#</a></span></h4>
 <div class="signature"><ul>
-<li>私有工程第一次带着布局文件保存时, 由 <code>名称.js</code> 变为文件夹 <code>名称/</code>: 脚本改名为 <code>main.js</code>, 布局文件放在同一文件夹中, 草稿, 来源记录与图片目录随之迁移, 并生成 AutoJs6 的 <code>project.json</code> (<code>name</code>, <code>main</code>, <code>packageName</code> 为 <code>org.example.&lt;名称&gt;</code>, <code>versionName</code>, <code>versionCode</code>), 因此在 AutoJs6 中可以作为项目运行与打包. 首页以 <code>名称/</code> 显示文件夹工程.</li>
+<li>私有工程第一次带着布局文件保存时, 由 <code>名称.js</code> 变为文件夹 <code>名称/</code>: 脚本改名为 <code>main.js</code>, 布局文件放在同一文件夹中, 草稿, 来源记录与图片目录随之迁移, 并生成 AutoJs6 的 <a href="projectConfig.html"><code>project.json</code></a> (<code>name</code>, <code>main</code>, <code>packageName</code> 为 <code>org.example.&lt;名称&gt;</code>, <code>versionName</code>, <code>versionCode</code>), 因此在 AutoJs6 中可以作为项目运行与打包. 首页以 <code>名称/</code> 显示文件夹工程.</li>
 <li>新建工程时, UI 类型的 &quot;布局&quot; 可选 &quot;脚本内&quot;, &quot;AutoJs6 XML 文件&quot; 或 &quot;Android 原生 XML 文件&quot;; 后两种直接创建文件夹工程, 原生模板为 <code>ui.useAndroidLayout()</code> 加 <code>res/layout/activity_main.xml</code>, 与 AutoJs6 示例 &quot;Android 原生布局&quot; 的组织方式相同.</li>
 <li>菜单 &quot;导出到文件&quot; 把文件夹工程 (或带布局文件的文档) 导出为一个 zip: <code>main.js</code> 在顶层, 缺少 <code>project.json</code> 时补上.</li>
 <li>首页菜单 &quot;导入脚本或 zip&quot; 也接受 zip, &quot;导入文件夹&quot; 接受一个文件夹: 顶层 (或唯一外层文件夹内) 有 <code>main.js</code> 时成为文件夹工程; 没有时, 唯一的顶层 <code>.js</code> 改名为 <code>main.js</code>; 只有一个脚本时成为普通工程. 含不安全路径 (<code>..</code>, 绝对路径), 超过 4096 个文件或 128 MB, 或找不到脚本的 zip 整体拒绝. 导入的 zip 与文件夹不记录来源.</li>

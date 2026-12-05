@@ -70,16 +70,6 @@
     },
     {
       "type": "text",
-      "text": "[Manual - AutoJs6 使用手册](manual)"
-    },
-    {
-      "type": "list_item_end"
-    },
-    {
-      "type": "list_item_start"
-    },
-    {
-      "type": "text",
       "text": "[Runtime APIs - 运行时 API](runtimeApis)"
     },
     {
@@ -90,7 +80,37 @@
     },
     {
       "type": "text",
+      "text": "[Project Config - 项目配置](projectConfig)"
+    },
+    {
+      "type": "list_item_end"
+    },
+    {
+      "type": "list_item_start"
+    },
+    {
+      "type": "text",
       "text": "[Q & A - 疑难解答](qa)"
+    },
+    {
+      "type": "list_item_end"
+    },
+    {
+      "type": "list_item_start"
+    },
+    {
+      "type": "text",
+      "text": "[Upgrade to 6.8 - 从 6.7 升级到 6.8](upgradeTo68)"
+    },
+    {
+      "type": "list_item_end"
+    },
+    {
+      "type": "list_item_start"
+    },
+    {
+      "type": "text",
+      "text": "[Companion Pack - 伴生包](companionPack)"
     },
     {
       "type": "list_item_end"
@@ -206,6 +226,16 @@
     },
     {
       "type": "text",
+      "text": "[Camera - 相机](camera)"
+    },
+    {
+      "type": "list_item_end"
+    },
+    {
+      "type": "list_item_start"
+    },
+    {
+      "type": "text",
       "text": "[Canvas - 画布](canvas)"
     },
     {
@@ -277,6 +307,16 @@
     {
       "type": "text",
       "text": "[Crypto - 密文](crypto)"
+    },
+    {
+      "type": "list_item_end"
+    },
+    {
+      "type": "list_item_start"
+    },
+    {
+      "type": "text",
+      "text": "[Debugging - 调试](debugging)"
     },
     {
       "type": "list_item_end"
@@ -616,6 +656,16 @@
     },
     {
       "type": "text",
+      "text": "[PDF - PDF 文档](pdf)"
+    },
+    {
+      "type": "list_item_end"
+    },
+    {
+      "type": "list_item_start"
+    },
+    {
+      "type": "text",
       "text": "[Pinyin - 拼音](pinyin)"
     },
     {
@@ -877,6 +927,16 @@
     {
       "type": "text",
       "text": "[WorkManager - 计划任务兼容接口](workManager)"
+    },
+    {
+      "type": "list_item_end"
+    },
+    {
+      "type": "list_item_start"
+    },
+    {
+      "type": "text",
+      "text": "[Xlsx - 表格](xlsx)"
     },
     {
       "type": "list_item_end"
@@ -1232,6 +1292,46 @@
     },
     {
       "type": "text",
+      "text": "[PdfDocument - PDF 文档对象](pdfDocumentType)"
+    },
+    {
+      "type": "list_item_end"
+    },
+    {
+      "type": "list_item_start"
+    },
+    {
+      "type": "text",
+      "text": "[PdfViewSession - PDF 查看器会话](pdfViewSessionType)"
+    },
+    {
+      "type": "list_item_end"
+    },
+    {
+      "type": "list_item_start"
+    },
+    {
+      "type": "text",
+      "text": "[Sheet - 工作表对象](xlsxSheetType)"
+    },
+    {
+      "type": "list_item_end"
+    },
+    {
+      "type": "list_item_start"
+    },
+    {
+      "type": "text",
+      "text": "[SheetViewSession - 表格查看器会话](xlsxViewSessionType)"
+    },
+    {
+      "type": "list_item_end"
+    },
+    {
+      "type": "list_item_start"
+    },
+    {
+      "type": "text",
       "text": "[SpeechSession - 听写会话](speechSessionType)"
     },
     {
@@ -1243,6 +1343,26 @@
     {
       "type": "text",
       "text": "[SpeechWakeSession - 唤醒会话](speechWakeSessionType)"
+    },
+    {
+      "type": "list_item_end"
+    },
+    {
+      "type": "list_item_start"
+    },
+    {
+      "type": "text",
+      "text": "[Workbook - 工作簿对象](xlsxWorkbookType)"
+    },
+    {
+      "type": "list_item_end"
+    },
+    {
+      "type": "list_item_start"
+    },
+    {
+      "type": "text",
+      "text": "[Writer - 写出器对象](xlsxWriterType)"
     },
     {
       "type": "list_item_end"
@@ -1902,7 +2022,7 @@
     },
     {
       "type": "text",
-      "text": "[GitHub - 应用项目地址](http://project.autojs6.com)"
+      "text": "[GitHub - 应用项目地址](https://github.com/SuperMonster003/AutoJs6)"
     },
     {
       "type": "list_item_end"
@@ -1912,7 +2032,7 @@
     },
     {
       "type": "text",
-      "text": "[GitHub - 文档项目地址](http://docs-project.autojs6.com)"
+      "text": "[GitHub - 文档项目地址](https://github.com/SuperMonster003/AutoJs6-Documentation)"
     },
     {
       "type": "list_item_end"
